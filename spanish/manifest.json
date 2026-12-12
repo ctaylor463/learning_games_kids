@@ -1,0 +1,13 @@
+{
+  "name": "Spanish Explorer",
+  "short_name": "Spanish",
+  "description": "Match English and Spanish with native audio, real photos, and sentence building.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F5F2EB",
+  "theme_color": "#F5F2EB",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
