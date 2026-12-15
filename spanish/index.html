@@ -26,7 +26,8 @@
   --accent:#D45428; --accent-soft:#FCE9E1;
   --blue:#1E669A; --blue-soft:#DCEEFB;
   --green:#2A8C53; --green-soft:#DAF3E4;
-  --gold:#D6921A; --gold-soft:#FCF1D2;
+  --gold:#C78412; --gold-soft:#FCF1D2;
+  --purple:#7342A8; --purple-soft:#EFE4FA;
   --red:#C83E3E; --red-soft:#FDE5E5;
   --shadow:0 3px 0 rgba(30,41,59,.07), 0 8px 20px rgba(30,41,59,.08);
   --f-ui:'Fredoka',ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
@@ -39,6 +40,7 @@
     --blue:#56A5DD; --blue-soft:#1B3245;
     --green:#52C482; --green-soft:#1A3928;
     --gold:#F0B646; --gold-soft:#3B3019;
+    --purple:#B58AE6; --purple-soft:#2E2140;
     --red:#EB6B6B; --red-soft:#3E2022;
     --shadow:0 4px 20px rgba(0,0,0,.38);
   }
@@ -49,6 +51,7 @@
   --blue:#56A5DD; --blue-soft:#1B3245;
   --green:#52C482; --green-soft:#1A3928;
   --gold:#F0B646; --gold-soft:#3B3019;
+  --purple:#B58AE6; --purple-soft:#2E2140;
   --red:#EB6B6B; --red-soft:#3E2022;
   --shadow:0 4px 20px rgba(0,0,0,.38);
 }
@@ -62,7 +65,7 @@ body{
   overscroll-behavior:none;touch-action:manipulation;
 }
 button,a.iconbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;text-decoration:none}
-button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #app{height:100%;display:flex;flex-direction:column}
 .screen{display:none;flex:1;flex-direction:column;min-height:0}
 .screen.on{display:flex}
@@ -80,7 +83,6 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 }
 .iconbtn:active{transform:scale(.94)}
 .iconbtn svg{width:23px;height:23px}
-.iconbtn.on-state{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 .iconbtn[data-label]{margin-bottom:16px}
 .iconbtn[data-label]::after{
   content:attr(data-label);position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);
@@ -113,99 +115,152 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 :root[data-theme="dark"] .combo-pill{color:#FDE6A6}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .combo-pill{color:#FDE6A6}}
 .combo-pill.pop{transform:scale(1.16)}
+
 .pill-toggle{
-  height:40px;padding:0 13px;border-radius:999px;background:var(--card);border:2px solid var(--line);
-  font-family:var(--f-ui);font-weight:600;font-size:14px;color:var(--ink-soft);
+  min-height:44px;padding:0 15px;border-radius:999px;background:var(--card);border:2px solid var(--line);
+  font-family:var(--f-ui);font-weight:600;font-size:14.5px;color:var(--ink-soft);
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:var(--shadow);
+  transition:transform .12s,border-color .15s,background .15s;
 }
+.pill-toggle:active{transform:scale(.96)}
 .pill-toggle.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.pill-toggle.accent{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.pill-toggle svg{width:17px;height:17px}
+
+.seg-pill{
+  display:inline-flex;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:3px;box-shadow:var(--shadow);
+}
+.seg-pill button{
+  min-height:36px;padding:0 14px;border-radius:999px;font-family:var(--f-ui);font-size:14px;font-weight:600;color:var(--ink-soft);
+}
+.seg-pill button.on{background:var(--blue);color:#fff}
 
 /* HOME SCREEN */
 .home{
-  flex:1;display:flex;flex-direction:column;gap:16px;
-  padding:max(14px,var(--sat)) max(20px,var(--sar)) max(20px,var(--sab)) max(20px,var(--sal));
-  max-width:1060px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1;display:flex;flex-direction:column;gap:10px;
+  padding:max(10px,var(--sat)) max(18px,var(--sar)) max(14px,var(--sab)) max(18px,var(--sal));
+  max-width:1100px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
-.hometop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-.brand{font-family:var(--f-ui);font-weight:700;font-size:clamp(28px,4.5vw,40px);line-height:1.08}
-.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:15.5px;color:var(--ink-soft);margin-top:4px}
-.top-right{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.hometop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.brand{font-family:var(--f-ui);font-weight:700;font-size:clamp(26px,3.8vw,34px);line-height:1.04}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--ink-soft);margin-top:2px}
+.top-right{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
 .xp-bar-chip{
-  display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 14px;border-radius:999px;
   background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);
-  font-family:var(--f-ui);font-size:15px;font-weight:600;
+  font-family:var(--f-ui);font-size:14px;font-weight:600;
 }
+.xp-bar-chip .streak-num{color:var(--accent);font-weight:700}
 .xp-bar-chip .xp-num{color:var(--gold);font-weight:700}
 .xp-bar-chip .mast-num{color:var(--green)}
 
-.sec-hdr{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;
-  font-family:var(--f-ui);font-size:13.5px;font-weight:600;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--ink-soft);margin-bottom:-6px;
+/* Smart Review & Daily Quests strip */
+.home-ribbon{
+  display:grid;grid-template-columns:1.05fr 1.65fr;gap:10px;align-items:stretch;
 }
+@media (max-width:640px){.home-ribbon{grid-template-columns:1fr}}
+.review-banner{
+  background:linear-gradient(135deg,var(--blue) 0%,#154F7A 100%);color:#fff;
+  border-radius:18px;padding:10px 14px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.review-banner.calm{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.review-banner b{display:block;font-family:var(--f-ui);font-size:16px}
+.review-banner span{display:block;font-size:13px;opacity:.9;margin-top:1px}
+.review-banner.calm span{color:var(--ink-soft);opacity:1}
+.review-go{
+  min-height:42px;padding:0 14px;border-radius:13px;background:#fff;color:var(--blue);
+  font-family:var(--f-ui);font-weight:700;font-size:14.5px;white-space:nowrap;flex:none;
+}
+.review-banner.calm .review-go{background:var(--blue-soft);color:var(--blue)}
 
-/* Pack selector */
-.pack-grid{
-  display:grid;grid-template-columns:repeat(7,1fr);gap:10px;
+.quests-box{
+  background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;justify-content:center;
 }
-@media (max-width:940px){.pack-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}}
+.quests-hdr{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-ui);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
+.quests-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+@media (max-width:640px){.quests-row{grid-template-columns:1fr}}
+.qitem{
+  background:var(--ground);border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;gap:3px;
+  border:1.5px solid var(--line);font-size:12px;line-height:1.18;
+}
+.qitem.done{border-color:var(--green);background:var(--green-soft)}
+.qitem-top{display:flex;justify-content:space-between;gap:4px;font-weight:700}
+.qitem-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
+.qitem-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.qitem.done .qitem-bar i{background:var(--green)}
+
+.sec-hdr{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-soft);
+}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Symmetrical 5x2 Pack Grid (10 packs -> zero orphans in Landscape or Portrait) */
+.pack-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
+}
+@media (max-width:640px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
 .pack-btn{
-  background:var(--card);border:2.5px solid var(--line);border-radius:18px;
-  padding:10px 10px;text-align:left;box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:5px;transition:transform .12s,border-color .15s,background .15s;
+  background:var(--card);border:2.5px solid var(--line);border-radius:15px;
+  padding:7px 10px;text-align:left;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .15s,background .15s;
 }
 .pack-btn:active{transform:scale(.97)}
 .pack-btn.on{border-color:var(--accent);background:var(--accent-soft)}
-.pack-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
-.pack-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--ground)}
+.pack-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.pack-ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--ground);flex:none}
 .pack-btn.on .pack-ico{background:var(--card)}
-.pack-ico svg{width:19px;height:19px}
-.pack-name{font-family:var(--f-ui);font-weight:600;font-size:15px;line-height:1.15}
-.pack-sub{font-size:12.5px;color:var(--ink-soft);font-weight:700}
-.pack-prog{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:2px}
+.pack-ico svg{width:16px;height:16px}
+.pack-name{font-family:var(--f-ui);font-weight:600;font-size:13.5px;line-height:1.15}
+.pack-sub{font-size:11.5px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums}
+.pack-prog{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
 .pack-prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
 
-/* Game mode cards */
-.modes{
-  display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;
-}
-@media (max-width:860px){.modes{grid-template-columns:1fr}}
+/* Game Modes Grid (fits cleanly above 820px on Landscape and stays multi-column on iPad Portrait) */
+.modes-top{display:grid;grid-template-columns:1.25fr 1fr;gap:11px}
+.modes-bot{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+@media (max-width:860px) and (min-width:641px){.modes-bot{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.modes-top,.modes-bot{grid-template-columns:1fr}}
 .mcard{
-  background:var(--card);border:3px solid var(--line);border-radius:24px;
-  padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;
-  transition:transform .12s,border-color .15s;
+  background:var(--card);border:2.5px solid var(--line);border-radius:20px;
+  padding:12px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;
 }
-.mcard.featured{border-color:var(--accent);background:linear-gradient(165deg,var(--card) 60%,var(--accent-soft))}
+.mcard.featured{border-color:var(--accent);background:linear-gradient(165deg,var(--card) 62%,var(--accent-soft))}
+.mcard.story-card{border-color:var(--purple);background:linear-gradient(165deg,var(--card) 65%,var(--purple-soft))}
 .mcard-tag{
-  display:inline-flex;align-self:flex-start;padding:4px 11px;border-radius:999px;
-  font-family:var(--f-ui);font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  display:inline-flex;align-self:flex-start;padding:2px 9px;border-radius:999px;
+  font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
   background:var(--blue-soft);color:var(--blue);
 }
 .mcard.featured .mcard-tag{background:var(--accent);color:#fff}
 .mcard-tag.green{background:var(--green-soft);color:var(--green)}
-.mcard h2{font-family:var(--f-ui);font-size:24px;font-weight:700;margin:0;line-height:1.12}
-.mcard p{margin:0;font-size:15px;color:var(--ink-soft);line-height:1.38}
-.mcard-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:auto;padding-top:8px}
+.mcard-tag.purple{background:var(--purple);color:#fff}
+.mcard-tag.gold{background:var(--gold-soft);color:#8A5600}
+:root[data-theme="dark"] .mcard-tag.gold{color:#FDE6A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mcard-tag.gold{color:#FDE6A6}}
+.mcard h2{font-family:var(--f-ui);font-size:20px;font-weight:700;margin:0;line-height:1.1}
+.mcard p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.3}
+.mcard-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px}
 .btn-primary,.btn-secondary{
-  height:48px;padding:0 18px;border-radius:16px;font-family:var(--f-ui);font-weight:600;font-size:16px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;
+  min-height:42px;padding:0 14px;border-radius:13px;font-family:var(--f-ui);font-weight:600;font-size:14.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s;
 }
 .btn-primary:active,.btn-secondary:active{transform:scale(.96)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);flex:1;min-width:130px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);flex:1;min-width:118px}
 .btn-primary.blue{background:var(--blue)}
 .btn-primary.green{background:var(--green)}
+.btn-primary.purple{background:var(--purple)}
+.btn-primary.gold{background:#B8740A}
 .btn-secondary{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
-.btn-primary svg,.btn-secondary svg{width:19px;height:19px}
-
-.home-foot{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
-  padding-top:4px;
-}
-.best-badge{font-family:var(--f-ui);font-size:14.5px;color:var(--ink-soft)}
+.btn-primary svg,.btn-secondary svg{width:17px;height:17px}
+.home-foot{font-family:var(--f-ui);font-size:14px;color:var(--ink-soft);padding-bottom:6px}
 
 /* MATCH PAIRS SCREEN */
 .match-stage{
-  flex:1;display:flex;flex-direction:column;justify-content:center;
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:10px;
   padding:4px max(18px,var(--sar)) 14px max(18px,var(--sal));
   max-width:980px;width:100%;margin:0 auto;min-height:0;overflow-y:auto;
 }
@@ -219,27 +274,26 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   text-transform:uppercase;color:var(--ink-soft);padding:0 6px;
 }
 .mtile{
-  min-height:74px;background:var(--card);border:3px solid var(--line);border-radius:20px;
-  padding:9px 12px;box-shadow:var(--shadow);
+  height:76px;background:var(--card);border:3px solid var(--line);border-radius:20px;
+  padding:8px 12px;box-shadow:var(--shadow);
   display:flex;align-items:center;gap:12px;text-align:left;
   transition:transform .12s ease,border-color .16s ease,background .16s ease,opacity .22s ease;
 }
 .mtile:active{transform:scale(.97)}
 .mtile.sel{border-color:var(--blue);background:var(--blue-soft);box-shadow:0 0 0 3px var(--blue-soft)}
 .mtile.matched{border-color:var(--green);background:var(--green-soft);opacity:.42;pointer-events:none}
-.mtile.flash-ok{border-color:var(--green);background:var(--green-soft);transform:scale(1.03)}
+.mtile.waiting-refill{border-color:var(--green);background:var(--green-soft);opacity:.26;pointer-events:none}
 .mtile.bad{border-color:var(--red);background:var(--red-soft);animation:shake .34s ease}
 .mtile.refill{animation:popIn .24s ease-out}
 .mthumb{
   width:52px;height:52px;border-radius:13px;overflow:hidden;flex:none;
   background:var(--ground);border:1.5px solid var(--line);display:grid;place-items:center;
 }
-.mthumb img{width:100%;height:100%;object-fit:cover;display:block}
-.mthumb svg{width:100%;height:100%;display:block}
-.pics-off .mthumb{display:none}
+.mthumb img,.mthumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.mthumb.hidden-cue{display:none}
 .mtext{
-  flex:1;font-family:var(--f-ui);font-weight:600;font-size:clamp(17px,2.3vw,21px);
-  line-height:1.18;min-width:0;
+  flex:1;font-family:var(--f-ui);font-weight:600;font-size:clamp(16.5px,2.2vw,20.5px);
+  line-height:1.15;min-width:0;
 }
 .mtile.en-tile .mtext{text-align:center}
 .mspeak{
@@ -247,6 +301,14 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   color:var(--blue);background:var(--blue-soft);
 }
 .mspeak svg{width:18px;height:18px}
+.match-flash-bar{
+  min-height:54px;display:flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--card);border:2px solid var(--line);border-radius:16px;padding:6px 14px;
+  font-family:var(--f-ui);font-size:15px;color:var(--ink-soft);
+}
+.match-flash-bar.active{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.match-flash-thumb{width:42px;height:36px;border-radius:9px;overflow:hidden;flex:none;border:1px solid var(--line)}
+.match-flash-thumb img,.match-flash-thumb svg{width:100%;height:100%;object-fit:cover;display:block}
 
 /* PICTURE & SOUND QUIZ SCREEN */
 .quiz-stage{
@@ -263,24 +325,33 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   width:210px;height:152px;border-radius:18px;overflow:hidden;flex:none;
   background:var(--ground);border:2px solid var(--line);display:grid;place-items:center;
 }
-.q-visual img{width:100%;height:100%;object-fit:cover;display:block}
-.q-visual svg{width:100%;height:100%;display:block}
+.q-visual img,.q-visual svg{width:100%;height:100%;object-fit:cover;display:block}
 .q-prompt{flex:1;display:flex;flex-direction:column;gap:8px;min-width:0}
 .q-kicker{
   font-family:var(--f-ui);font-size:12.5px;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;color:var(--accent);
 }
-.q-main-word{font-family:var(--f-ui);font-size:clamp(26px,4vw,36px);font-weight:700;line-height:1.12}
-.q-audio-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.q-main-word{font-family:var(--f-ui);font-size:clamp(26px,4vw,35px);font-weight:700;line-height:1.12}
+.q-sub-hint{font-size:14.5px;color:var(--ink-soft)}
+.q-audio-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;align-items:center}
 @media (max-width:660px){.q-audio-row{justify-content:center}}
 .audio-pill{
-  height:44px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;
-  font-family:var(--f-ui);font-weight:600;font-size:15.5px;
-  display:inline-flex;align-items:center;gap:8px;box-shadow:0 3px 0 rgba(0,0,0,.15);
+  min-height:44px;padding:0 16px;border-radius:999px;background:var(--blue);color:#fff;
+  font-family:var(--f-ui);font-weight:600;font-size:15px;
+  display:inline-flex;align-items:center;gap:7px;box-shadow:0 3px 0 rgba(0,0,0,.15);
 }
 .audio-pill.slow{background:var(--blue-soft);color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.audio-pill.ghost{background:var(--ground);color:var(--ink-soft);border:2px solid var(--line);box-shadow:none}
 .audio-pill:active{transform:scale(.95)}
-.audio-pill svg{width:20px;height:20px}
+.audio-pill svg{width:19px;height:19px}
+
+.wave-bars{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 8px}
+.wave-bars i{display:block;width:5px;border-radius:99px;background:var(--blue);height:14px;animation:wavePulse 1.1s ease-in-out infinite}
+.wave-bars i:nth-child(2){height:26px;animation-delay:.15s}
+.wave-bars i:nth-child(3){height:32px;animation-delay:.3s}
+.wave-bars i:nth-child(4){height:22px;animation-delay:.45s}
+.wave-bars i:nth-child(5){height:14px;animation-delay:.6s}
+@keyframes wavePulse{0%,100%{transform:scaleY(.55);opacity:.6}50%{transform:scaleY(1.1);opacity:1}}
 
 .q-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;width:100%}
 @media (max-width:540px){.q-grid{grid-template-columns:1fr}}
@@ -298,12 +369,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   width:64px;height:52px;border-radius:12px;overflow:hidden;flex:none;
   background:var(--ground);border:1.5px solid var(--line);display:grid;place-items:center;
 }
-.q-opt-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.q-opt-thumb svg{width:100%;height:100%;display:block}
+.q-opt-thumb img,.q-opt-thumb svg{width:100%;height:100%;object-fit:cover;display:block}
 .q-opt-txt{flex:1;font-family:var(--f-ui);font-weight:600;font-size:clamp(18px,2.4vw,22px)}
 .q-tip{
   width:100%;padding:12px 16px;border-radius:16px;background:var(--green-soft);border:2px solid var(--green);
-  font-size:15.5px;line-height:1.38;animation:popIn .22s ease-out;
+  font-size:15px;line-height:1.38;animation:popIn .22s ease-out;
 }
 .q-tip.warn{background:var(--red-soft);border-color:var(--red)}
 .q-tip b{font-family:var(--f-ui);color:var(--green)}
@@ -311,26 +381,30 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 
 /* SENTENCE BUILDER SCREEN */
 .sent-stage{
-  flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;
   padding:4px max(18px,var(--sar)) 8px max(18px,var(--sal));
   max-width:860px;width:100%;margin:0 auto;min-height:0;overflow-y:auto;
 }
 .sent-prompt-card{
-  background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 22px;
+  background:var(--card);border:3px solid var(--line);border-radius:22px;padding:16px 20px;
   box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
 }
-.sent-en{font-family:var(--f-ui);font-size:clamp(22px,3.4vw,30px);font-weight:700;line-height:1.2}
+.sent-en{font-family:var(--f-ui);font-size:clamp(21px,3.2vw,28px);font-weight:700;line-height:1.2}
+.gloss-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:2px}
+.gloss-chip{
+  padding:4px 10px;border-radius:999px;background:var(--ground);border:1.5px dashed var(--line);
+  font-size:13px;font-family:var(--f-ui);color:var(--ink-soft);
+}
+.gloss-chip.open{border-style:solid;border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
 .answer-tray{
-  min-height:84px;background:var(--card);border:3px dashed var(--line);border-radius:20px;
-  padding:12px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;
+  min-height:80px;background:var(--card);border:3px dashed var(--line);border-radius:20px;
+  padding:11px;display:flex;flex-wrap:wrap;align-items:center;gap:9px;
   transition:border-color .2s,background .2s;
 }
 .answer-tray.ok{border-style:solid;border-color:var(--green);background:var(--green-soft)}
 .answer-tray.bad{border-style:solid;border-color:var(--red);background:var(--red-soft);animation:shake .34s ease}
 .tray-placeholder{color:var(--ink-soft);font-size:16px;padding:6px 8px}
-.word-bank{
-  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:6px 0;
-}
+.word-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:4px 0}
 .wtile{
   height:48px;padding:0 17px;border-radius:15px;background:var(--card);
   border:2.5px solid var(--line);box-shadow:0 3px 0 rgba(30,41,59,.09);
@@ -342,6 +416,151 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 .wtile.in-tray{border-color:var(--blue);background:var(--blue-soft);color:var(--ink)}
 .wtile.used{opacity:.22;pointer-events:none}
 
+/* WORD FORGE (SPELL / TYPE IT & GENDER/VERB SPRINT) */
+.forge-stage{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:4px max(18px,var(--sar)) 8px max(18px,var(--sal));
+  max-width:780px;width:100%;margin:0 auto;min-height:0;overflow-y:auto;
+}
+.type-input-wrap{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center}
+.type-input{
+  width:100%;max-width:520px;height:60px;border-radius:18px;border:3px solid var(--line);
+  background:var(--card);color:var(--ink);font-family:var(--f-ui);font-size:25px;font-weight:600;
+  text-align:center;padding:0 16px;outline:none;box-shadow:var(--shadow);
+}
+.type-input:focus{border-color:var(--blue)}
+.type-input.ok{border-color:var(--green);background:var(--green-soft)}
+.type-input.bad{border-color:var(--red);background:var(--red-soft);animation:shake .34s ease}
+.accent-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.acc-key{
+  min-width:44px;height:44px;padding:0 12px;border-radius:12px;background:var(--card);
+  border:2px solid var(--line);font-family:var(--f-ui);font-size:19px;font-weight:700;
+  box-shadow:var(--shadow);
+}
+.acc-key:active{transform:scale(.93);background:var(--blue-soft)}
+.letter-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;min-height:54px;align-items:center}
+.letter-slots.bad{animation:shake .34s ease}
+.letter-gap{width:18px;height:4px;border-radius:99px;background:var(--line);margin:0 2px}
+.lslot{
+  min-width:42px;height:48px;padding:0 10px;border-radius:13px;background:var(--card);
+  border:2.5px solid var(--blue);font-family:var(--f-ui);font-size:21px;font-weight:700;
+  display:grid;place-items:center;
+}
+.sprint-btns{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;width:100%;max-width:560px}
+.sprint-btn{
+  min-height:84px;border-radius:22px;background:var(--card);border:3px solid var(--line);
+  box-shadow:var(--shadow);font-family:var(--f-ui);font-size:28px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+}
+.sprint-btn small{font-size:13px;font-weight:600;color:var(--ink-soft)}
+.sprint-btn.ok{border-color:var(--green);background:var(--green-soft)}
+.sprint-btn.bad{border-color:var(--red);background:var(--red-soft);animation:shake .34s ease}
+
+/* MINI-STORIES SHELF & READER */
+.story-shelf{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:15px;
+  padding:4px max(20px,var(--sar)) max(24px,var(--sab)) max(20px,var(--sal));
+  max-width:1040px;width:100%;margin:0 auto;overflow-y:auto;flex:1;align-content:start;
+}
+.scard{
+  background:var(--card);border:2.5px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;
+  transition:transform .12s,border-color .15s;
+}
+.scard:active{transform:scale(.98)}
+.scard.done{border-color:var(--green)}
+.scard-img{width:100%;height:150px;background:var(--ground);position:relative;overflow:hidden;flex:none}
+.scard-img img{width:100%;height:100%;object-fit:cover;display:block}
+.scard-badge{
+  position:absolute;top:10px;left:10px;padding:4px 10px;border-radius:999px;
+  background:rgba(20,28,40,.82);color:#fff;font-family:var(--f-ui);font-size:12px;font-weight:600;
+}
+.scard-done-pill{
+  position:absolute;top:10px;right:10px;padding:4px 10px;border-radius:999px;
+  background:var(--green);color:#fff;font-family:var(--f-ui);font-size:12px;font-weight:700;
+}
+.scard-body{padding:13px 16px;display:flex;flex-direction:column;gap:3px}
+.scard-body b{font-family:var(--f-ui);font-size:20px;color:var(--ink)}
+.scard-body span{font-size:14.5px;color:var(--ink-soft)}
+
+.story-feed{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:8px max(18px,var(--sar)) 18px max(18px,var(--sal));
+  max-width:760px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px;
+}
+.chat-row{display:flex;gap:11px;align-items:flex-start;animation:popIn .24s ease-out}
+.chat-row.right{flex-direction:row-reverse}
+.avatar{
+  width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;
+  font-family:var(--f-ui);font-weight:700;font-size:17px;color:#fff;background:var(--purple);
+}
+.chat-row.right .avatar{background:var(--blue)}
+.bubble{
+  background:var(--card);border:2.5px solid var(--line);border-radius:20px;padding:12px 15px;
+  box-shadow:var(--shadow);max-width:84%;display:flex;flex-direction:column;gap:6px;
+}
+.bubble-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bubble-spk{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em}
+.bubble-es{font-family:var(--f-ui);font-size:19px;font-weight:600;line-height:1.3}
+.bubble-en{font-size:14.5px;color:var(--blue);padding-top:4px;border-top:1.5px dashed var(--line)}
+.bubble-acts{display:flex;gap:7px;align-items:center}
+.mini-btn{
+  height:32px;padding:0 10px;border-radius:999px;background:var(--ground);border:1.5px solid var(--line);
+  font-family:var(--f-ui);font-size:12.5px;font-weight:600;color:var(--ink-soft);
+  display:inline-flex;align-items:center;gap:4px;
+}
+.mini-btn svg{width:14px;height:14px}
+.story-check{
+  background:var(--card);border:3px solid var(--purple);border-radius:22px;padding:15px 17px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;animation:popIn .24s ease-out;
+}
+.story-check h3{font-family:var(--f-ui);font-size:18.5px;margin:0;color:var(--purple)}
+.story-opts{display:flex;flex-direction:column;gap:8px}
+.story-opt{
+  text-align:left;padding:11px 14px;border-radius:14px;background:var(--ground);
+  border:2px solid var(--line);font-family:var(--f-ui);font-size:16px;font-weight:600;
+}
+.story-opt.ok{border-color:var(--green);background:var(--green-soft)}
+.story-opt.bad{border-color:var(--red);background:var(--red-soft);opacity:.45;pointer-events:none}
+
+/* FIXED BROWSE WORD CARDS SCREEN */
+.study-wrap{
+  flex:1;display:flex;flex-direction:column;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:0 max(18px,var(--sar)) max(24px,var(--sab)) max(18px,var(--sal));
+  max-width:1060px;width:100%;margin:0 auto;gap:12px;
+}
+.rule-banner{
+  background:var(--blue-soft);border:2px solid var(--blue);border-radius:18px;
+  padding:12px 16px;font-size:15px;line-height:1.4;flex:none;
+}
+.rule-banner b{font-family:var(--f-ui);color:var(--blue);text-transform:uppercase;font-size:12.5px;letter-spacing:.06em;display:block;margin-bottom:2px}
+.deck-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));
+  gap:14px;align-content:start;grid-auto-rows:max-content;
+}
+.fcard{
+  background:var(--card);border:2.5px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;
+  transition:transform .12s,border-color .15s;
+}
+.fcard:active{transform:scale(.98)}
+.fcard.speaking{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.fcard-img{width:100%;height:142px;flex:none;background:var(--ground);overflow:hidden;position:relative;display:grid;place-items:center}
+.fcard-img img,.fcard-img svg{width:100%;height:100%;object-fit:cover;display:block}
+.fcard-tier{
+  position:absolute;top:8px;right:8px;padding:3px 9px;border-radius:999px;
+  background:rgba(20,28,40,.78);color:#fff;font-family:var(--f-ui);font-size:11.5px;font-weight:600;
+}
+.fcard-tier.mastered{background:var(--green)}
+.fcard-body{padding:11px 13px;display:flex;flex-direction:column;gap:3px}
+.fcard-head{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.fcard-es{font-family:var(--f-ui);font-size:19.5px;font-weight:700;color:var(--accent);line-height:1.2}
+.fcard-en{font-size:14.5px;color:var(--ink-soft);font-weight:700}
+.fcard-note{
+  margin-top:6px;padding-top:7px;border-top:1.5px dashed var(--line);
+  font-size:13.5px;color:var(--ink);line-height:1.35;
+}
+
 /* Bottom bar */
 .bar{
   display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;
@@ -349,42 +568,23 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   min-height:74px;flex:none;
 }
 .act{
-  height:54px;min-width:136px;padding:0 22px;border-radius:27px;
+  height:52px;min-width:132px;padding:0 22px;border-radius:26px;
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  font-family:var(--f-ui);font-weight:600;font-size:18px;box-shadow:var(--shadow);
+  font-family:var(--f-ui);font-weight:600;font-size:17.5px;box-shadow:var(--shadow);
   transition:transform .12s;
 }
 .act:active{transform:scale(.96)}
 .act.plain{background:var(--card);border:2px solid var(--line);color:var(--ink)}
-.act.go{background:var(--green);color:#fff;min-width:170px}
-.act.accent{background:var(--accent);color:#fff;min-width:170px}
+.act.go{background:var(--green);color:#fff;min-width:166px}
+.act.accent{background:var(--accent);color:#fff;min-width:166px}
+.act.purple{background:var(--purple);color:#fff;min-width:166px}
 .act[disabled]{opacity:.35;pointer-events:none}
-.act svg{width:21px;height:21px}
-
-/* FLASHCARD STUDY SCREEN */
-.deck-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;
-  padding:4px max(18px,var(--sar)) max(24px,var(--sab)) max(18px,var(--sal));
-  max-width:1040px;width:100%;margin:0 auto;overflow-y:auto;flex:1;
-}
-.fcard{
-  background:var(--card);border:2.5px solid var(--line);border-radius:20px;overflow:hidden;
-  box-shadow:var(--shadow);text-align:left;display:flex;flex-direction:column;
-  transition:transform .12s,border-color .15s;
-}
-.fcard:active{transform:scale(.97)}
-.fcard.speaking{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
-.fcard-img{width:100%;aspect-ratio:16/10;background:var(--ground);overflow:hidden;display:grid;place-items:center}
-.fcard-img img{width:100%;height:100%;object-fit:cover;display:block}
-.fcard-img svg{width:100%;height:100%;display:block}
-.fcard-body{padding:11px 13px;display:flex;flex-direction:column;gap:2px}
-.fcard-es{font-family:var(--f-ui);font-size:20px;font-weight:700;color:var(--accent)}
-.fcard-en{font-size:15px;color:var(--ink-soft);font-weight:700}
+.act svg{width:20px;height:20px}
 
 /* END SCREEN */
 .end-wrap{
   flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  padding:20px;max-width:680px;width:100%;margin:0 auto;text-align:center;overflow-y:auto;
+  padding:20px;max-width:720px;width:100%;margin:0 auto;text-align:center;overflow-y:auto;
 }
 .end-wrap h1{font-family:var(--f-ui);font-size:clamp(28px,5vw,38px);margin:0}
 .end-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
@@ -395,19 +595,19 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 .stat-box b{display:block;font-family:var(--f-ui);font-size:26px;color:var(--accent)}
 .stat-box.green b{color:var(--green)}
 .stat-box.gold b{color:var(--gold)}
-.stat-box span{font-size:13px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.stat-box span{font-size:12.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
 .review-list{
   width:100%;background:var(--card);border:2.5px solid var(--line);border-radius:20px;
   padding:14px 16px;text-align:left;
 }
-.review-list h3{font-family:var(--f-ui);font-size:15px;margin:0 0 10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
+.review-list h3{font-family:var(--f-ui);font-size:14.5px;margin:0 0 10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.06em}
 .review-chips{display:flex;flex-wrap:wrap;gap:8px}
 .rchip{
   display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:14px;
-  background:var(--ground);border:2px solid var(--line);font-family:var(--f-ui);font-size:15px;
+  background:var(--ground);border:2px solid var(--line);font-family:var(--f-ui);font-size:15px;text-align:left;
 }
 .rchip b{color:var(--accent)}
-.rchip svg{width:16px;height:16px;color:var(--blue)}
+.rchip svg{width:16px;height:16px;color:var(--blue);flex:none}
 
 /* SETTINGS MODAL */
 .modal-bg{
@@ -415,16 +615,16 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   display:grid;place-items:center;padding:18px;
 }
 .modal{
-  width:min(100%,460px);background:var(--card);border-radius:24px;border:2.5px solid var(--line);
+  width:min(100%,490px);background:var(--card);border-radius:24px;border:2.5px solid var(--line);
   padding:20px 22px;box-shadow:0 20px 44px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:14px;
 }
-.modal h2{font-family:var(--f-ui);margin:0;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+.modal h2{font-family:var(--f-ui);margin:0;font-size:23px;display:flex;justify-content:space-between;align-items:center}
 .set-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.set-row label{font-family:var(--f-ui);font-size:16px}
-.seg{display:flex;gap:6px}
+.set-row label{font-family:var(--f-ui);font-size:15.5px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{
-  padding:8px 13px;border-radius:12px;border:2px solid var(--line);background:var(--ground);
-  font-family:var(--f-ui);font-size:14px;font-weight:600;
+  padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--ground);
+  font-family:var(--f-ui);font-size:13.5px;font-weight:600;
 }
 .seg button.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
 
@@ -448,12 +648,14 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 <section class="screen on" id="s-home">
   <div class="home">
     <div class="hometop">
-      <div class="brand">Spanish Explorer<small>Match English &amp; Spanish with native audio, real photos, and sentences</small></div>
+      <div class="brand">Spanish Explorer<small>120 words, 80 sentences, 5 two-voice mini-stories, and native audio</small></div>
       <div class="top-right">
-        <div class="xp-bar-chip" id="home-xp-chip">
+        <div class="xp-bar-chip">
+          <span class="streak-num" id="home-streak">1d</span>
+          <span>&middot;</span>
           <span class="xp-num" id="home-xp">0 XP</span>
           <span>&middot;</span>
-          <span class="mast-num" id="home-mast">0 / 60</span>
+          <span class="mast-num" id="home-mast">0 / 120</span>
         </div>
         <a class="iconbtn" href="../" aria-label="All games" data-label="Games"><span data-icon="grid"></span></a>
         <button class="iconbtn" id="btn-settings" aria-label="Settings" data-label="Settings"><span data-icon="gear"></span></button>
@@ -461,46 +663,82 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       </div>
     </div>
 
+    <div class="home-ribbon">
+      <div class="review-banner" id="smart-review-box">
+        <div>
+          <b id="sr-title">Smart Review</b>
+          <span id="sr-sub">Spaced repetition keeps your mastered Spanish fresh.</span>
+        </div>
+        <button class="review-go" id="btn-smart-review">Review</button>
+      </div>
+      <div class="quests-box">
+        <div class="quests-hdr"><span>Daily Quests (+25 XP each)</span><span id="quests-done-lbl">0 / 3</span></div>
+        <div class="quests-row" id="quests-row"></div>
+      </div>
+    </div>
+
     <div class="sec-hdr">
       <span>1. Choose a Topic Pack</span>
-      <button class="pill-toggle" id="btn-study-pack">Browse Word Cards</button>
+      <div class="sec-actions">
+        <button class="pill-toggle accent" id="btn-mix-all"><span data-icon="pk_all"></span>Mix All (120)</button>
+        <button class="pill-toggle" id="btn-study-pack">Browse Word Cards</button>
+      </div>
     </div>
     <div class="pack-grid" id="pack-grid"></div>
 
     <div class="sec-hdr"><span>2. Choose a Game Mode</span></div>
-    <div class="modes">
+    <div class="modes-top">
       <div class="mcard featured">
         <span class="mcard-tag">Featured Match Game</span>
         <h2>Match Pairs</h2>
-        <p>Tap matching Spanish and English cards with photos, native pronunciation, and combo multipliers.</p>
+        <p>Tap matching Spanish and English tiles with native audio, cue fading (1.5x XP picture-free), and buffered 60s Match Rush.</p>
         <div class="mcard-actions">
-          <button class="btn-primary" id="btn-match-waves"><span data-icon="play"></span>3 Waves</button>
+          <button class="btn-primary" id="btn-match-waves"><span data-icon="play"></span><span id="lbl-waves">3 Waves</span></button>
           <button class="btn-secondary" id="btn-match-rush"><span data-icon="bolt"></span>60s Rush</button>
         </div>
       </div>
 
+      <div class="mcard story-card">
+        <span class="mcard-tag purple">Interactive Dialogues</span>
+        <h2>Mini-Stories</h2>
+        <p>Follow 5 funny two-voice Spanish stories, tap any line to translate, and answer quick checks.</p>
+        <div class="mcard-actions">
+          <button class="btn-primary purple" id="btn-open-stories"><span data-icon="book"></span><span id="lbl-stories">5 Stories</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modes-bot">
       <div class="mcard">
-        <span class="mcard-tag">Visual + Listening</span>
-        <h2>Picture &amp; Sound Quiz</h2>
-        <p>Look at real photos, listen in normal or slow Spanish, and match the right translation.</p>
+        <span class="mcard-tag">Audio + Photo Quiz</span>
+        <h2>Listen &amp; Match</h2>
+        <p>Mixes audio-only listening, photo prompts, and Spanish recognition with normal and slow replay.</p>
         <div class="mcard-actions">
           <button class="btn-primary blue" id="btn-start-quiz"><span data-icon="play"></span>Play Quiz</button>
         </div>
       </div>
 
       <div class="mcard">
-        <span class="mcard-tag green">Duolingo Word Bank</span>
+        <span class="mcard-tag green">Word Bank</span>
         <h2>Build the Sentence</h2>
-        <p>Tap Spanish word tiles in order to translate real mini-sentences and learn quick grammar tips.</p>
+        <p>Assemble Spanish sentences from normalized tiles with tap-to-peek glossary clues and grammar tips.</p>
         <div class="mcard-actions">
           <button class="btn-primary green" id="btn-start-sent"><span data-icon="play"></span>Build Sentences</button>
         </div>
       </div>
+
+      <div class="mcard">
+        <span class="mcard-tag gold">Active Recall</span>
+        <h2>Word Forge</h2>
+        <p>Spell Spanish words from memory (type or letter tiles) or run an <em>el / la</em> gender and verb sprint.</p>
+        <div class="mcard-actions">
+          <button class="btn-primary gold" id="btn-start-spell"><span data-icon="edit"></span>Spell It</button>
+          <button class="btn-secondary" id="btn-start-sprint"><span data-icon="bolt"></span>El/La &amp; Verbs</button>
+        </div>
+      </div>
     </div>
 
-    <div class="home-foot">
-      <span class="best-badge" id="home-best"></span>
-    </div>
+    <div class="home-foot" id="home-best"></div>
   </div>
 </section>
 
@@ -513,7 +751,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       <div class="track-label" id="m-label">Wave 1 / 3</div>
     </div>
     <div class="combo-pill" id="m-combo" hidden>x1</div>
-    <button class="pill-toggle on" id="btn-toggle-pics">Pictures: On</button>
+    <button class="pill-toggle" id="btn-cycle-cues">Cues: Auto Fade</button>
   </div>
   <div class="match-stage" id="match-stage">
     <div class="match-cols">
@@ -526,10 +764,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         <div id="col-en" class="match-col"></div>
       </div>
     </div>
+    <div class="match-flash-bar" id="match-flash">Match a Spanish card with its English meaning.</div>
   </div>
 </section>
 
-<!-- PICTURE & SOUND QUIZ SCREEN -->
+<!-- LISTEN & MATCH QUIZ SCREEN -->
 <section class="screen" id="s-quiz">
   <div class="strip">
     <button class="iconbtn" id="btn-quiz-home" aria-label="Home" data-label="Home"><span data-icon="home"></span></button>
@@ -543,7 +782,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   <div class="bar" id="quiz-bar"></div>
 </section>
 
-<!-- SENTENCE BUILDER SCREEN -->
+<!-- BUILD THE SENTENCE SCREEN -->
 <section class="screen" id="s-sent">
   <div class="strip">
     <button class="iconbtn" id="btn-sent-home" aria-label="Home" data-label="Home"><span data-icon="home"></span></button>
@@ -557,14 +796,60 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   <div class="bar" id="sent-bar"></div>
 </section>
 
-<!-- STUDY WORD CARDS SCREEN -->
+<!-- WORD FORGE SCREEN (SPELL IT + GENDER/VERB SPRINT) -->
+<section class="screen" id="s-forge">
+  <div class="strip">
+    <button class="iconbtn" id="btn-forge-home" aria-label="Home" data-label="Home"><span data-icon="home"></span></button>
+    <div class="track-wrap">
+      <div class="track"><div class="track-fill" id="f-fill"></div></div>
+      <div class="track-label" id="f-label">1 / 8</div>
+    </div>
+    <div class="combo-pill" id="f-combo" hidden>x1</div>
+    <div class="seg-pill" id="spell-input-mode" hidden>
+      <button id="sm-type" class="on">Keyboard</button>
+      <button id="sm-tiles">Letter Tiles</button>
+    </div>
+  </div>
+  <div class="forge-stage" id="forge-stage"></div>
+  <div class="bar" id="forge-bar"></div>
+</section>
+
+<!-- MINI-STORIES SHELF -->
+<section class="screen" id="s-stories">
+  <div class="strip">
+    <button class="iconbtn" id="btn-stories-home" aria-label="Home" data-label="Home"><span data-icon="home"></span></button>
+    <div class="brand" style="font-size:24px;flex:1">Mini-Stories</div>
+  </div>
+  <div class="story-shelf" id="story-shelf"></div>
+</section>
+
+<!-- MINI-STORY READER -->
+<section class="screen" id="s-story-play">
+  <div class="strip">
+    <button class="iconbtn" id="btn-story-back" aria-label="Stories" data-label="Stories"><span data-icon="home"></span></button>
+    <div class="track-wrap">
+      <div class="track"><div class="track-fill" id="st-fill"></div></div>
+      <div class="track-label" id="st-label">Story</div>
+    </div>
+  </div>
+  <div class="story-feed" id="story-feed"></div>
+  <div class="bar" id="story-bar"></div>
+</section>
+
+<!-- STUDY WORD CARDS SCREEN (FIXED CSS GRID + FLIP NOTES) -->
 <section class="screen" id="s-study">
   <div class="strip">
     <button class="iconbtn" id="btn-study-home" aria-label="Back" data-label="Back"><span data-icon="home"></span></button>
-    <div class="brand" style="font-size:23px;flex:1" id="study-title">Word Cards</div>
-    <button class="pill-toggle on" id="btn-study-slow">Normal speed</button>
+    <div class="brand" style="font-size:22px;flex:1" id="study-title">Word Cards</div>
+    <div class="seg-pill" id="study-speed-seg">
+      <button id="sp-norm" class="on">Normal</button>
+      <button id="sp-slow">Slow (0.7x)</button>
+    </div>
   </div>
-  <div class="deck-grid" id="deck-grid"></div>
+  <div class="study-wrap">
+    <div class="rule-banner" id="study-rule"></div>
+    <div class="deck-grid" id="deck-grid"></div>
+  </div>
 </section>
 
 <!-- END SCREEN -->
@@ -592,10 +877,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       </div>
     </div>
     <div class="set-row">
-      <label>Match tile pictures</label>
-      <div class="seg">
-        <button id="set-pics-on">Shown</button>
-        <button id="set-pics-off">Hidden (Hard)</button>
+      <label>Match tile photos</label>
+      <div class="seg" id="set-cue-seg">
+        <button data-cue="auto">Auto Fade</button>
+        <button data-cue="on">Always On</button>
+        <button data-cue="off">Off (1.5x XP)</button>
       </div>
     </div>
     <div class="set-row">
@@ -607,8 +893,12 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       </div>
     </div>
     <div class="set-row" style="padding-top:6px;border-top:1.5px solid var(--line)">
+      <label>Offline travel cache</label>
+      <button class="btn-secondary" id="btn-cache-offline" style="min-height:40px;font-size:14px">Cache Photos &amp; Audio</button>
+    </div>
+    <div class="set-row">
       <label>Reset XP &amp; progress</label>
-      <button class="btn-secondary" id="btn-reset-prog" style="height:40px;font-size:14px">Reset Progress</button>
+      <button class="btn-secondary" id="btn-reset-prog" style="min-height:40px;font-size:14px">Reset Progress</button>
     </div>
   </div>
 </div>
@@ -616,7 +906,10 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 <div class="toast" id="toast"></div>
 </div>
 
+<script src="data.js"></script>
 <script>
+const { CUSTOM_VISUALS, PACKS, WORDS, SENTENCES, VERB_DRILLS, STORIES } = window.SP_DATA;
+
 // ==================== ICONS ====================
 const ICONS = {
   grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>',
@@ -625,175 +918,51 @@ const ICONS = {
   close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5.5v13l11-6.5-11-6.5Z"/></svg>',
   bolt:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>',
   next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>',
   sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>',
   turtle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15c0-4.4 3.1-7.5 7.5-7.5S19 10.6 19 15H4Z"/><path d="M19 13h2.2a1.8 1.8 0 0 1 0 3.6H19"/><path d="M7 15v3M16 15v3M8 10.5l3.5 1.5 3.5-1.5M11.5 7.5V15"/></svg>',
   hint:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.3 1 2.1V17h6v-.2c0-.8.3-1.6 1-2.1A7 7 0 0 0 12 2Z"/></svg>',
   fullscreen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>',
   fullscreenExit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 10H4m6 0V4m0 6L3 3m11 7h6m-6 0V4m0 6l7-7"/></svg>',
-  // Pack icons
-  pk_all:'<svg viewBox="0 0 24 24" fill="none" stroke="#D45428" stroke-width="2.2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',
+  pk_all:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.1 8.3 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 8.9 8.3 12 2"/></svg>',
   pk_food:'<svg viewBox="0 0 24 24" fill="none" stroke="#D45428" stroke-width="2.1" stroke-linecap="round"><path d="M12 7c2.5-2.5 7-1 7 4 0 5-3.5 9-7 9s-7-4-7-9c0-5 4.5-6.5 7-4Z"/><path d="M12 7c0-2.5 1.5-4 3-4.5"/></svg>',
   pk_animals:'<svg viewBox="0 0 24 24" fill="none" stroke="#2A8C53" stroke-width="2.1" stroke-linecap="round"><circle cx="7.5" cy="9" r="2"/><circle cx="16.5" cy="9" r="2"/><circle cx="12" cy="6.5" r="2"/><path d="M7.5 15.5c0-2.2 2-3.5 4.5-3.5s4.5 1.3 4.5 3.5c0 2-1.8 3-4.5 3s-4.5-1-4.5-3Z"/></svg>',
   pk_places:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E669A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 1 0-14 0C5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>',
-  pk_verbs:'<svg viewBox="0 0 24 24" fill="none" stroke="#D6921A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="5" r="2"/><path d="m7 20 3.5-6 3 2 2 4M9 11l3-2 3.5 2.5L19 10"/></svg>',
-  pk_phrases:'<svg viewBox="0 0 24 24" fill="none" stroke="#7E4AA8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>',
-  pk_basics:'<svg viewBox="0 0 24 24" fill="none" stroke="#2A8C53" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>'
+  pk_verbs:'<svg viewBox="0 0 24 24" fill="none" stroke="#C78412" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="5" r="2"/><path d="m7 20 3.5-6 3 2 2 4M9 11l3-2 3.5 2.5L19 10"/></svg>',
+  pk_power:'<svg viewBox="0 0 24 24" fill="none" stroke="#D45428" stroke-width="2.2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg>',
+  pk_phrases:'<svg viewBox="0 0 24 24" fill="none" stroke="#7342A8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7.1L4 20l1.2-4.6A8 8 0 1 1 21 12Z"/><path d="M8.5 11.5h7M8.5 14.5h4.5"/></svg>',
+  pk_basics:'<svg viewBox="0 0 24 24" fill="none" stroke="#2A8C53" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  pk_questions:'<svg viewBox="0 0 24 24" fill="none" stroke="#1E669A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.6-2.5 2-2.5 3.7"/><circle cx="12" cy="17.2" r=".8" fill="currentColor"/></svg>',
+  pk_school:'<svg viewBox="0 0 24 24" fill="none" stroke="#7342A8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9 12 4l9 5-9 5-9-5Z"/><path d="M6 11v5c0 1.8 2.7 3 6 3s6-1.2 6-3v-5"/></svg>',
+  pk_feelings:'<svg viewBox="0 0 24 24" fill="none" stroke="#C78412" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5a4.2 4.2 0 0 0 7 0"/></svg>'
 };
 
-// ==================== BESPOKE SVG VISUALS FOR PHRASES, COLORS & TIME ====================
-function svgCard(bg, inner) {
-  return `<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" fill="${bg}"/>${inner}</svg>`;
+// ==================== STATE, TIERED SRS & DAILY QUESTS ====================
+const KEY = 'spanish-explorer-v2';
+const LEGACY_KEY = 'spanish-explorer-v1';
+const DAY_MS = 86400000;
+const SRS_INTERVALS = [0, 1 * DAY_MS, 3 * DAY_MS, 7 * DAY_MS, 14 * DAY_MS];
+
+function todayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
-const CUSTOM_VISUALS = {
-  // Colors
-  rojo: svgCard('#FCE5E5', '<circle cx="80" cy="55" r="34" fill="#D93838"/><circle cx="69" cy="43" r="8" fill="#FFFFFF" opacity=".32"/>'),
-  azul: svgCard('#DCEEFB', '<circle cx="80" cy="55" r="34" fill="#1F6EC4"/><circle cx="69" cy="43" r="8" fill="#FFFFFF" opacity=".32"/>'),
-  verde: svgCard('#DAF3E4', '<circle cx="80" cy="55" r="34" fill="#2A9454"/><circle cx="69" cy="43" r="8" fill="#FFFFFF" opacity=".32"/>'),
-  amarillo: svgCard('#FEF6D4', '<circle cx="80" cy="55" r="34" fill="#F0B81D"/><circle cx="69" cy="43" r="8" fill="#FFFFFF" opacity=".38"/>'),
-  morado: svgCard('#EFE2FA', '<circle cx="80" cy="55" r="34" fill="#7D3FC0"/><circle cx="69" cy="43" r="8" fill="#FFFFFF" opacity=".32"/>'),
-  // Time & speed
-  hoy: svgCard('#FEF1D6', '<rect x="44" y="24" width="72" height="64" rx="12" fill="#FFFFFF" stroke="#D45428" stroke-width="5"/><rect x="44" y="24" width="72" height="20" rx="8" fill="#D45428"/><circle cx="80" cy="65" r="13" fill="#F0B81D"/>'),
-  manana: svgCard('#DCEEFB', '<path d="M22 80 Q80 62 138 80 L138 110 L22 110 Z" fill="#2A8C53"/><circle cx="80" cy="68" r="22" fill="#F5B429"/><path d="M80 28v11M51 40l8 8M109 40l-8 8M112 58h14" stroke="#E57B28" stroke-width="5" stroke-linecap="round"/>'),
-  siempre: svgCard('#E6F0FB', '<path d="M48 55c0-13 18-17 32 0s32 13 32 0-18-17-32 0-32 13-32 0Z" fill="none" stroke="#1E669A" stroke-width="9" stroke-linecap="round"/>'),
-  rapido: svgCard('#FCE7DA', '<path d="M90 18 46 60h28l-6 34 46-44H86l4-32Z" fill="#E56B38" stroke="#A63414" stroke-width="3" stroke-linejoin="round"/>'),
-  despacio: svgCard('#DAF3E4', '<path d="M40 72c0-22 17-36 38-36s38 14 38 36H40Z" fill="#2A8C53"/><circle cx="122" cy="62" r="10" fill="#52B778"/><circle cx="125" cy="59" r="2.2" fill="#1E293B"/><rect x="52" y="72" width="12" height="14" rx="5" fill="#52B778"/><rect x="94" y="72" width="12" height="14" rx="5" fill="#52B778"/><path d="M62 48l16 8 16-8M78 36v36" stroke="#1E5D37" stroke-width="3.5" fill="none"/>'),
-  // Everyday phrases
-  buenos_dias: svgCard('#FFF0CC', '<circle cx="80" cy="62" r="24" fill="#F29F1D"/><path d="M80 22v10M48 34l7 7M112 34l-7 7M34 62h10M116 62h10" stroke="#E06D22" stroke-width="5" stroke-linecap="round"/><rect x="0" y="78" width="160" height="32" fill="#3C9A63"/>'),
-  como_estas: svgCard('#DCEEFB', '<rect x="30" y="24" width="100" height="58" rx="22" fill="#1E669A"/><path d="M52 80 L42 96 L68 80 Z" fill="#1E669A"/><circle cx="64" cy="48" r="5" fill="#FFFFFF"/><circle cx="96" cy="48" r="5" fill="#FFFFFF"/><path d="M64 62 Q80 74 96 62" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>'),
-  muchas_gracias: svgCard('#FCE7E9', '<path d="M80 88 C42 62 34 36 52 26 C64 20 75 28 80 38 C85 28 96 20 108 26 C126 36 118 62 80 88 Z" fill="#D94558"/>'),
-  por_favor: svgCard('#EDE4FB', '<polygon points="80,20 93,46 122,50 101,69 106,96 80,82 54,96 59,69 38,50 67,46" fill="#8C54C7"/>'),
-  lo_siento: svgCard('#E5ECF3', '<path d="M46 70h68a18 18 0 0 0 2-36 26 26 0 0 0-50-6 18 18 0 0 0-20 42Z" fill="#7C96B0"/><path d="M62 80l-4 12M80 80l-4 12M98 80l-4 12" stroke="#1E669A" stroke-width="4.5" stroke-linecap="round"/>'),
-  no_entiendo: svgCard('#FBEBD0', '<circle cx="80" cy="55" r="34" fill="#D6921A"/><path d="M69 44a11 11 0 1 1 17 9c-4 3-6 5-6 10" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/><circle cx="80" cy="75" r="4.5" fill="#FFFFFF"/>'),
-  donde_esta: svgCard('#D9EFE0', '<circle cx="80" cy="55" r="34" fill="#FFFFFF" stroke="#2A8C53" stroke-width="6"/><polygon points="80,30 90,55 80,80 70,55" fill="#D45428"/><polygon points="80,55 90,55 80,80 70,55" fill="#1E669A"/>'),
-  hasta_luego: svgCard('#DCEEFB', '<circle cx="80" cy="55" r="33" fill="#2E7DB5"/><path d="M62 66 Q80 42 98 46" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round"/><path d="M88 36 L102 46 L90 58" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'),
-  tengo_hambre: svgCard('#FCE7DA', '<circle cx="80" cy="55" r="32" fill="#FFFFFF" stroke="#D45428" stroke-width="5"/><circle cx="80" cy="55" r="20" fill="#FBF0D1"/><path d="M36 32v46M30 32v14M42 32v14M124 32v46M124 32c6 6 6 18 0 24" stroke="#5A687A" stroke-width="4.5" stroke-linecap="round" fill="none"/>'),
-  me_gusta: svgCard('#DAF3E4', '<circle cx="80" cy="55" r="34" fill="#2A8C53"/><path d="M62 56 L75 69 L100 42" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>')
-};
 
-// ==================== CURRICULUM DATA (6 PACKS, 60 WORDS, 24 SENTENCES) ====================
-const PACKS = [
-  { id: 'all', name: 'Mix All', icon: 'pk_all' },
-  { id: 'food', name: 'Food & Drinks', icon: 'pk_food' },
-  { id: 'animals', name: 'Animals & Nature', icon: 'pk_animals' },
-  { id: 'places', name: 'Places & Travel', icon: 'pk_places' },
-  { id: 'verbs', name: 'Action Verbs', icon: 'pk_verbs' },
-  { id: 'phrases', name: 'Everyday Phrases', icon: 'pk_phrases' },
-  { id: 'basics', name: 'Colors & Time', icon: 'pk_basics' }
-];
-
-const WORDS = [
-  // Food & Drinks (10)
-  { id: 'manzana', pack: 'food', es: 'la manzana', en: 'apple', img: 'img/manzana.jpg', note: 'Feminine noun: uses "la" (the) or "una" (a).' },
-  { id: 'pan', pack: 'food', es: 'el pan', en: 'bread', img: 'img/pan.jpg', note: 'A bakery is a "panadería" — built right from "pan".' },
-  { id: 'queso', pack: 'food', es: 'el queso', en: 'cheese', img: 'img/queso.jpg', note: 'That is where the word "quesadilla" comes from.' },
-  { id: 'agua', pack: 'food', es: 'el agua', en: 'water', img: 'img/agua.jpg', note: 'Fun trick: "agua" is feminine, but uses "el" so two "a" sounds do not run together.' },
-  { id: 'naranja', pack: 'food', es: 'la naranja', en: 'orange', img: 'img/naranja.jpg', note: 'Works for both the fruit and the color orange.' },
-  { id: 'huevo', pack: 'food', es: 'el huevo', en: 'egg', img: 'img/huevo.jpg', note: 'The "h" in Spanish is always completely silent.' },
-  { id: 'fresa', pack: 'food', es: 'la fresa', en: 'strawberry', img: 'img/fresa.jpg', note: 'In parts of South America, strawberries are also called "frutillas".' },
-  { id: 'chocolate', pack: 'food', es: 'el chocolate', en: 'chocolate', img: 'img/chocolate.jpg', note: 'Comes from Nahuatl (Aztec) "xocolatl" and entered English through Spanish.' },
-  { id: 'sopa', pack: 'food', es: 'la sopa', en: 'soup', img: 'img/sopa.jpg', note: 'Close cognate with English "soup".' },
-  { id: 'helado', pack: 'food', es: 'el helado', en: 'ice cream', img: 'img/helado.jpg', note: 'Literally means "frozen" — from "hielo" (ice).' },
-
-  // Animals & Nature (10)
-  { id: 'perro', pack: 'animals', es: 'el perro', en: 'dog', img: 'img/perro.jpg', note: 'Double "rr" gets a rolled tongue trill; single "r" is a quick tap.' },
-  { id: 'gato', pack: 'animals', es: 'el gato', en: 'cat', img: 'img/gato.jpg', note: 'Use "el gato" for a male cat and "la gata" for a female cat.' },
-  { id: 'pajaro', pack: 'animals', es: 'el pájaro', en: 'bird', img: 'img/pajaro.jpg', note: 'The Spanish "j" sounds like a strong English "h" (PAH-ha-roh).' },
-  { id: 'caballo', pack: 'animals', es: 'el caballo', en: 'horse', img: 'img/caballo.jpg', note: 'Double "ll" sounds like a "y" (ka-BAH-yoh).' },
-  { id: 'tortuga', pack: 'animals', es: 'la tortuga', en: 'turtle', img: 'img/tortuga.jpg', note: 'Used for both sea turtles and land tortoises.' },
-  { id: 'mariposa', pack: 'animals', es: 'la mariposa', en: 'butterfly', img: 'img/mariposa.jpg', note: 'Monarch butterflies migrate thousands of miles to forests in Mexico.' },
-  { id: 'oso', pack: 'animals', es: 'el oso', en: 'bear', img: 'img/oso.jpg', note: 'A teddy bear is an "osito" (little bear).' },
-  { id: 'montana', pack: 'animals', es: 'la montaña', en: 'mountain', img: 'img/montana.jpg', note: 'The tilde over "ñ" makes an "ny" sound, just like in "canyon".' },
-  { id: 'rio', pack: 'animals', es: 'el río', en: 'river', img: 'img/rio.jpg', note: 'You see this word in US place names like Rio Grande ("Big River").' },
-  { id: 'bosque', pack: 'animals', es: 'el bosque', en: 'forest', img: 'img/bosque.jpg', note: 'Remember "qu" before "e" or "i" sounds like "k" (BOHS-keh).' },
-
-  // Places & Travel (10)
-  { id: 'playa', pack: 'places', es: 'la playa', en: 'beach', img: 'img/playa.jpg', note: 'One of the most recognizable coastal Spanish words.' },
-  { id: 'ciudad', pack: 'places', es: 'la ciudad', en: 'city', img: 'img/ciudad.jpg', note: 'Almost every Spanish noun ending in "-dad" is feminine.' },
-  { id: 'biblioteca', pack: 'places', es: 'la biblioteca', en: 'library', img: 'img/biblioteca.jpg', note: 'Watch out for the false friend: "librería" actually means bookstore.' },
-  { id: 'tren', pack: 'places', es: 'el tren', en: 'train', img: 'img/tren.jpg', note: 'Close cognate with English "train".' },
-  { id: 'puente', pack: 'places', es: 'el puente', en: 'bridge', img: 'img/puente.jpg', note: 'A long holiday weekend in Spanish is also playfully called a "puente" (bridge).' },
-  { id: 'mercado', pack: 'places', es: 'el mercado', en: 'market', img: 'img/mercado.jpg', note: 'A supermarket is a "supermercado".' },
-  { id: 'escuela', pack: 'places', es: 'la escuela', en: 'school', img: 'img/escuela.jpg', note: 'In Spain and parts of Latin America, people also say "el colegio".' },
-  { id: 'museo', pack: 'places', es: 'el museo', en: 'museum', img: 'img/museo.jpg', note: 'Easy cognate — just swap "-um" for "-o".' },
-  { id: 'parque', pack: 'places', es: 'el parque', en: 'park', img: 'img/parque.jpg', note: '"qu" sounds like "k" (PAR-keh).' },
-  { id: 'casa', pack: 'places', es: 'la casa', en: 'house', img: 'img/casa.jpg', note: 'Used in the warm greeting "Mi casa es tu casa" (My home is your home).' },
-
-  // Action Verbs (10)
-  { id: 'correr', pack: 'verbs', es: 'correr', en: 'to run', img: 'img/correr.jpg', note: 'Verbs ending in "-ar", "-er", or "-ir" are the basic "to ___" form.' },
-  { id: 'leer', pack: 'verbs', es: 'leer', en: 'to read', img: 'img/leer.jpg', note: 'Pronounce both "e" vowels clearly (leh-EHR).' },
-  { id: 'nadar', pack: 'verbs', es: 'nadar', en: 'to swim', img: 'img/nadar.jpg', note: 'Regular "-ar" verb: "yo nado" (I swim), "ella nada" (she swims).' },
-  { id: 'cocinar', pack: 'verbs', es: 'cocinar', en: 'to cook', img: 'img/cocinar.jpg', note: 'Related to "la cocina" (the kitchen).' },
-  { id: 'escribir', pack: 'verbs', es: 'escribir', en: 'to write', img: 'img/escribir.jpg', note: 'Same Latin root as English "scribe" and "describe".' },
-  { id: 'cantar', pack: 'verbs', es: 'cantar', en: 'to sing', img: 'img/cantar.jpg', note: 'A singer is "un cantante" or "una cantante".' },
-  { id: 'viajar', pack: 'verbs', es: 'viajar', en: 'to travel', img: 'img/viajar.jpg', note: 'Same root as the English word "voyage".' },
-  { id: 'dormir', pack: 'verbs', es: 'dormir', en: 'to sleep', img: 'img/dormir.jpg', note: 'Same root as English "dormitory" and "dormant".' },
-  { id: 'dibujar', pack: 'verbs', es: 'dibujar', en: 'to draw', img: 'img/dibujar.jpg', note: 'A drawing is "un dibujo".' },
-  { id: 'jugar', pack: 'verbs', es: 'jugar', en: 'to play', img: 'img/jugar.jpg', note: 'Used for games and sports (playing an instrument uses "tocar").' },
-
-  // Everyday Phrases (10)
-  { id: 'buenos_dias', pack: 'phrases', es: 'Buenos días', en: 'Good morning', note: '"Días" is masculine even though it ends in "-a", so it takes "buenos".' },
-  { id: 'como_estas', pack: 'phrases', es: '¿Cómo estás?', en: 'How are you?', note: 'Spanish starts questions with an upside-down question mark (¿).' },
-  { id: 'muchas_gracias', pack: 'phrases', es: 'Muchas gracias', en: 'Thank you very much', note: 'Reply with "De nada" (You are welcome — literally "of nothing").' },
-  { id: 'por_favor', pack: 'phrases', es: 'Por favor', en: 'Please', note: 'Literally means "by favor".' },
-  { id: 'lo_siento', pack: 'phrases', es: 'Lo siento', en: 'I am sorry', note: 'Literally means "I feel it".' },
-  { id: 'no_entiendo', pack: 'phrases', es: 'No entiendo', en: 'I do not understand', note: 'Put "no" right before any verb to make it negative.' },
-  { id: 'donde_esta', pack: 'phrases', es: '¿Dónde está?', en: 'Where is it?', note: 'Always use "está" (from "estar") when asking about location.' },
-  { id: 'hasta_luego', pack: 'phrases', es: 'Hasta luego', en: 'See you later', note: 'Literally translates to "until later".' },
-  { id: 'tengo_hambre', pack: 'phrases', es: 'Tengo hambre', en: 'I am hungry', note: 'Spanish says "I have hunger" (tengo hambre) instead of "I am hungry".' },
-  { id: 'me_gusta', pack: 'phrases', es: 'Me gusta mucho', en: 'I like it a lot', note: 'Literally means "it pleases me a lot".' },
-
-  // Colors & Time (10)
-  { id: 'rojo', pack: 'basics', es: 'rojo', en: 'red', note: 'Changes to "roja" with feminine nouns, like "una manzana roja".' },
-  { id: 'azul', pack: 'basics', es: 'azul', en: 'blue', note: 'Stays "azul" for both masculine and feminine nouns.' },
-  { id: 'verde', pack: 'basics', es: 'verde', en: 'green', note: 'Same root as English "verdant" and the state name Vermont ("Green Mountain").' },
-  { id: 'amarillo', pack: 'basics', es: 'amarillo', en: 'yellow', note: 'Double "ll" sounds like "y" (ah-mah-REE-yoh).' },
-  { id: 'morado', pack: 'basics', es: 'morado', en: 'purple', note: 'Comes from "mora" (blackberry/mulberry).' },
-  { id: 'hoy', pack: 'basics', es: 'hoy', en: 'today', note: 'Silent "h" — pronounced just like "oy".' },
-  { id: 'manana', pack: 'basics', es: 'mañana', en: 'tomorrow', note: 'Means both "tomorrow" and "morning" depending on the sentence.' },
-  { id: 'siempre', pack: 'basics', es: 'siempre', en: 'always', note: 'Its opposite is "nunca" (never).' },
-  { id: 'rapido', pack: 'basics', es: 'rápido', en: 'fast', note: 'Easy cognate with English "rapid".' },
-  { id: 'despacio', pack: 'basics', es: 'despacio', en: 'slowly', note: 'Say "Habla despacio, por favor" when someone talks too fast.' }
-];
-
-const SENTENCES = [
-  { id: 's1', pack: 'food', en: 'I want a red apple.', es: ['Quiero', 'una', 'manzana', 'roja'], extra: ['queso', 'azul'], tip: 'Adjectives like "roja" usually come after the noun and match its gender (una manzana roja).' },
-  { id: 's2', pack: 'food', en: 'The warm soup is delicious.', es: ['La', 'sopa', 'caliente', 'es', 'deliciosa'], extra: ['fría', 'el'], tip: '"Sopa" is feminine, so both "la" and "deliciosa" take feminine endings.' },
-  { id: 's3', pack: 'food', en: 'I like chocolate ice cream.', es: ['Me', 'gusta', 'el', 'helado', 'de', 'chocolate'], extra: ['con', 'pan'], tip: 'Spanish uses "de" for flavors: "helado de chocolate" (ice cream of chocolate).' },
-  { id: 's4', pack: 'food', en: 'Bread and cheese, please.', es: ['Pan', 'y', 'queso,', 'por', 'favor'], extra: ['agua', 'gracias'], tip: 'The word "y" means "and" and sounds like the English letter "e".' },
-  { id: 's5', pack: 'animals', en: 'The dog runs in the park.', es: ['El', 'perro', 'corre', 'en', 'el', 'parque'], extra: ['gato', 'duerme'], tip: 'Notice how "correr" (to run) changes to "corre" for he, she, or it.' },
-  { id: 's6', pack: 'animals', en: 'The blue bird sings in the forest.', es: ['El', 'pájaro', 'azul', 'canta', 'en', 'el', 'bosque'], extra: ['rojo', 'río'], tip: '"Pájaro" has an accent mark on the first "a" to show which syllable gets the stress.' },
-  { id: 's7', pack: 'animals', en: 'The turtle swims in the river.', es: ['La', 'tortuga', 'nada', 'en', 'el', 'río'], extra: ['corre', 'playa'], tip: '"Nadar" (to swim) becomes "nada" for one animal or person.' },
-  { id: 's8', pack: 'animals', en: 'The bear lives near the mountain.', es: ['El', 'oso', 'vive', 'cerca', 'de', 'la', 'montaña'], extra: ['caballo', 'lejos'], tip: 'The tilde over "ñ" in "montaña" makes an "ny" sound, like in "canyon".' },
-  { id: 's9', pack: 'places', en: 'Where is the library?', es: ['¿Dónde', 'está', 'la', 'biblioteca?'], extra: ['es', 'escuela'], tip: 'Spanish uses "¿" at the start of questions and "está" (not "es") for location.' },
-  { id: 's10', pack: 'places', en: 'The train arrives at the city.', es: ['El', 'tren', 'llega', 'a', 'la', 'ciudad'], extra: ['parque', 'de'], tip: 'Words ending in "-dad" like "ciudad" (city) are always feminine.' },
-  { id: 's11', pack: 'places', en: 'We go to the beach tomorrow.', es: ['Vamos', 'a', 'la', 'playa', 'mañana'], extra: ['hoy', 'museo'], tip: '"Vamos" means "we go" or "let us go" — no extra word for "we" is needed.' },
-  { id: 's12', pack: 'places', en: 'The market is near my house.', es: ['El', 'mercado', 'está', 'cerca', 'de', 'mi', 'casa'], extra: ['es', 'puente'], tip: 'Use "está" whenever you describe where a place or person is located.' },
-  { id: 's13', pack: 'verbs', en: 'I like to read at school.', es: ['Me', 'gusta', 'leer', 'en', 'la', 'escuela'], extra: ['escribir', 'casa'], tip: 'After "me gusta", keep the action verb in its basic "-ar/-er/-ir" form (leer).' },
-  { id: 's14', pack: 'verbs', en: 'My cat always sleeps on the sofa.', es: ['Mi', 'gato', 'siempre', 'duerme', 'en', 'el', 'sofá'], extra: ['nunca', 'perro'], tip: '"Dormir" is a stem-changing verb: the "o" shifts to "ue" in "duerme".' },
-  { id: 's15', pack: 'verbs', en: 'I want to travel by train.', es: ['Quiero', 'viajar', 'en', 'tren'], extra: ['jugar', 'puente'], tip: 'Just like "me gusta", "quiero" (I want) pairs with the basic verb form "viajar".' },
-  { id: 's16', pack: 'verbs', en: 'She likes to draw and cook.', es: ['A', 'ella', 'le', 'gusta', 'dibujar', 'y', 'cocinar'], extra: ['cantar', 'nadar'], tip: 'Use "me gusta" for "I like" and "le gusta" for "he or she likes".' },
-  { id: 's17', pack: 'phrases', en: 'Good morning, how are you?', es: ['Buenos', 'días,', '¿cómo', 'estás?'], extra: ['gracias', 'adiós'], tip: '"Días" is masculine even though it ends in "-a", so it takes "buenos".' },
-  { id: 's18', pack: 'phrases', en: 'I am sorry, I do not understand.', es: ['Lo', 'siento,', 'no', 'entiendo'], extra: ['sí', 'hola'], tip: 'To make any Spanish verb negative, place "no" directly in front of it.' },
-  { id: 's19', pack: 'phrases', en: 'I am hungry and I want soup.', es: ['Tengo', 'hambre', 'y', 'quiero', 'sopa'], extra: ['agua', 'frío'], tip: 'Spanish literally says "I have hunger" (tengo hambre) rather than "I am hungry".' },
-  { id: 's20', pack: 'phrases', en: 'Thank you very much, see you later.', es: ['Muchas', 'gracias,', 'hasta', 'luego'], extra: ['por', 'favor'], tip: '"Hasta luego" literally means "until later".' },
-  { id: 's21', pack: 'basics', en: 'Today the sky is very blue.', es: ['Hoy', 'el', 'cielo', 'es', 'muy', 'azul'], extra: ['verde', 'mañana'], tip: '"Azul" and "verde" stay the same for masculine and feminine nouns.' },
-  { id: 's22', pack: 'basics', en: 'The horse runs very fast.', es: ['El', 'caballo', 'corre', 'muy', 'rápido'], extra: ['despacio', 'oso'], tip: '"Muy" means "very" and goes right before an adjective or adverb.' },
-  { id: 's23', pack: 'basics', en: 'Please speak slowly.', es: ['Por', 'favor,', 'habla', 'despacio'], extra: ['rápido', 'siempre'], tip: 'One of the most useful phrases when chatting with real Spanish speakers.' },
-  { id: 's24', pack: 'basics', en: 'Tomorrow I want to play in the park.', es: ['Mañana', 'quiero', 'jugar', 'en', 'el', 'parque'], extra: ['hoy', 'leer'], tip: '"Mañana" can mean both "tomorrow" and "morning" depending on context.' }
-];
-
-// ==================== STATE ====================
-const KEY = 'spanish-explorer-v1';
 const DEFAULT = {
-  v: 1,
+  v: 2,
   pack: 'all',
   xp: 0,
   bestRush: 0,
   bestCombo: 0,
-  mastery: {},
-  settings: { sfx: true, pics: true, theme: 'auto' }
+  streak: { days: 1, lastDay: '' },
+  srs: {},
+  storiesDone: {},
+  quests: { day: '', matchNoPic: 0, listenOk: 0, prodDone: 0, claimed: {} },
+  settings: { sfx: true, cueMode: 'auto', theme: 'auto', spellInput: 'type' }
 };
+
 function load() {
   try {
     const raw = localStorage.getItem(KEY);
@@ -801,15 +970,55 @@ function load() {
       const o = JSON.parse(raw);
       return {
         ...DEFAULT, ...o,
-        settings: { ...DEFAULT.settings, ...(o.settings || {}) },
-        mastery: { ...(o.mastery || {}) }
+        streak: { ...DEFAULT.streak, ...(o.streak || {}) },
+        srs: { ...(o.srs || {}) },
+        storiesDone: { ...(o.storiesDone || {}) },
+        quests: { ...DEFAULT.quests, ...(o.quests || {}), claimed: { ...(o.quests?.claimed || {}) } },
+        settings: { ...DEFAULT.settings, ...(o.settings || {}) }
       };
+    }
+    // Clean migration from v1 if present
+    const oldRaw = localStorage.getItem(LEGACY_KEY);
+    if (oldRaw) {
+      const old = JSON.parse(oldRaw);
+      const next = JSON.parse(JSON.stringify(DEFAULT));
+      next.xp = old.xp || 0;
+      next.bestCombo = old.bestCombo || 0;
+      next.pack = old.pack || 'all';
+      if (old.mastery) {
+        const now = Date.now();
+        for (const [wid, lv] of Object.entries(old.mastery)) {
+          if (lv > 0) next.srs[wid] = { box: Math.min(2, lv), dueAt: now + DAY_MS, modes: { match: true } };
+        }
+      }
+      return next;
     }
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULT));
 }
 let S = load();
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+function ensureDailyState() {
+  const t = todayStr();
+  if (S.quests.day !== t) {
+    S.quests = { day: t, matchNoPic: 0, listenOk: 0, prodDone: 0, claimed: {} };
+  }
+  if (!S.streak.lastDay) {
+    S.streak = { days: 1, lastDay: t };
+  } else if (S.streak.lastDay !== t) {
+    const prev = new Date(S.streak.lastDay + 'T12:00:00');
+    const cur = new Date(t + 'T12:00:00');
+    const diffDays = Math.round((cur - prev) / DAY_MS);
+    // Gentle weekend grace (up to 3 days keeps streak alive without punitive resets)
+    if (diffDays >= 1 && diffDays <= 3) S.streak.days = (S.streak.days || 1) + 1;
+    else if (diffDays > 3) S.streak.days = 1;
+    S.streak.lastDay = t;
+  }
+  save();
+}
+ensureDailyState();
+
 function applyTheme() {
   if (S.settings.theme === 'auto') document.documentElement.removeAttribute('data-theme');
   else document.documentElement.setAttribute('data-theme', S.settings.theme);
@@ -821,8 +1030,19 @@ const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { c
 function slugify(tok) {
   return String(tok).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
 }
+function normToken(tok) {
+  return String(tok).toLowerCase().replace(/[¿?¡!,."]/g, '').replace(/\s+/g, ' ').trim();
+}
+function stripAccents(s) {
+  return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[¿?¡!,."]/g, '').replace(/\s+/g, ' ').trim();
+}
+function tokClipId(tok) {
+  const n = normToken(tok);
+  if (n === 'esta') return 't_esta_this';
+  return 't_' + slugify(n);
+}
 function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); }
-function toast(t, ms) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms || 2200); }
+function toast(t, ms) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), ms || 2400); }
 document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = ICONS[el.dataset.icon] || ''; });
 
 function visualHTML(w) {
@@ -833,12 +1053,65 @@ function getPool(packId) {
   const pid = packId || S.pack;
   return pid === 'all' ? WORDS : WORDS.filter(w => w.pack === pid);
 }
-function markMastered(wordId, ok) {
-  const cur = S.mastery[wordId] || 0;
-  S.mastery[wordId] = ok ? Math.min(3, cur + 1) : Math.max(0, cur - 1);
+
+// Tiered Spaced Repetition Helpers
+function getSrs(wordId) {
+  return S.srs[wordId] || { box: 0, dueAt: 0, modes: {} };
+}
+function recordSrs(wordId, ok, modeName) {
+  const rec = getSrs(wordId);
+  const modes = { ...(rec.modes || {}) };
+  let box = rec.box || 0;
+  if (ok) {
+    if (modeName) modes[modeName] = true;
+    const modeCount = Object.keys(modes).length;
+    // Cap at box 2 until learner proves word in a second mode (listen/produce)
+    const maxBox = modeCount >= 2 ? 4 : 2;
+    box = Math.min(maxBox, box + 1);
+  } else {
+    box = Math.max(0, box - 1);
+  }
+  const interval = ok ? SRS_INTERVALS[box] : 0;
+  S.srs[wordId] = { box, dueAt: Date.now() + interval, modes };
   save();
 }
-function isMastered(wordId) { return (S.mastery[wordId] || 0) >= 2; }
+function isMastered(wordId) {
+  const rec = getSrs(wordId);
+  const modeCount = Object.keys(rec.modes || {}).length;
+  return rec.box >= 3 || (rec.box >= 2 && modeCount >= 2);
+}
+function tierLabel(wordId) {
+  const rec = getSrs(wordId);
+  if (isMastered(wordId)) return { txt: 'Mastered', cls: 'mastered' };
+  if (rec.box >= 2) return { txt: 'Solid', cls: '' };
+  if (rec.box >= 1) return { txt: 'Learning', cls: '' };
+  return { txt: 'New', cls: '' };
+}
+function getDueWords() {
+  const now = Date.now();
+  return WORDS.filter(w => {
+    const rec = S.srs[w.id];
+    return rec && (rec.box === 0 || rec.dueAt <= now);
+  });
+}
+
+// Daily Quest Tracking (+25 XP automatic bonus)
+const QUEST_DEFS = [
+  { key: 'matchNoPic', goal: 10, label: 'Match 10 no-pic pairs' },
+  { key: 'listenOk', goal: 4, label: 'Nail 4 Quiz items' },
+  { key: 'prodDone', goal: 3, label: '3 Sentences / Forge / Story' }
+];
+function bumpQuest(key, amt) {
+  ensureDailyState();
+  S.quests[key] = (S.quests[key] || 0) + (amt || 1);
+  const def = QUEST_DEFS.find(q => q.key === key);
+  if (def && S.quests[key] >= def.goal && !S.quests.claimed[key]) {
+    S.quests.claimed[key] = true;
+    S.xp += 25;
+    toast(`Daily Quest complete: +25 XP`, 2800);
+  }
+  save();
+}
 
 // ==================== FULL SCREEN ====================
 const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -866,7 +1139,7 @@ if (window.navigator.standalone || window.matchMedia('(display-mode: standalone)
 ['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => { document.documentElement.classList.toggle('iosfs', IOS && isFs()); updateFsButtons(); }));
 document.querySelectorAll('[data-fs-btn]').forEach(b => b.addEventListener('click', toggleFs));
 
-// ==================== AUDIO ENGINE (NATIVE SPANISH NEURAL MP3 + CHIMES) ====================
+// ==================== AUDIO ENGINE (iOS-SAFE SLOW PLAYBACK + CHIMES) ====================
 let audioCtx = null;
 function ensureAudio() {
   if (!S.settings.sfx) return null;
@@ -900,9 +1173,20 @@ const sfxBad = () => { tone(220, 0.14, 0, 'sine', 0.1); tone(185, 0.16, 0.08, 's
 const sfxTap = () => tone(520, 0.055, 0, 'triangle', 0.06);
 const sfxFanfare = () => [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, 0.26, i * 0.09, 'triangle', 0.13));
 
+const UPDATED_CLIPS = new Set(['s2', 's11', 's21', 's23', 's24', 's54', 's57', 'st_mercado_1', 'st_tren_6', 't_esta_this']);
 const player = new Audio();
 player.preload = 'auto';
-let playSeq = 0, curUtt = null, primed = false;
+let playSeq = 0, curUtt = null, primed = false, desiredRate = 1.0;
+
+function applyRate() {
+  try {
+    player.preservesPitch = true;
+    player.webkitPreservesPitch = true;
+    player.playbackRate = desiredRate;
+  } catch (e) {}
+}
+player.addEventListener('loadedmetadata', applyRate);
+
 function primeAudio() {
   if (primed) return;
   primed = true;
@@ -925,7 +1209,7 @@ function fallbackEs(text, slow) {
     const u = new SpeechSynthesisUtterance(text);
     curUtt = u;
     u.lang = 'es-MX';
-    u.rate = slow ? 0.68 : 0.92;
+    u.rate = slow ? 0.68 : 0.90;
     if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
     speechSynthesis.resume();
     speechSynthesis.speak(u);
@@ -933,25 +1217,60 @@ function fallbackEs(text, slow) {
 }
 function playSpanish(clipId, fallbackText, slow) {
   const mySeq = ++playSeq;
+  desiredRate = slow ? 0.72 : 1.0;
   try { if ('speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel(); } catch (e) {}
   if (!clipId) { fallbackEs(fallbackText, slow); return; }
   player.onerror = () => { if (mySeq === playSeq) fallbackEs(fallbackText, slow); };
-  player.src = `audio/${clipId}.mp3`;
-  try {
-    player.preservesPitch = true;
-    player.webkitPreservesPitch = true;
-    player.playbackRate = slow ? 0.72 : 1.0;
-  } catch (e) {}
+  const ver = UPDATED_CLIPS.has(clipId) ? '?v=2' : '';
+  player.src = `audio/${clipId}.mp3${ver}`;
+  applyRate();
   const p = player.play();
-  if (p && p.catch) p.catch(() => {});
+  if (p && p.then) p.then(() => { if (mySeq === playSeq) applyRate(); }).catch(() => {});
 }
 window.addEventListener('pagehide', () => { stopAudio(); try { player.removeAttribute('src'); player.load(); } catch (e) {} });
 
 // ==================== HOME SCREEN ====================
 function renderHome() {
+  ensureDailyState();
   const masteredCount = WORDS.filter(w => isMastered(w.id)).length;
+  $('home-streak').textContent = `${S.streak.days || 1}d streak`;
   $('home-xp').textContent = `${S.xp} XP`;
   $('home-mast').textContent = `${masteredCount} / ${WORDS.length}`;
+
+  // Smart Review banner
+  const due = getDueWords();
+  const srBox = $('smart-review-box');
+  if (due.length > 0) {
+    srBox.classList.remove('calm');
+    $('sr-title').textContent = `Smart Review (${due.length} due)`;
+    $('sr-sub').textContent = 'Quick mixed refresh of words ready for spaced recall.';
+    $('btn-smart-review').textContent = 'Start Review';
+  } else {
+    srBox.classList.add('calm');
+    $('sr-title').textContent = 'Smart Review';
+    $('sr-sub').textContent = 'All caught up. Try a quick mixed listening and recall quiz.';
+    $('btn-smart-review').textContent = 'Quick Mix';
+  }
+
+  // Daily Quests
+  let qDone = 0;
+  $('quests-row').innerHTML = QUEST_DEFS.map(q => {
+    const val = Math.min(q.goal, S.quests[q.key] || 0);
+    const ok = val >= q.goal;
+    if (ok) qDone++;
+    const pct = Math.round((100 * val) / q.goal);
+    return `<div class="qitem ${ok ? 'done' : ''}">
+      <div class="qitem-top"><span>${q.label}</span><span>${val}/${q.goal}</span></div>
+      <div class="qitem-bar"><i style="width:${pct}%"></i></div>
+    </div>`;
+  }).join('');
+  $('quests-done-lbl').textContent = `${qDone} / 3`;
+
+  // Mix All toggle + 10-Pack 5x2 Grid
+  $('btn-mix-all').classList.toggle('accent', S.pack === 'all');
+  $('lbl-waves').textContent = S.pack === 'all' ? '3 Waves' : '2 Waves';
+  const stDone = Object.keys(S.storiesDone || {}).length;
+  $('lbl-stories').textContent = stDone ? `${stDone}/${STORIES.length} Done` : `${STORIES.length} Stories`;
 
   $('pack-grid').innerHTML = PACKS.map(p => {
     const items = getPool(p.id);
@@ -972,36 +1291,56 @@ function renderHome() {
   }));
 
   const parts = [];
-  if (S.bestRush) parts.push(`60s Match Rush best: ${S.bestRush} pairs`);
-  if (S.bestCombo >= 3) parts.push(`Best combo streak: x${S.bestCombo}`);
+  if (S.bestRush) parts.push(`60s Match Rush record (picture-free): ${S.bestRush} pairs`);
+  if (S.bestCombo >= 3) parts.push(`Best streak: x${S.bestCombo}`);
   $('home-best').textContent = parts.join('  ·  ');
 }
 
+$('btn-mix-all').addEventListener('click', () => { sfxTap(); S.pack = 'all'; save(); renderHome(); });
 $('btn-match-waves').addEventListener('click', () => { sfxTap(); startMatch('waves'); });
 $('btn-match-rush').addEventListener('click', () => { sfxTap(); startMatch('rush'); });
-$('btn-start-quiz').addEventListener('click', () => { sfxTap(); startQuiz(); });
+$('btn-start-quiz').addEventListener('click', () => { sfxTap(); startQuiz(false); });
 $('btn-start-sent').addEventListener('click', () => { sfxTap(); startSent(); });
+$('btn-start-spell').addEventListener('click', () => { sfxTap(); startSpell(false); });
+$('btn-start-sprint').addEventListener('click', () => { sfxTap(); startSprint(); });
+$('btn-open-stories').addEventListener('click', () => { sfxTap(); openStoriesShelf(); });
 $('btn-study-pack').addEventListener('click', () => { sfxTap(); openStudy(); });
+$('btn-smart-review').addEventListener('click', () => { sfxTap(); startQuiz(true); });
 
-// ==================== MODE 1: MATCH PAIRS (3 WAVES & 60s MATCH RUSH) ====================
+// ==================== MODE 1: MATCH PAIRS (CUE FADING + BUFFERED RUSH REFILLS) ====================
 const M = {
-  mode: 'waves', pool: [], queue: [], active: [], wave: 1, maxWaves: 3,
+  mode: 'waves', pool: [], queue: [], wave: 1, maxWaves: 3,
   selEs: null, selEn: null, combo: 0, maxCombo: 0, matched: 0, mistakes: 0,
-  xp: 0, missedMap: new Map(), rushTimer: null, rushEnd: 0, busy: false
+  xp: 0, missedMap: new Map(), rushTimer: null, flushTimer: null, rushEnd: 0,
+  cueMode: 'auto', usedCues: false, clearedBuffer: []
 };
 
-function applyPicsUI() {
-  $('match-stage').classList.toggle('pics-off', !S.settings.pics);
-  $('btn-toggle-pics').classList.toggle('on', !!S.settings.pics);
-  $('btn-toggle-pics').textContent = S.settings.pics ? 'Pictures: On' : 'Pictures: Off';
+function showCueForWord(w) {
+  if (M.cueMode === 'on') return true;
+  if (M.cueMode === 'off') return false;
+  // Auto Fade: show thumbnail only on brand-new words (box === 0)
+  return getSrs(w.id).box === 0;
 }
-$('btn-toggle-pics').addEventListener('click', () => {
+
+function updateCueToggleUI() {
+  const b = $('btn-cycle-cues');
+  const map = { auto: 'Cues: Auto Fade', on: 'Cues: Always On', off: 'Cues: Off (1.5x XP)' };
+  b.textContent = map[M.cueMode] || 'Cues: Auto Fade';
+  b.classList.toggle('on', M.cueMode === 'off');
+}
+$('btn-cycle-cues').addEventListener('click', () => {
   sfxTap();
-  S.settings.pics = !S.settings.pics;
-  save();
-  applyPicsUI();
+  const order = ['auto', 'off', 'on'];
+  M.cueMode = order[(order.indexOf(M.cueMode) + 1) % order.length];
+  if (M.mode === 'rush' && M.cueMode !== 'off') M.usedCues = true;
+  if (M.mode === 'waves') { S.settings.cueMode = M.cueMode; save(); }
+  updateCueToggleUI();
+  document.querySelectorAll('#col-es .mtile').forEach(btn => {
+    const w = WORDS.find(x => x.id === btn.dataset.id);
+    const th = btn.querySelector('.mthumb');
+    if (w && th) th.classList.toggle('hidden-cue', !showCueForWord(w));
+  });
 });
-applyPicsUI();
 
 function updateComboPill(id, combo) {
   const el = $(id);
@@ -1017,32 +1356,46 @@ function updateComboPill(id, combo) {
   }
 }
 
+// Guaranteed non-duplicate queue puller (fixes single-pack duplicate tile glitch)
 function nextQueuedWord(excludeIds) {
-  if (!M.queue.length) M.queue = shuffle(M.pool);
-  const idx = M.queue.findIndex(w => !excludeIds.has(w.id));
+  const isAvail = w => !excludeIds.has(w.id);
+  if (!M.queue.some(isAvail)) {
+    M.queue = shuffle(M.pool.filter(isAvail));
+  }
+  const idx = M.queue.findIndex(isAvail);
   if (idx >= 0) return M.queue.splice(idx, 1)[0];
-  return M.queue.shift();
+  // Fallback only if pool <= active slots (never happens with 12+ words)
+  const anyOther = M.pool.find(isAvail);
+  return anyOther || M.pool[0];
 }
 
 function startMatch(mode) {
   stopAudio();
   clearInterval(M.rushTimer);
+  clearTimeout(M.flushTimer); M.flushTimer = null;
   M.mode = mode;
-  // Pull from selected pack; if single pack (10 words) in waves/rush, still cycle smoothly
+  // Rush defaults to picture-free for authentic Spanish matching & fair personal records
+  M.cueMode = mode === 'rush' ? 'off' : (S.settings.cueMode || 'auto');
+  M.usedCues = false;
   const packPool = getPool(S.pack);
   M.pool = packPool.length >= 10 ? packPool : WORDS;
-  // Prioritize less-mastered words first
-  M.queue = shuffle(M.pool).sort((a, b) => (S.mastery[a.id] || 0) - (S.mastery[b.id] || 0));
+  M.queue = shuffle(M.pool).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
   M.wave = 1;
   M.maxWaves = S.pack === 'all' ? 3 : 2;
   M.selEs = null; M.selEn = null;
   M.combo = 0; M.maxCombo = 0; M.matched = 0; M.mistakes = 0; M.xp = 0;
   M.missedMap = new Map();
-  M.busy = false;
+  M.clearedBuffer = [];
 
   $('m-track').classList.toggle('rush', mode === 'rush');
   updateComboPill('m-combo', 0);
-  applyPicsUI();
+  updateCueToggleUI();
+  const fb = $('match-flash');
+  fb.classList.remove('active');
+  fb.textContent = mode === 'rush'
+    ? 'Match Rush: cleared pairs shuffle back in batches of 2 so stay sharp.'
+    : 'Tap a Spanish card to hear it, then tap its English match.';
+
   show('s-match');
   loadMatchBoard();
 
@@ -1065,8 +1418,9 @@ function startMatch(mode) {
 
 function renderMatchSlotHTML(side, w, slotIdx, extraCls) {
   if (side === 'es') {
+    const hideCue = !showCueForWord(w);
     return `<button class="mtile es-tile ${extraCls || ''}" data-side="es" data-id="${w.id}" data-slot="${slotIdx}">
-      <span class="mthumb">${visualHTML(w)}</span>
+      <span class="mthumb ${hideCue ? 'hidden-cue' : ''}">${visualHTML(w)}</span>
       <span class="mtext">${w.es}</span>
       <span class="mspeak" aria-hidden="true">${ICONS.sound}</span>
     </button>`;
@@ -1077,7 +1431,9 @@ function renderMatchSlotHTML(side, w, slotIdx, extraCls) {
 }
 
 function loadMatchBoard() {
+  clearTimeout(M.flushTimer); M.flushTimer = null;
   M.selEs = null; M.selEn = null;
+  M.clearedBuffer = [];
   const chosen = [];
   const used = new Set();
   for (let i = 0; i < 5; i++) {
@@ -1085,10 +1441,8 @@ function loadMatchBoard() {
     used.add(w.id);
     chosen.push(w);
   }
-  M.active = chosen;
   const esOrder = shuffle(chosen);
   let enOrder = shuffle(chosen);
-  // Avoid having 4+ identical row positions straight across
   if (esOrder.filter((w, i) => enOrder[i].id === w.id).length >= 3) enOrder = enOrder.slice(1).concat(enOrder[0]);
 
   $('col-es').innerHTML = esOrder.map((w, i) => renderMatchSlotHTML('es', w, i, 'refill')).join('');
@@ -1108,8 +1462,47 @@ function bindMatchTiles() {
   });
 }
 
+function flashMatchedVisual(w) {
+  const fb = $('match-flash');
+  fb.classList.add('active');
+  fb.innerHTML = `<span class="match-flash-thumb">${visualHTML(w)}</span><span><b>${w.es}</b> = ${w.en}</span>`;
+}
+
+// Buffered multi-slot reshuffled refill (completely closes the 2-spot Rush auto-farming exploit)
+function flushRushBuffer() {
+  const batch = M.clearedBuffer.splice(0);
+  if (!batch.length || !$('s-match').classList.contains('on')) return;
+
+  // Exclude every word currently on board AND every word in the just-cleared batch
+  const exclude = new Set([...document.querySelectorAll('#col-es .mtile')].map(el => el.dataset.id));
+  batch.forEach(b => exclude.add(b.wordId));
+
+  const newWords = [];
+  for (let i = 0; i < batch.length; i++) {
+    const nw = nextQueuedWord(exclude);
+    exclude.add(nw.id);
+    newWords.push(nw);
+  }
+
+  // Independently shuffle ES slots and EN slots so the same two positions NEVER stay paired
+  const esSlots = batch.map(b => b.esSlot);
+  let enSlots = shuffle(batch.map(b => b.enSlot));
+  if (batch.length >= 2 && esSlots.every((s, i) => enSlots[i] === batch[i].enSlot)) {
+    enSlots = enSlots.slice(1).concat(enSlots[0]);
+  }
+
+  for (let i = 0; i < batch.length; i++) {
+    const nw = newWords[i];
+    const esEl = document.querySelector(`#col-es .mtile[data-slot="${esSlots[i]}"]`);
+    const enEl = document.querySelector(`#col-en .mtile[data-slot="${enSlots[i]}"]`);
+    if (esEl) esEl.outerHTML = renderMatchSlotHTML('es', nw, esSlots[i], 'refill');
+    if (enEl) enEl.outerHTML = renderMatchSlotHTML('en', nw, enSlots[i], 'refill');
+  }
+  bindMatchTiles();
+}
+
 function onMatchTileTap(btn) {
-  if (btn.classList.contains('matched') || btn.classList.contains('flash-ok')) return;
+  if (btn.classList.contains('matched') || btn.classList.contains('waiting-refill')) return;
   const side = btn.dataset.side;
   const id = btn.dataset.id;
   const word = WORDS.find(w => w.id === id);
@@ -1136,34 +1529,35 @@ function onMatchTileTap(btn) {
 
     if (esBtn.dataset.id === enBtn.dataset.id) {
       const w = WORDS.find(x => x.id === esBtn.dataset.id);
+      const wasPicHidden = esBtn.querySelector('.mthumb')?.classList.contains('hidden-cue');
       M.matched++;
       M.combo++;
       M.maxCombo = Math.max(M.maxCombo, M.combo);
       if (M.combo > S.bestCombo) S.bestCombo = M.combo;
-      const gain = 5 + Math.min(10, M.combo);
+      const baseGain = 5 + Math.min(8, M.combo);
+      const gain = wasPicHidden ? Math.round(baseGain * 1.5) : baseGain;
       M.xp += gain;
       S.xp += gain;
-      markMastered(w.id, true);
+      // Only award full SRS box advance when picture cue was hidden (or first exposure box 0 -> 1)
+      if (wasPicHidden || getSrs(w.id).box === 0) recordSrs(w.id, true, 'match');
+      if (wasPicHidden) bumpQuest('matchNoPic', 1);
       sfxMatch(M.combo);
       updateComboPill('m-combo', M.combo);
-      // Speak Spanish if they clicked Spanish second or reinforce cleanly
+      flashMatchedVisual(w);
       if (side === 'en') playSpanish('w_' + w.id, w.es, false);
 
       if (M.mode === 'rush') {
-        esBtn.classList.add('flash-ok');
-        enBtn.classList.add('flash-ok');
+        esBtn.classList.add('waiting-refill');
+        enBtn.classList.add('waiting-refill');
+        M.clearedBuffer.push({ esSlot: Number(esBtn.dataset.slot), enSlot: Number(enBtn.dataset.slot), wordId: w.id });
         $('m-label').textContent = `${Math.ceil(Math.max(0, M.rushEnd - Date.now()) / 1000)}s · ${M.matched} pairs`;
-        setTimeout(() => {
-          if (!$('s-match').classList.contains('on')) return;
-          const liveIds = new Set([...document.querySelectorAll('#col-es .mtile')].map(el => el.dataset.id));
-          liveIds.delete(w.id);
-          const nextW = nextQueuedWord(liveIds);
-          const esSlot = Number(esBtn.dataset.slot);
-          const enSlot = Number(enBtn.dataset.slot);
-          esBtn.outerHTML = renderMatchSlotHTML('es', nextW, esSlot, 'refill');
-          enBtn.outerHTML = renderMatchSlotHTML('en', nextW, enSlot, 'refill');
-          bindMatchTiles();
-        }, 280);
+        // Refill once 2 pairs have cleared, deduplicating the timer handle
+        if (M.clearedBuffer.length >= 2 && M.flushTimer === null) {
+          M.flushTimer = setTimeout(() => {
+            M.flushTimer = null;
+            if (M.clearedBuffer.length >= 2) flushRushBuffer();
+          }, 240);
+        }
       } else {
         esBtn.classList.add('matched');
         enBtn.classList.add('matched');
@@ -1189,8 +1583,8 @@ function onMatchTileTap(btn) {
       sfxBad();
       const wEs = WORDS.find(x => x.id === esBtn.dataset.id);
       const wEn = WORDS.find(x => x.id === enBtn.dataset.id);
-      if (wEs) { M.missedMap.set(wEs.id, wEs); markMastered(wEs.id, false); }
-      if (wEn) { M.missedMap.set(wEn.id, wEn); }
+      if (wEs) { M.missedMap.set(wEs.id, wEs); recordSrs(wEs.id, false, 'match'); }
+      if (wEn) { M.missedMap.set(wEn.id, wEn); recordSrs(wEn.id, false, 'match'); }
       esBtn.classList.add('bad');
       enBtn.classList.add('bad');
       setTimeout(() => { esBtn.classList.remove('bad'); enBtn.classList.remove('bad'); }, 380);
@@ -1200,8 +1594,9 @@ function onMatchTileTap(btn) {
 
 function finishMatch() {
   clearInterval(M.rushTimer);
+  clearTimeout(M.flushTimer); M.flushTimer = null;
   let newBest = false;
-  if (M.mode === 'rush' && M.matched > (S.bestRush || 0)) {
+  if (M.mode === 'rush' && !M.usedCues && M.cueMode === 'off' && M.matched > (S.bestRush || 0)) {
     S.bestRush = M.matched;
     newBest = true;
   }
@@ -1210,49 +1605,106 @@ function finishMatch() {
     ? (newBest ? 'New Match Rush Record' : 'Match Rush Complete')
     : 'Match Pairs Complete';
   const acc = M.matched + M.mistakes > 0 ? Math.round((100 * M.matched) / (M.matched + M.mistakes)) : 100;
+  const revItems = [...M.missedMap.values()].map(w => ({ clip: 'w_' + w.id, es: w.es, en: w.en }));
   showEnd(title, [
     { val: M.matched, lbl: 'Pairs Matched', cls: 'green' },
     { val: `+${M.xp}`, lbl: 'XP Earned', cls: 'gold' },
     { val: `${acc}%`, lbl: 'Accuracy', cls: '' },
     { val: `x${Math.max(1, M.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
-  ], [...M.missedMap.values()], () => startMatch(M.mode));
+  ], revItems, () => startMatch(M.mode));
 }
+$('btn-match-home').addEventListener('click', () => { clearInterval(M.rushTimer); clearTimeout(M.flushTimer); M.flushTimer = null; stopAudio(); renderHome(); show('s-home'); });
 
-$('btn-match-home').addEventListener('click', () => { clearInterval(M.rushTimer); stopAudio(); renderHome(); show('s-home'); });
+// ==================== MODE 2: LISTEN & MATCH QUIZ (PURE AUDIO + PHOTO + RE-QUEUE) ====================
+const Q = { queue: [], totalInit: 8, doneCount: 0, ok: 0, combo: 0, maxCombo: 0, xp: 0, busy: false, missed: new Map(), penalised: new Set(), smartMode: false };
 
-// ==================== MODE 2: PICTURE & SOUND QUIZ ====================
-const Q = { items: [], i: 0, ok: 0, combo: 0, maxCombo: 0, xp: 0, busy: false, missed: new Map(), modeType: 'en2es' };
-
-function startQuiz() {
+function startQuiz(smartMode) {
   stopAudio();
-  const pool = getPool(S.pack);
-  const sorted = shuffle(pool).sort((a, b) => (S.mastery[a.id] || 0) - (S.mastery[b.id] || 0));
-  Q.items = shuffle(sorted.slice(0, Math.min(8, sorted.length)));
-  Q.i = 0; Q.ok = 0; Q.combo = 0; Q.maxCombo = 0; Q.xp = 0; Q.missed = new Map();
+  Q.smartMode = !!smartMode;
+  let picked = [];
+  if (smartMode) {
+    const due = getDueWords().sort((a, b) => (S.srs[a.id]?.dueAt || 0) - (S.srs[b.id]?.dueAt || 0)).slice(0, 8);
+    picked = due.slice();
+    if (picked.length < 8) {
+      const dueIds = new Set(picked.map(w => w.id));
+      const extras = shuffle(WORDS.filter(w => !dueIds.has(w.id))).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
+      picked = picked.concat(extras.slice(0, 8 - picked.length));
+    }
+    picked = shuffle(picked);
+  } else {
+    let pool = getPool(S.pack);
+    if (pool.length < 8) {
+      const extras = shuffle(WORDS.filter(w => !pool.includes(w))).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
+      pool = pool.concat(extras);
+    }
+    picked = shuffle(pool.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, 8));
+  }
+  const types = ['listenOnly', 'photo2es', 'es2en'];
+  Q.queue = picked.map((w, idx) => ({ w, kind: types[idx % types.length], retry: false, peeked: false }));
+  Q.totalInit = Q.queue.length;
+  Q.doneCount = 0; Q.ok = 0; Q.combo = 0; Q.maxCombo = 0; Q.xp = 0;
+  Q.missed = new Map();
+  Q.penalised = new Set();
   updateComboPill('q-combo', 0);
   show('s-quiz');
   renderQuizStep();
 }
 
+function pickCategoryDistractors(w) {
+  // Match same sub-category first so color swatches do not trivially contrast with time icons
+  const sameCat = shuffle(WORDS.filter(x => x.id !== w.id && x.cat === w.cat));
+  const samePack = shuffle(WORDS.filter(x => x.id !== w.id && x.pack === w.pack && x.cat !== w.cat));
+  const other = shuffle(WORDS.filter(x => x.id !== w.id && x.pack !== w.pack));
+  return sameCat.concat(samePack, other).slice(0, 3);
+}
+
 function renderQuizStep() {
-  const w = Q.items[Q.i];
+  const item = Q.queue[0];
+  const w = item.w;
   Q.busy = false;
-  // Alternate between: (0) Listen in Spanish -> Pick Photo+English, and (1) See Photo+English -> Pick Spanish
-  Q.modeType = Q.i % 2 === 0 ? 'es2en' : 'en2es';
-  $('q-fill').style.width = ((Q.i / Q.items.length) * 100) + '%';
-  $('q-label').textContent = `${Q.i + 1} / ${Q.items.length}`;
+  const totalNow = Q.doneCount + Q.queue.length;
+  $('q-fill').style.width = ((Q.doneCount / totalNow) * 100) + '%';
+  $('q-label').textContent = item.retry ? `Review · ${Q.doneCount + 1}/${totalNow}` : `${Q.doneCount + 1} / ${totalNow}`;
 
-  // Pick 3 distractors preferring same pack so choices are realistic
-  const samePack = shuffle(WORDS.filter(x => x.id !== w.id && x.pack === w.pack));
-  const otherPack = shuffle(WORDS.filter(x => x.id !== w.id && x.pack !== w.pack));
-  const distractors = samePack.concat(otherPack).slice(0, 3);
-  const opts = shuffle([w, ...distractors]);
+  const opts = shuffle([w, ...pickCategoryDistractors(w)]);
 
-  if (Q.modeType === 'es2en') {
+  if (item.kind === 'listenOnly') {
     $('quiz-stage').innerHTML = `
       <div class="q-card">
         <div class="q-prompt">
-          <span class="q-kicker">Listen &amp; Match the Picture</span>
+          <span class="q-kicker">${item.retry ? 'Mistake Review · ' : ''}Audio-Only Listening</span>
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="wave-bars"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="q-main-word" id="q-hidden-es" hidden>${w.es}</div>
+          </div>
+          <div class="q-audio-row">
+            <button class="audio-pill" id="q-play-norm">${ICONS.sound}Listen</button>
+            <button class="audio-pill slow" id="q-play-slow">${ICONS.turtle}Slow</button>
+            <button class="audio-pill ghost" id="q-peek-es">Peek Spanish</button>
+          </div>
+        </div>
+      </div>
+      <div class="q-grid" id="q-opts">
+        ${opts.map(o => `<button class="q-opt" data-id="${o.id}">
+          <span class="q-opt-thumb">${visualHTML(o)}</span>
+          <span class="q-opt-txt">${o.en}</span>
+        </button>`).join('')}
+      </div>
+      <div id="q-tip-slot" style="width:100%"></div>
+    `;
+    $('q-play-norm').addEventListener('click', () => playSpanish('w_' + w.id, w.es, false));
+    $('q-play-slow').addEventListener('click', () => playSpanish('w_' + w.id, w.es, true));
+    $('q-peek-es').addEventListener('click', () => {
+      item.peeked = true;
+      $('q-hidden-es').hidden = false;
+      $('q-peek-es').hidden = true;
+    });
+    playSpanish('w_' + w.id, w.es, false);
+  } else if (item.kind === 'es2en') {
+    $('quiz-stage').innerHTML = `
+      <div class="q-card">
+        <div class="q-prompt">
+          <span class="q-kicker">${item.retry ? 'Mistake Review · ' : ''}Read &amp; Listen</span>
           <div class="q-main-word">${w.es}</div>
           <div class="q-audio-row">
             <button class="audio-pill" id="q-play-norm">${ICONS.sound}Listen</button>
@@ -1272,12 +1724,15 @@ function renderQuizStep() {
     $('q-play-slow').addEventListener('click', () => playSpanish('w_' + w.id, w.es, true));
     playSpanish('w_' + w.id, w.es, false);
   } else {
+    // Photo-first prompt (Drops style: fades English text when word is already familiar)
+    const showEn = getSrs(w.id).box === 0 || !w.img;
     $('quiz-stage').innerHTML = `
       <div class="q-card">
         <div class="q-visual">${visualHTML(w)}</div>
         <div class="q-prompt">
-          <span class="q-kicker">Choose the Spanish</span>
-          <div class="q-main-word">${w.en}</div>
+          <span class="q-kicker">${item.retry ? 'Mistake Review · ' : ''}Choose the Spanish</span>
+          <div class="q-main-word">${showEn ? w.en : 'What is this in Spanish?'}</div>
+          ${!showEn ? `<div class="q-sub-hint">Tap the blue speaker icon to preview any choice.</div>` : ''}
         </div>
       </div>
       <div class="q-grid" id="q-opts">
@@ -1302,70 +1757,96 @@ function renderQuizStep() {
         if (wSay) playSpanish('w_' + wSay.id, wSay.es, false);
       });
     }
-    btn.addEventListener('click', () => {
-      if (Q.busy || btn.classList.contains('dim')) return;
-      const chosen = WORDS.find(x => x.id === btn.dataset.id);
-      if (chosen.id === w.id) {
-        Q.busy = true;
-        const firstTry = !Q.missed.has(w.id);
-        if (firstTry) {
-          Q.ok++; Q.combo++;
-          Q.maxCombo = Math.max(Q.maxCombo, Q.combo);
-          if (Q.combo > S.bestCombo) S.bestCombo = Q.combo;
-          const gain = 10 + Math.min(10, Q.combo * 2);
-          Q.xp += gain; S.xp += gain;
-          markMastered(w.id, true);
-        }
-        updateComboPill('q-combo', Q.combo);
-        sfxMatch(Q.combo || 1);
-        playSpanish('w_' + w.id, w.es, false);
-        btn.classList.add('ok');
-        document.querySelectorAll('#q-opts .q-opt').forEach(x => { if (x !== btn) x.classList.add('dim'); });
-        $('q-tip-slot').innerHTML = `<div class="q-tip"><b>${w.es} = ${w.en}.</b> ${w.note}</div>`;
-        $('quiz-bar').innerHTML = `
-          <button class="act plain" id="q-replay-slow">${ICONS.turtle}Slow</button>
-          <button class="act go" id="q-next">${Q.i === Q.items.length - 1 ? 'Finish' : 'Next'}${ICONS.next}</button>
-        `;
-        $('q-replay-slow').addEventListener('click', () => playSpanish('w_' + w.id, w.es, true));
-        $('q-next').addEventListener('click', () => {
-          sfxTap(); stopAudio();
-          Q.i++;
-          if (Q.i >= Q.items.length) finishQuiz();
-          else renderQuizStep();
-        });
-      } else {
-        Q.combo = 0;
-        updateComboPill('q-combo', 0);
-        Q.missed.set(w.id, w);
-        markMastered(w.id, false);
-        sfxBad();
-        if (Q.modeType === 'en2es') playSpanish('w_' + chosen.id, chosen.es, false);
-        btn.classList.add('bad', 'dim');
-        $('q-tip-slot').innerHTML = `<div class="q-tip warn"><b>Not quite:</b> "${chosen.es}" means "${chosen.en}". Try again.</div>`;
-      }
+    const trigger = () => onQuizChoice(btn, item);
+    btn.addEventListener('click', trigger);
+    btn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trigger(); }
     });
   });
 }
 
+function onQuizChoice(btn, item) {
+  if (Q.busy || btn.classList.contains('dim')) return;
+  const w = item.w;
+  const chosen = WORDS.find(x => x.id === btn.dataset.id);
+  if (chosen.id === w.id) {
+    Q.busy = true;
+    Q.doneCount++;
+    const totalNow = Q.doneCount + (Q.queue.length - 1);
+    $('q-fill').style.width = ((Q.doneCount / Math.max(1, totalNow)) * 100) + '%';
+    if ($('q-hidden-es')) $('q-hidden-es').hidden = false;
+
+    const cleanFirst = !item.retry && !Q.penalised.has(w.id);
+    if (cleanFirst) {
+      Q.ok++; Q.combo++;
+      Q.maxCombo = Math.max(Q.maxCombo, Q.combo);
+      if (Q.combo > S.bestCombo) S.bestCombo = Q.combo;
+      const pureListen = item.kind === 'listenOnly' && !item.peeked;
+      const gain = (pureListen ? 14 : 10) + Math.min(8, Q.combo * 2);
+      Q.xp += gain; S.xp += gain;
+      recordSrs(w.id, true, pureListen ? 'listen' : 'match');
+      bumpQuest('listenOk', 1);
+    }
+    updateComboPill('q-combo', Q.combo);
+    sfxMatch(Q.combo || 1);
+    playSpanish('w_' + w.id, w.es, false);
+    btn.classList.add('ok');
+    document.querySelectorAll('#q-opts .q-opt').forEach(x => { if (x !== btn) x.classList.add('dim'); });
+    $('q-tip-slot').innerHTML = `<div class="q-tip"><b>${w.es} = ${w.en}.</b> ${w.note}</div>`;
+    // Never duplicate the Slow button when prompt card already has one
+    const hasPromptSlow = !!$('q-play-slow');
+    $('quiz-bar').innerHTML = `
+      ${hasPromptSlow ? '' : `<button class="act plain" id="q-replay-slow">${ICONS.turtle}Slow</button>`}
+      <button class="act go" id="q-next">${Q.queue.length === 1 ? 'Finish' : 'Next'}${ICONS.next}</button>
+    `;
+    if ($('q-replay-slow')) $('q-replay-slow').addEventListener('click', () => playSpanish('w_' + w.id, w.es, true));
+    $('q-next').addEventListener('click', () => {
+      sfxTap(); stopAudio();
+      Q.queue.shift();
+      if (!Q.queue.length) finishQuiz();
+      else renderQuizStep();
+    });
+  } else {
+    Q.combo = 0;
+    updateComboPill('q-combo', 0);
+    Q.missed.set(w.id, w);
+    // Only penalize SRS once per question and re-queue once at end of round
+    if (!Q.penalised.has(w.id)) {
+      Q.penalised.add(w.id);
+      recordSrs(w.id, false, 'listen');
+      if (!item.retry) Q.queue.push({ w, kind: 'listenOnly', retry: true });
+    }
+    sfxBad();
+    if (item.kind === 'photo2es') playSpanish('w_' + chosen.id, chosen.es, false);
+    btn.classList.add('bad', 'dim');
+    $('q-tip-slot').innerHTML = `<div class="q-tip warn"><b>Not quite:</b> "${chosen.es}" means "${chosen.en}". Try again.</div>`;
+  }
+}
+
 function finishQuiz() {
   save();
-  showEnd('Picture & Sound Quiz Complete', [
-    { val: `${Q.ok} / ${Q.items.length}`, lbl: 'First-Try Score', cls: 'green' },
+  const revItems = [...Q.missed.values()].map(w => ({ clip: 'w_' + w.id, es: w.es, en: w.en }));
+  showEnd(Q.smartMode ? 'Smart Review Complete' : 'Listen & Match Complete', [
+    { val: `${Q.ok} / ${Q.totalInit}`, lbl: 'First-Try Score', cls: 'green' },
     { val: `+${Q.xp}`, lbl: 'XP Earned', cls: 'gold' },
     { val: `x${Math.max(1, Q.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
-  ], [...Q.missed.values()], () => startQuiz());
+  ], revItems, () => startQuiz(Q.smartMode));
 }
 $('btn-quiz-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
 
-// ==================== MODE 3: BUILD THE SENTENCE (DUOLINGO WORD BANK) ====================
-const B = { items: [], i: 0, chosen: [], bank: [], ok: 0, combo: 0, maxCombo: 0, xp: 0, missed: new Set(), solved: false };
+// ==================== MODE 3: BUILD THE SENTENCE (FIXED PACK FILTER, NORMALIZED TILES, GLOSSES) ====================
+const B = { items: [], i: 0, chosen: [], bank: [], ok: 0, combo: 0, maxCombo: 0, xp: 0, assisted: new Set(), hintUsed: new Set(), missedSents: [], solved: false, playTimer: null };
 
 function startSent() {
   stopAudio();
   const packSents = S.pack === 'all' ? SENTENCES : SENTENCES.filter(s => s.pack === S.pack);
-  const pool = packSents.length >= 6 ? packSents : packSents.concat(shuffle(SENTENCES.filter(s => s.pack !== S.pack)));
-  B.items = shuffle(pool).slice(0, 6);
-  B.i = 0; B.ok = 0; B.combo = 0; B.maxCombo = 0; B.xp = 0; B.missed = new Set();
+  // Keep ALL in-pack sentences (each pack has 8 -> 100% pure in-pack 6-sentence rounds!)
+  const pool = packSents.length >= 6
+    ? shuffle(packSents).slice(0, 6)
+    : shuffle(packSents.concat(shuffle(SENTENCES.filter(s => s.pack !== S.pack)).slice(0, 6 - packSents.length)));
+  B.items = pool;
+  B.i = 0; B.ok = 0; B.combo = 0; B.maxCombo = 0; B.xp = 0;
+  B.assisted = new Set(); B.hintUsed = new Set(); B.missedSents = [];
   updateComboPill('b-combo', 0);
   show('s-sent');
   renderSentStep();
@@ -1375,23 +1856,41 @@ function renderSentStep() {
   const s = B.items[B.i];
   B.chosen = [];
   B.solved = false;
-  B.bank = shuffle([...s.es, ...s.extra]).map((txt, idx) => ({ id: idx, txt, used: false }));
+  // Normalize case & strip punctuation so tiles never leak start/end order
+  B.bank = shuffle([...s.es, ...s.extra]).map((raw, idx) => ({ id: idx, txt: normToken(raw), used: false }));
   $('b-fill').style.width = ((B.i / B.items.length) * 100) + '%';
   $('b-label').textContent = `${B.i + 1} / ${B.items.length}`;
+
+  const glossEntries = shuffle(Object.entries(s.gloss || {}));
+  const glossHTML = glossEntries.length
+    ? `<div class="gloss-row"><span style="font-size:12.5px;color:var(--ink-soft);font-family:var(--f-ui)">Tap to peek word clue:</span>${
+        glossEntries.map(([k, v]) => `<button type="button" class="gloss-chip" data-gword="${k}" data-gdef="${v}">${k}</button>`).join('')
+      }</div>`
+    : '';
 
   $('sent-stage').innerHTML = `
     <div class="sent-prompt-card">
       <span class="q-kicker">Translate into Spanish</span>
       <div class="sent-en">${s.en}</div>
+      ${glossHTML}
       <div class="q-audio-row">
-        <button class="audio-pill slow" id="b-hear-hint">${ICONS.sound}Hear Spanish Clue</button>
+        <button class="audio-pill ghost" id="b-hear-clue">${ICONS.sound}Audio Clue (assisted)</button>
       </div>
     </div>
     <div class="answer-tray" id="b-tray"></div>
     <div class="word-bank" id="b-bank"></div>
     <div id="b-tip-slot"></div>
   `;
-  $('b-hear-hint').addEventListener('click', () => playSpanish(s.id, s.es.join(' '), true));
+
+  document.querySelectorAll('.gloss-chip').forEach(ch => ch.addEventListener('click', () => {
+    sfxTap();
+    ch.classList.add('open');
+    ch.textContent = `${ch.dataset.gword} = ${ch.dataset.gdef}`;
+  }));
+  $('b-hear-clue').addEventListener('click', () => {
+    B.assisted.add(s.id);
+    playSpanish(s.id, s.es.join(' '), true);
+  });
   drawSentTiles();
   renderSentBar();
 }
@@ -1422,7 +1921,7 @@ function drawSentTiles() {
       if (!tok || tok.used) return;
       tok.used = true;
       B.chosen.push(tok);
-      playSpanish('t_' + slugify(tok.txt), tok.txt, false);
+      playSpanish(tokClipId(tok.txt), tok.txt, false);
       drawSentTiles();
       renderSentBar();
     }));
@@ -1440,6 +1939,7 @@ function renderSentBar() {
     $('b-play-full').addEventListener('click', () => playSpanish(s.id, s.es.join(' '), false));
     $('b-play-slow').addEventListener('click', () => playSpanish(s.id, s.es.join(' '), true));
     $('b-next').addEventListener('click', () => {
+      clearTimeout(B.playTimer);
       sfxTap(); stopAudio();
       B.i++;
       if (B.i >= B.items.length) finishSent();
@@ -1457,23 +1957,28 @@ function renderSentBar() {
 
 function giveSentHint() {
   const s = B.items[B.i];
-  // Remove any wrong tail tokens first, then place the next right token
-  let matchLen = 0;
-  while (matchLen < B.chosen.length && matchLen < s.es.length && B.chosen[matchLen].txt === s.es[matchLen]) matchLen++;
-  while (B.chosen.length > matchLen) {
+  const candidates = [s.es, ...(s.alt || [])].map(arr => arr.map(normToken));
+  let bestTarget = candidates[0], bestMatch = -1;
+  for (const cand of candidates) {
+    let m = 0;
+    while (m < B.chosen.length && m < cand.length && B.chosen[m].txt === cand[m]) m++;
+    if (m > bestMatch) { bestMatch = m; bestTarget = cand; }
+  }
+  while (B.chosen.length > bestMatch) {
     const rem = B.chosen.pop();
     rem.used = false;
   }
-  if (matchLen < s.es.length) {
-    const need = s.es[matchLen];
+  if (bestMatch < bestTarget.length) {
+    const need = bestTarget[bestMatch];
     const tok = B.bank.find(x => !x.used && x.txt === need);
     if (tok) {
       tok.used = true;
       B.chosen.push(tok);
-      playSpanish('t_' + slugify(tok.txt), tok.txt, false);
+      playSpanish(tokClipId(tok.txt), tok.txt, false);
     }
   }
-  B.missed.add(s.id);
+  B.assisted.add(s.id);
+  B.hintUsed.add(s.id);
   drawSentTiles();
   renderSentBar();
 }
@@ -1481,26 +1986,48 @@ function giveSentHint() {
 function checkSentence() {
   const s = B.items[B.i];
   const attempt = B.chosen.map(t => t.txt).join(' ');
-  const target = s.es.join(' ');
-  if (attempt === target) {
+  const allVersions = [s.es, ...(s.alt || [])];
+  const matchedIdx = allVersions.findIndex(arr => arr.map(normToken).join(' ') === attempt);
+  if (matchedIdx >= 0) {
     B.solved = true;
-    if (!B.missed.has(s.id)) {
+    $('b-fill').style.width = (((B.i + 1) / B.items.length) * 100) + '%';
+    const clean = !B.assisted.has(s.id);
+    const hintSpam = B.hintUsed.has(s.id);
+    if (clean) {
       B.ok++; B.combo++;
       B.maxCombo = Math.max(B.maxCombo, B.combo);
       if (B.combo > S.bestCombo) S.bestCombo = B.combo;
+      // Match normalized tokens (not space-stripped slugs) so "porque" never credits "¿por qué?"
+      const sentNorm = new Set(s.es.map(normToken));
+      const fullNorm = s.es.map(normToken).join(' ');
+      WORDS.forEach(w => {
+        const core = normToken(w.es.replace(/^(el|la)\s+/i, ''));
+        if (core.includes(' ')) {
+          if (fullNorm.includes(core)) recordSrs(w.id, true, 'produce');
+        } else if (sentNorm.has(core)) {
+          recordSrs(w.id, true, 'produce');
+        }
+      });
+      bumpQuest('prodDone', 1);
     }
-    const gain = 15 + Math.min(10, B.combo * 2);
+    const gain = clean ? (15 + Math.min(10, B.combo * 2)) : (hintSpam ? 0 : 6);
     B.xp += gain; S.xp += gain;
     save();
     updateComboPill('b-combo', B.combo);
     sfxMatch(B.combo || 1);
-    setTimeout(() => playSpanish(s.id, target, false), 160);
-    $('b-tip-slot').innerHTML = `<div class="q-tip"><b>${target}</b> &mdash; ${s.tip}</div>`;
+    const canonical = s.es.join(' ');
+    const matchedFmt = allVersions[matchedIdx].join(' ');
+    const displayLine = matchedIdx > 0 ? `${matchedFmt} (Also: ${canonical})` : canonical;
+    clearTimeout(B.playTimer);
+    B.playTimer = setTimeout(() => playSpanish(s.id, canonical, false), 150);
+    $('b-tip-slot').innerHTML = `<div class="q-tip"><b>${displayLine}</b> &mdash; ${s.tip}</div>`;
+    if ($('b-hear-clue')) $('b-hear-clue').hidden = true;
     drawSentTiles();
     renderSentBar();
   } else {
     B.combo = 0;
-    B.missed.add(s.id);
+    B.assisted.add(s.id);
+    if (!B.missedSents.includes(s)) B.missedSents.push(s);
     updateComboPill('b-combo', 0);
     sfxBad();
     $('b-tray').classList.add('bad');
@@ -1511,64 +2038,554 @@ function checkSentence() {
 
 function finishSent() {
   save();
+  const revItems = B.missedSents.map(s => ({ clip: s.id, es: s.es.join(' '), en: s.en }));
   showEnd('Sentence Builder Complete', [
     { val: `${B.ok} / ${B.items.length}`, lbl: 'Clean Solves', cls: 'green' },
     { val: `+${B.xp}`, lbl: 'XP Earned', cls: 'gold' },
     { val: `x${Math.max(1, B.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
-  ], [], () => startSent());
+  ], revItems, () => startSent());
 }
-$('btn-sent-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
+$('btn-sent-home').addEventListener('click', () => { clearTimeout(B.playTimer); stopAudio(); renderHome(); show('s-home'); });
 
-// ==================== BROWSE WORD CARDS ====================
+// ==================== MODE 4: WORD FORGE (SPELL / TYPE IT & GENDER/VERB SPRINT) ====================
+const F = { kind: 'spell', items: [], i: 0, ok: 0, combo: 0, maxCombo: 0, xp: 0, missed: [], busy: false, tilesChosen: [], tilesBank: [] };
+
+function setSpellInputMode(mode) {
+  if (F.busy) return;
+  S.settings.spellInput = mode;
+  save();
+  $('sm-type').classList.toggle('on', mode === 'type');
+  $('sm-tiles').classList.toggle('on', mode === 'tiles');
+  if (F.kind === 'spell' && $('s-forge').classList.contains('on')) renderSpellStep();
+}
+$('sm-type').addEventListener('click', () => { if (F.busy) return; sfxTap(); setSpellInputMode('type'); });
+$('sm-tiles').addEventListener('click', () => { if (F.busy) return; sfxTap(); setSpellInputMode('tiles'); });
+
+function startSpell() {
+  stopAudio();
+  F.kind = 'spell';
+  const fits = w => coreSpellTarget(w).replace(/\s+/g, '').length <= 13;
+  const pool = getPool(S.pack).filter(fits);
+  const src = pool.length >= 8 ? pool : WORDS.filter(fits);
+  F.items = shuffle(src.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, 12)).slice(0, 8);
+  F.i = 0; F.ok = 0; F.combo = 0; F.maxCombo = 0; F.xp = 0; F.missed = [];
+  updateComboPill('f-combo', 0);
+  $('spell-input-mode').hidden = false;
+  $('sm-type').disabled = false; $('sm-tiles').disabled = false;
+  $('sm-type').classList.toggle('on', S.settings.spellInput !== 'tiles');
+  $('sm-tiles').classList.toggle('on', S.settings.spellInput === 'tiles');
+  show('s-forge');
+  renderSpellStep();
+}
+
+function coreSpellTarget(w) {
+  return w.es.replace(/^(el|la)\s+/i, '').replace(/[¿?¡!]/g, '').trim();
+}
+
+function renderSpellStep() {
+  const w = F.items[F.i];
+  const target = coreSpellTarget(w);
+  const articlePrefix = /^(el|la)\s+/i.test(w.es) ? w.es.match(/^(el|la)\s+/i)[0] : '';
+  F.busy = false;
+  $('sm-type').disabled = false; $('sm-tiles').disabled = false;
+  $('f-fill').style.width = ((F.i / F.items.length) * 100) + '%';
+  $('f-label').textContent = `${F.i + 1} / ${F.items.length}`;
+
+  const useTiles = S.settings.spellInput === 'tiles';
+  const wordBreaks = [];
+  if (target.includes(' ')) {
+    let acc = 0;
+    target.split(/\s+/).slice(0, -1).forEach(part => { acc += part.length; wordBreaks.push(acc); });
+  }
+  F.wordBreaks = wordBreaks;
+
+  let inputArea = '';
+  if (useTiles) {
+    const chars = target.toLowerCase().replace(/\s+/g, '').split('');
+    const decoyPool = 'aeiounrstlcmdp'.split('').filter(c => !chars.includes(c));
+    const extras = shuffle(decoyPool).slice(0, Math.min(3, Math.max(2, 10 - chars.length)));
+    F.tilesChosen = [];
+    F.tilesBank = shuffle(chars.concat(extras)).map((ch, idx) => ({ id: idx, ch, used: false }));
+    inputArea = `
+      <div class="letter-slots" id="f-slots"></div>
+      <div class="word-bank" id="f-lbank"></div>
+    `;
+  } else {
+    inputArea = `
+      <div class="type-input-wrap">
+        <div style="display:flex;align-items:center;gap:8px;width:100%;max-width:520px;justify-content:center">
+          ${articlePrefix ? `<span style="font-family:var(--f-ui);font-size:23px;color:var(--ink-soft)">${articlePrefix.trim()}</span>` : ''}
+          <input class="type-input" id="f-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Type Spanish word...">
+        </div>
+        <div class="accent-bar">
+          ${['á', 'é', 'í', 'ó', 'ú', 'ñ', 'ü'].map(ch => `<button type="button" class="acc-key" data-ch="${ch}">${ch}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  $('forge-stage').innerHTML = `
+    <div class="q-card">
+      <div class="q-visual">${visualHTML(w)}</div>
+      <div class="q-prompt">
+        <span class="q-kicker">Spell It in Spanish</span>
+        <div class="q-main-word">${w.en}</div>
+        <div class="q-audio-row">
+          <button class="audio-pill" id="f-listen">${ICONS.sound}Hear Spanish</button>
+          <button class="audio-pill slow" id="f-slow">${ICONS.turtle}Slow</button>
+        </div>
+      </div>
+    </div>
+    ${inputArea}
+    <div id="f-tip-slot" style="width:100%"></div>
+  `;
+
+  $('f-listen').addEventListener('click', () => playSpanish('w_' + w.id, w.es, false));
+  $('f-slow').addEventListener('click', () => playSpanish('w_' + w.id, w.es, true));
+
+  if (useTiles) {
+    drawSpellTiles(articlePrefix);
+  } else {
+    const inp = $('f-input');
+    inp.addEventListener('input', () => { if ($('f-check')) $('f-check').disabled = !inp.value.trim(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter' && inp.value.trim() && !F.busy) checkSpell(); });
+    document.querySelectorAll('.acc-key').forEach(k => k.addEventListener('click', () => {
+      sfxTap();
+      const s0 = inp.selectionStart ?? inp.value.length;
+      const s1 = inp.selectionEnd ?? inp.value.length;
+      inp.value = inp.value.slice(0, s0) + k.dataset.ch + inp.value.slice(s1);
+      inp.focus();
+      try { inp.setSelectionRange(s0 + 1, s0 + 1); } catch (e) {}
+      if ($('f-check')) $('f-check').disabled = false;
+    }));
+  }
+
+  $('forge-bar').innerHTML = `
+    <button class="act plain" id="f-reveal">${ICONS.hint}Reveal</button>
+    <button class="act go" id="f-check" disabled>Check</button>
+  `;
+  $('f-reveal').addEventListener('click', () => resolveSpell(false, true));
+  $('f-check').addEventListener('click', checkSpell);
+}
+
+function drawSpellTiles(articlePrefix) {
+  const slots = $('f-slots');
+  const breaks = new Set(F.wordBreaks || []);
+  let inner = '';
+  if (articlePrefix) inner += `<span style="font-family:var(--f-ui);font-size:20px;color:var(--ink-soft);align-self:center;margin-right:4px">${articlePrefix.trim()}</span>`;
+  if (!F.tilesChosen.length) {
+    inner += '<span class="tray-placeholder">Tap letters below to spell...</span>';
+  } else {
+    F.tilesChosen.forEach((t, pos) => {
+      if (breaks.has(pos)) inner += '<span class="letter-gap" aria-hidden="true"></span>';
+      inner += `<button class="lslot" data-pos="${pos}">${t.ch}</button>`;
+    });
+  }
+  slots.innerHTML = inner;
+  $('f-lbank').innerHTML = F.tilesBank.map(t =>
+    `<button class="wtile ${t.used ? 'used' : ''}" style="min-width:46px;padding:0 13px" data-lid="${t.id}">${t.ch}</button>`
+  ).join('');
+  if ($('f-check')) $('f-check').disabled = F.tilesChosen.length === 0;
+
+  if (!F.busy) {
+    slots.querySelectorAll('.lslot').forEach(b => b.addEventListener('click', () => {
+      const rem = F.tilesChosen.splice(Number(b.dataset.pos), 1)[0];
+      rem.used = false;
+      sfxTap();
+      drawSpellTiles(articlePrefix);
+    }));
+    $('f-lbank').querySelectorAll('.wtile').forEach(b => b.addEventListener('click', () => {
+      const tok = F.tilesBank.find(x => x.id === Number(b.dataset.lid));
+      if (!tok || tok.used) return;
+      tok.used = true;
+      F.tilesChosen.push(tok);
+      sfxTap();
+      drawSpellTiles(articlePrefix);
+    }));
+  }
+}
+
+function checkSpell() {
+  if (F.busy) return;
+  const w = F.items[F.i];
+  const target = coreSpellTarget(w);
+  const fullTarget = w.es.replace(/[¿?¡!]/g, '').trim();
+  const useTiles = S.settings.spellInput === 'tiles';
+  const rawAttempt = useTiles
+    ? F.tilesChosen.map(t => t.ch).join('')
+    : $('f-input').value.trim();
+
+  const cmp = s => useTiles ? normToken(s).replace(/\s+/g, '') : normToken(s);
+  const cmpNoAcc = s => useTiles ? stripAccents(s).replace(/\s+/g, '') : stripAccents(s);
+  const exactOk = cmp(rawAttempt) === cmp(target) || cmp(rawAttempt) === cmp(fullTarget);
+  const accentClose = !exactOk && (cmpNoAcc(rawAttempt) === cmpNoAcc(target) || cmpNoAcc(rawAttempt) === cmpNoAcc(fullTarget));
+
+  if (exactOk || accentClose) {
+    resolveSpell(true, false, accentClose);
+  } else {
+    F.combo = 0;
+    updateComboPill('f-combo', 0);
+    sfxBad();
+    if ($('f-input')) { $('f-input').classList.add('bad'); setTimeout(() => $('f-input').classList.remove('bad'), 380); }
+    if ($('f-slots')) { $('f-slots').classList.add('bad'); setTimeout(() => $('f-slots').classList.remove('bad'), 380); }
+    const letterCount = target.replace(/\s+/g, '').length;
+    $('f-tip-slot').innerHTML = `<div class="q-tip warn"><b>Not quite:</b> Starts with "${target.slice(0, 2)}..." (${letterCount} letters). Try again or tap Reveal.</div>`;
+    if (!F.missed.includes(w)) F.missed.push(w);
+  }
+}
+
+function resolveSpell(ok, revealed, accentClose) {
+  const w = F.items[F.i];
+  F.busy = true;
+  $('sm-type').disabled = true; $('sm-tiles').disabled = true;
+  $('f-fill').style.width = (((F.i + 1) / F.items.length) * 100) + '%';
+  if (ok) {
+    const clean = !F.missed.includes(w);
+    if (clean) {
+      F.ok++; F.combo++;
+      F.maxCombo = Math.max(F.maxCombo, F.combo);
+      if (F.combo > S.bestCombo) S.bestCombo = F.combo;
+      recordSrs(w.id, true, 'produce');
+      bumpQuest('prodDone', 1);
+    }
+    const gain = clean ? (15 + Math.min(10, F.combo * 2)) : 6;
+    F.xp += gain; S.xp += gain;
+    if ($('f-input')) $('f-input').classList.add('ok');
+    sfxMatch(F.combo || 1);
+    const noteLead = accentClose ? `Correct — watch the accent mark: ${w.es}.` : `${w.es} = ${w.en}.`;
+    $('f-tip-slot').innerHTML = `<div class="q-tip"><b>${noteLead}</b> ${w.note}</div>`;
+  } else {
+    F.combo = 0;
+    if (!F.missed.includes(w)) F.missed.push(w);
+    recordSrs(w.id, false, 'produce');
+    sfxBad();
+    $('f-tip-slot').innerHTML = `<div class="q-tip warn"><b>Answer: ${w.es}</b> (${w.en}). ${w.note}</div>`;
+  }
+  save();
+  updateComboPill('f-combo', F.combo);
+  playSpanish('w_' + w.id, w.es, false);
+  $('forge-bar').innerHTML = `<button class="act go" id="f-next">${F.i === F.items.length - 1 ? 'Finish' : 'Next'}${ICONS.next}</button>`;
+  $('f-next').addEventListener('click', () => {
+    sfxTap(); stopAudio();
+    F.i++;
+    if (F.i >= F.items.length) {
+      const revItems = F.missed.map(x => ({ clip: 'w_' + x.id, es: x.es, en: x.en }));
+      showEnd('Spell It Complete', [
+        { val: `${F.ok} / ${F.items.length}`, lbl: 'Clean Spells', cls: 'green' },
+        { val: `+${F.xp}`, lbl: 'XP Earned', cls: 'gold' },
+        { val: `x${Math.max(1, F.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
+      ], revItems, () => startSpell());
+    } else renderSpellStep();
+  });
+}
+
+// Gender (el / la) & Verb Conjugation Sprint
+function startSprint() {
+  stopAudio();
+  F.kind = 'sprint';
+  // Exclude phonetic exception "el agua" from binary masculine/feminine gender sort
+  const gendered = shuffle(WORDS.filter(w => /^(el|la)\s+/i.test(w.es) && w.id !== 'agua')).slice(0, 5)
+    .map(w => ({ kind: 'gender', w, art: w.es.split(' ')[0].toLowerCase(), bare: w.es.replace(/^(el|la)\s+/i, '') }));
+  const verbs = shuffle(VERB_DRILLS).slice(0, 5).map(v => ({ kind: 'verb', v }));
+  F.items = shuffle(gendered.concat(verbs));
+  F.i = 0; F.ok = 0; F.combo = 0; F.maxCombo = 0; F.xp = 0; F.missed = [];
+  updateComboPill('f-combo', 0);
+  $('spell-input-mode').hidden = true;
+  show('s-forge');
+  renderSprintStep();
+}
+
+function renderSprintStep() {
+  const item = F.items[F.i];
+  F.busy = false;
+  $('f-fill').style.width = ((F.i / F.items.length) * 100) + '%';
+  $('f-label').textContent = `${F.i + 1} / ${F.items.length}`;
+
+  if (item.kind === 'gender') {
+    const w = item.w;
+    $('forge-stage').innerHTML = `
+      <div class="q-card">
+        <div class="q-visual">${visualHTML(w)}</div>
+        <div class="q-prompt">
+          <span class="q-kicker">Gender Sort · El or La?</span>
+          <div class="q-main-word">___ ${item.bare}</div>
+          <div class="q-sub-hint">${w.en}</div>
+        </div>
+      </div>
+      <div class="sprint-btns" id="sp-opts">
+        <button class="sprint-btn" data-ans="el">el<small>masculine</small></button>
+        <button class="sprint-btn" data-ans="la">la<small>feminine</small></button>
+      </div>
+      <div id="f-tip-slot" style="width:100%"></div>
+    `;
+  } else {
+    const v = item.v;
+    const opts = shuffle(v.opts);
+    $('forge-stage').innerHTML = `
+      <div class="q-card">
+        <div class="q-prompt">
+          <span class="q-kicker">Verb Conjugation Sprint</span>
+          <div class="q-main-word">${v.pronoun} + <span style="color:var(--accent)">${v.infinitive}</span></div>
+        </div>
+      </div>
+      <div class="q-grid" id="sp-opts">
+        ${opts.map(o => `<button class="q-opt" data-ans="${o}"><span class="q-opt-txt" style="text-align:center">${o}</span></button>`).join('')}
+      </div>
+      <div id="f-tip-slot" style="width:100%"></div>
+    `;
+  }
+
+  $('forge-bar').innerHTML = '';
+  document.querySelectorAll('#sp-opts [data-ans]').forEach(btn => btn.addEventListener('click', () => {
+    if (F.busy) return;
+    F.busy = true;
+    $('f-fill').style.width = (((F.i + 1) / F.items.length) * 100) + '%';
+    const rightAns = item.kind === 'gender' ? item.art : item.v.answer;
+    const correct = btn.dataset.ans === rightAns;
+    if (correct) {
+      F.ok++; F.combo++;
+      F.maxCombo = Math.max(F.maxCombo, F.combo);
+      if (F.combo > S.bestCombo) S.bestCombo = F.combo;
+      const gain = 10 + Math.min(8, F.combo);
+      F.xp += gain; S.xp += gain;
+      btn.classList.add('ok');
+      sfxMatch(F.combo);
+      if (item.kind === 'gender') recordSrs(item.w.id, true, 'produce');
+      bumpQuest('prodDone', 1);
+    } else {
+      F.combo = 0;
+      btn.classList.add('bad');
+      const rBtn = document.querySelector(`#sp-opts [data-ans="${rightAns}"]`);
+      if (rBtn) rBtn.classList.add('ok');
+      sfxBad();
+      if (item.kind === 'gender') {
+        F.missed.push({ clip: 'w_' + item.w.id, es: item.w.es, en: item.w.en });
+        recordSrs(item.w.id, false, 'produce');
+      } else {
+        F.missed.push({ clip: 't_' + slugify(item.v.answer), es: `${item.v.pronoun} -> ${item.v.answer}`, en: item.v.infinitive });
+      }
+    }
+    save();
+    updateComboPill('f-combo', F.combo);
+    if (item.kind === 'gender') {
+      playSpanish('w_' + item.w.id, item.w.es, false);
+      $('f-tip-slot').innerHTML = `<div class="q-tip ${correct ? '' : 'warn'}"><b>${item.w.es}</b> (${item.w.en}). ${item.w.note}</div>`;
+    } else {
+      playSpanish('t_' + slugify(item.v.answer), item.v.answer, false);
+      $('f-tip-slot').innerHTML = `<div class="q-tip ${correct ? '' : 'warn'}"><b>${item.v.answer}</b> &mdash; ${item.v.tip}</div>`;
+    }
+    $('forge-bar').innerHTML = `<button class="act go" id="f-next">${F.i === F.items.length - 1 ? 'Finish' : 'Next'}${ICONS.next}</button>`;
+    $('f-next').addEventListener('click', () => {
+      sfxTap(); stopAudio();
+      F.i++;
+      if (F.i >= F.items.length) {
+        showEnd('El/La & Verb Sprint Complete', [
+          { val: `${F.ok} / ${F.items.length}`, lbl: 'Score', cls: 'green' },
+          { val: `+${F.xp}`, lbl: 'XP Earned', cls: 'gold' },
+          { val: `x${Math.max(1, F.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
+        ], F.missed, () => startSprint());
+      } else renderSprintStep();
+    });
+  }));
+}
+$('btn-forge-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
+
+// ==================== MODE 5: INTERACTIVE MINI-STORIES (TWO NEURAL VOICES) ====================
+const ST = { story: null, stepIdx: 0, checksOk: 0, checksTot: 0, xp: 0, waitingCheck: false };
+
+function openStoriesShelf() {
+  stopAudio();
+  $('story-shelf').innerHTML = STORIES.map(st => {
+    const done = !!S.storiesDone[st.id];
+    return `<button class="scard ${done ? 'done' : ''}" data-stid="${st.id}">
+      <div class="scard-img">
+        <img src="${st.img}" alt="${st.subtitle}">
+        <span class="scard-badge">${st.level}</span>
+        ${done ? '<span class="scard-done-pill">Completed</span>' : ''}
+      </div>
+      <div class="scard-body">
+        <b>${st.title}</b>
+        <span>${st.subtitle}</span>
+      </div>
+    </button>`;
+  }).join('');
+  document.querySelectorAll('[data-stid]').forEach(b => b.addEventListener('click', () => {
+    sfxTap();
+    startStory(STORIES.find(x => x.id === b.dataset.stid));
+  }));
+  show('s-stories');
+}
+$('btn-stories-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
+
+function startStory(story) {
+  stopAudio();
+  ST.story = story;
+  ST.stepIdx = 0;
+  ST.checksOk = 0;
+  ST.checksTot = story.steps.filter(x => x.type === 'check').length;
+  ST.xp = 0;
+  ST.waitingCheck = false;
+  $('story-feed').innerHTML = `<div class="rule-banner" style="margin-bottom:4px"><b>${story.level}</b>${story.title} (${story.subtitle}). Tap any line to hear it again or peek at the English translation.</div>`;
+  $('st-label').textContent = story.title;
+  show('s-story-play');
+  advanceStory();
+}
+
+function advanceStory() {
+  const st = ST.story;
+  if (ST.stepIdx >= st.steps.length) {
+    S.storiesDone[st.id] = true;
+    const bonus = 30;
+    ST.xp += bonus;
+    S.xp += bonus;
+    bumpQuest('prodDone', 3);
+    save();
+    showEnd(`Story Complete: ${st.title}`, [
+      { val: `${ST.checksOk} / ${ST.checksTot}`, lbl: 'Checks Passed', cls: 'green' },
+      { val: `+${ST.xp}`, lbl: 'XP Earned', cls: 'gold' }
+    ], [], () => startStory(st));
+    return;
+  }
+
+  const step = st.steps[ST.stepIdx];
+  $('st-fill').style.width = (((ST.stepIdx + 1) / st.steps.length) * 100) + '%';
+  const feed = $('story-feed');
+
+  if (step.type === 'line') {
+    const isRight = step.voice === 'M';
+    const row = document.createElement('div');
+    row.className = 'chat-row' + (isRight ? ' right' : '');
+    row.innerHTML = `
+      <div class="avatar">${step.speaker[0]}</div>
+      <div class="bubble">
+        <div class="bubble-top">
+          <span class="bubble-spk">${step.speaker}</span>
+          <div class="bubble-acts">
+            <button type="button" class="mini-btn b-play">${ICONS.sound}Hear</button>
+            <button type="button" class="mini-btn b-slow">${ICONS.turtle}Slow</button>
+            <button type="button" class="mini-btn b-tr">Translate</button>
+          </div>
+        </div>
+        <div class="bubble-es">${step.es}</div>
+        <div class="bubble-en" hidden>${step.en}</div>
+      </div>
+    `;
+    row.querySelector('.b-play').addEventListener('click', () => playSpanish(step.clip, step.es, false));
+    row.querySelector('.b-slow').addEventListener('click', () => playSpanish(step.clip, step.es, true));
+    row.querySelector('.b-tr').addEventListener('click', () => {
+      const en = row.querySelector('.bubble-en');
+      en.hidden = !en.hidden;
+      row.querySelector('.b-tr').textContent = en.hidden ? 'Translate' : 'Hide';
+    });
+    feed.appendChild(row);
+    feed.scrollTop = feed.scrollHeight;
+    playSpanish(step.clip, step.es, false);
+    ST.stepIdx++;
+    $('story-bar').innerHTML = `<button class="act purple" id="st-cont">${ST.stepIdx >= st.steps.length ? 'Finish Story' : 'Continue'}${ICONS.next}</button>`;
+    $('st-cont').addEventListener('click', () => { sfxTap(); advanceStory(); });
+  } else {
+    ST.waitingCheck = true;
+    const card = document.createElement('div');
+    card.className = 'story-check';
+    const opts = shuffle(step.opts);
+    card.innerHTML = `
+      <h3>Quick Check: ${step.q}</h3>
+      <div class="story-opts">
+        ${opts.map(o => `<button class="story-opt" data-v="${o.replace(/"/g, '&quot;')}">${o}</button>`).join('')}
+      </div>
+      <div class="st-note" hidden></div>
+    `;
+    feed.appendChild(card);
+    feed.scrollTop = feed.scrollHeight;
+    $('story-bar').innerHTML = '';
+
+    let clean = true;
+    card.querySelectorAll('.story-opt').forEach(btn => btn.addEventListener('click', () => {
+      if (!ST.waitingCheck) return;
+      if (btn.dataset.v === step.answer) {
+        ST.waitingCheck = false;
+        if (clean) { ST.checksOk++; ST.xp += 15; S.xp += 15; save(); }
+        sfxMatch(2);
+        btn.classList.add('ok');
+        card.querySelectorAll('.story-opt').forEach(x => { if (x !== btn) x.disabled = true; });
+        const n = card.querySelector('.st-note');
+        n.hidden = false;
+        n.innerHTML = `<div class="q-tip"><b>Correct:</b> ${step.note}</div>`;
+        ST.stepIdx++;
+        $('story-bar').innerHTML = `<button class="act go" id="st-cont">${ST.stepIdx >= st.steps.length ? 'Finish Story' : 'Continue'}${ICONS.next}</button>`;
+        $('st-cont').addEventListener('click', () => { sfxTap(); advanceStory(); });
+        feed.scrollTop = feed.scrollHeight;
+      } else {
+        clean = false;
+        sfxBad();
+        btn.classList.add('bad');
+      }
+    }));
+  }
+}
+$('btn-story-back').addEventListener('click', () => { stopAudio(); openStoriesShelf(); });
+
+// ==================== FIXED BROWSE WORD CARDS (TAP TO HEAR + REVEAL GRAMMAR NOTE) ====================
 let studySlow = false;
 function openStudy() {
   stopAudio();
-  const pack = PACKS.find(p => p.id === S.pack) || PACKS[0];
+  const pack = PACKS.find(p => p.id === S.pack);
   const items = getPool(S.pack);
-  $('study-title').textContent = `${pack.name} (${items.length} words)`;
-  $('deck-grid').innerHTML = items.map(w => `
-    <button class="fcard" data-wid="${w.id}">
-      <div class="fcard-img">${visualHTML(w)}</div>
-      <div class="fcard-body">
-        <div class="fcard-es">${w.es}</div>
-        <div class="fcard-en">${w.en}</div>
+  $('study-title').textContent = pack ? `${pack.name} (${items.length})` : `All Words (${items.length})`;
+  $('study-rule').innerHTML = pack
+    ? `<b>20-Second Rule · ${pack.name}</b>${pack.rule}`
+    : `<b>Study Deck · All 10 Packs</b>Tap any card to hear native Spanish pronunciation and reveal its grammar or etymology note.`;
+
+  $('deck-grid').innerHTML = items.map(w => {
+    const t = tierLabel(w.id);
+    return `<button class="fcard" data-wid="${w.id}">
+      <div class="fcard-img">
+        ${visualHTML(w)}
+        <span class="fcard-tier ${t.cls}">${t.txt}</span>
       </div>
-    </button>
-  `).join('');
+      <div class="fcard-body">
+        <div class="fcard-head">
+          <div class="fcard-es">${w.es}</div>
+          <span class="mspeak" style="width:30px;height:30px" aria-hidden="true">${ICONS.sound}</span>
+        </div>
+        <div class="fcard-en">${w.en}</div>
+        <div class="fcard-note" hidden>${w.note}</div>
+      </div>
+    </button>`;
+  }).join('');
+
   document.querySelectorAll('#deck-grid .fcard').forEach(card => card.addEventListener('click', () => {
     const w = WORDS.find(x => x.id === card.dataset.wid);
     document.querySelectorAll('#deck-grid .fcard.speaking').forEach(x => x.classList.remove('speaking'));
     card.classList.add('speaking');
+    const noteEl = card.querySelector('.fcard-note');
+    if (noteEl) noteEl.hidden = false;
     playSpanish('w_' + w.id, w.es, studySlow);
-    setTimeout(() => card.classList.remove('speaking'), 1100);
+    setTimeout(() => card.classList.remove('speaking'), 1000);
   }));
   show('s-study');
 }
-$('btn-study-slow').addEventListener('click', () => {
-  sfxTap();
-  studySlow = !studySlow;
-  $('btn-study-slow').textContent = studySlow ? 'Slow speed (0.7x)' : 'Normal speed';
-  $('btn-study-slow').classList.toggle('on', !studySlow);
-});
+$('sp-norm').addEventListener('click', () => { sfxTap(); studySlow = false; $('sp-norm').classList.add('on'); $('sp-slow').classList.remove('on'); });
+$('sp-slow').addEventListener('click', () => { sfxTap(); studySlow = true; $('sp-slow').classList.add('on'); $('sp-norm').classList.remove('on'); });
 $('btn-study-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
 
 // ==================== END SCREEN ====================
 let replayFn = () => startMatch('waves');
-function showEnd(title, stats, missedWords, onAgain) {
+function showEnd(title, stats, reviewItems, onAgain) {
   stopAudio();
   sfxFanfare();
   replayFn = onAgain;
   $('end-title').textContent = title;
   $('end-stats').innerHTML = stats.map(st => `<div class="stat-box ${st.cls}"><b>${st.val}</b><span>${st.lbl}</span></div>`).join('');
   const rev = $('end-review');
-  if (missedWords && missedWords.length) {
+  if (reviewItems && reviewItems.length) {
     rev.hidden = false;
-    rev.innerHTML = `<h3>Tap to Review Tricky Words</h3><div class="review-chips">${
-      missedWords.slice(0, 8).map(w => `<button class="rchip" data-rid="${w.id}">${ICONS.sound}<b>${w.es}</b><span>${w.en}</span></button>`).join('')
+    rev.innerHTML = `<h3>Tap to Review Tricky Items</h3><div class="review-chips">${
+      reviewItems.slice(0, 8).map((it, idx) => `<button class="rchip" data-ridx="${idx}">${ICONS.sound}<b>${it.es}</b><span>${it.en}</span></button>`).join('')
     }</div>`;
     rev.querySelectorAll('.rchip').forEach(b => b.addEventListener('click', () => {
-      const w = WORDS.find(x => x.id === b.dataset.rid);
-      if (w) playSpanish('w_' + w.id, w.es, true);
+      const it = reviewItems[Number(b.dataset.ridx)];
+      if (it) playSpanish(it.clip, it.es, true);
     }));
   } else {
     rev.hidden = true;
@@ -1578,12 +2595,11 @@ function showEnd(title, stats, missedWords, onAgain) {
 $('btn-end-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
 $('btn-end-again').addEventListener('click', () => { sfxTap(); replayFn(); });
 
-// ==================== SETTINGS MODAL ====================
+// ==================== SETTINGS MODAL & OFFLINE CACHE WARMER ====================
 function renderSettingsModal() {
   $('set-sfx-on').classList.toggle('on', !!S.settings.sfx);
   $('set-sfx-off').classList.toggle('on', !S.settings.sfx);
-  $('set-pics-on').classList.toggle('on', !!S.settings.pics);
-  $('set-pics-off').classList.toggle('on', !S.settings.pics);
+  document.querySelectorAll('#set-cue-seg button').forEach(b => b.classList.toggle('on', (S.settings.cueMode || 'auto') === b.dataset.cue));
   document.querySelectorAll('#set-theme-seg button').forEach(b => b.classList.toggle('on', S.settings.theme === b.dataset.th));
 }
 $('btn-settings').addEventListener('click', () => { sfxTap(); renderSettingsModal(); $('modal-settings').hidden = false; });
@@ -1591,16 +2607,69 @@ $('btn-close-set').addEventListener('click', () => { $('modal-settings').hidden 
 $('modal-settings').addEventListener('click', e => { if (e.target === $('modal-settings')) $('modal-settings').hidden = true; });
 $('set-sfx-on').addEventListener('click', () => { S.settings.sfx = true; save(); sfxTap(); renderSettingsModal(); });
 $('set-sfx-off').addEventListener('click', () => { S.settings.sfx = false; save(); renderSettingsModal(); });
-$('set-pics-on').addEventListener('click', () => { S.settings.pics = true; save(); applyPicsUI(); renderSettingsModal(); });
-$('set-pics-off').addEventListener('click', () => { S.settings.pics = false; save(); applyPicsUI(); renderSettingsModal(); });
+document.querySelectorAll('#set-cue-seg button').forEach(b => b.addEventListener('click', () => {
+  S.settings.cueMode = b.dataset.cue; save(); sfxTap(); renderSettingsModal();
+}));
 document.querySelectorAll('#set-theme-seg button').forEach(b => b.addEventListener('click', () => {
   S.settings.theme = b.dataset.th; applyTheme(); save(); renderSettingsModal();
 }));
+
+$('btn-cache-offline').addEventListener('click', async () => {
+  const btn = $('btn-cache-offline');
+  if (!('caches' in window)) { toast('Offline cache is not available in this browser.'); return; }
+  btn.disabled = true;
+  const urlSet = new Set(['data.js']);
+  WORDS.forEach(w => {
+    if (w.img) urlSet.add(w.img);
+    urlSet.add(`audio/w_${w.id}.mp3`);
+  });
+  SENTENCES.forEach(s => {
+    urlSet.add(`audio/${s.id}.mp3${UPDATED_CLIPS.has(s.id) ? '?v=2' : ''}`);
+    s.es.concat(s.extra || [], ...(s.alt || [])).forEach(tok => {
+      const cid = tokClipId(tok);
+      urlSet.add(`audio/${cid}.mp3${UPDATED_CLIPS.has(cid) ? '?v=2' : ''}`);
+    });
+  });
+  VERB_DRILLS.forEach(v => v.opts.forEach(o => urlSet.add(`audio/${tokClipId(o)}.mp3`)));
+  STORIES.forEach(st => st.steps.forEach(step => {
+    if (step.type === 'line') urlSet.add(`audio/${step.clip}.mp3${UPDATED_CLIPS.has(step.clip) ? '?v=2' : ''}`);
+  }));
+  const urls = [...urlSet];
+  let done = 0, failed = 0;
+  try {
+    const cache = await caches.open('lgk-static');
+    for (let i = 0; i < urls.length; i += 10) {
+      await Promise.allSettled(urls.slice(i, i + 10).map(async u => {
+        const abs = new URL(u, location.href).href;
+        if (!(await cache.match(abs))) {
+          const r = await fetch(abs);
+          if (r.ok) await cache.put(abs, r);
+          else failed++;
+        }
+        done++;
+      }));
+      btn.textContent = `Caching ${done}/${urls.length}...`;
+    }
+    if (failed === 0) {
+      btn.textContent = 'Offline Ready';
+      toast(`Cached all ${urls.length} assets for offline play.`);
+    } else {
+      btn.textContent = 'Retry Offline Cache';
+      toast(`Cached ${urls.length - failed}/${urls.length} assets (${failed} failed).`);
+    }
+  } catch (e) {
+    btn.textContent = 'Cache Photos & Audio';
+    toast('Offline caching paused — check internet connection.');
+  }
+  btn.disabled = false;
+});
+
 $('btn-reset-prog').addEventListener('click', () => {
-  if (!confirm('Erase all Spanish Explorer XP, streaks, and mastered words?')) return;
+  if (!confirm('Erase all Spanish Explorer XP, streaks, stories, and spaced-repetition progress?')) return;
   localStorage.removeItem(KEY);
   S = JSON.parse(JSON.stringify(DEFAULT));
-  save(); applyTheme(); applyPicsUI(); renderHome(); renderSettingsModal();
+  ensureDailyState();
+  save(); applyTheme(); renderHome(); renderSettingsModal();
   $('modal-settings').hidden = true;
   toast('Progress reset.');
 });
