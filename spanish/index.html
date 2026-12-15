@@ -135,128 +135,116 @@ button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outli
 }
 .seg-pill button.on{background:var(--blue);color:#fff}
 
-/* HOME SCREEN */
+/* HOME SCREEN (clean, consolidated 2-section layout) */
 .home{
-  flex:1;display:flex;flex-direction:column;gap:10px;
-  padding:max(10px,var(--sat)) max(18px,var(--sar)) max(14px,var(--sab)) max(18px,var(--sal));
-  max-width:1100px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;
+  padding:max(16px,var(--sat)) max(22px,var(--sar)) max(18px,var(--sab)) max(22px,var(--sal));
+  max-width:1060px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
-.hometop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.brand{font-family:var(--f-ui);font-weight:700;font-size:clamp(26px,3.8vw,34px);line-height:1.04}
-.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:14px;color:var(--ink-soft);margin-top:2px}
-.top-right{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+.hometop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--f-ui);font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.05}
+.brand small{display:block;font-family:var(--f-body);font-weight:600;font-size:15px;color:var(--ink-soft);margin-top:3px}
+.top-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 .xp-bar-chip{
-  display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 14px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 15px;border-radius:999px;
   background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);
-  font-family:var(--f-ui);font-size:14px;font-weight:600;
+  font-family:var(--f-ui);font-size:14.5px;font-weight:600;
 }
 .xp-bar-chip .streak-num{color:var(--accent);font-weight:700}
 .xp-bar-chip .xp-num{color:var(--gold);font-weight:700}
 .xp-bar-chip .mast-num{color:var(--green)}
 
-/* Smart Review & Daily Quests strip */
-.home-ribbon{
-  display:grid;grid-template-columns:1.05fr 1.65fr;gap:10px;align-items:stretch;
-}
-@media (max-width:640px){.home-ribbon{grid-template-columns:1fr}}
-.review-banner{
-  background:linear-gradient(135deg,var(--blue) 0%,#154F7A 100%);color:#fff;
-  border-radius:18px;padding:10px 14px;box-shadow:var(--shadow);
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
-}
-.review-banner.calm{background:var(--card);color:var(--ink);border:2px solid var(--line)}
-.review-banner b{display:block;font-family:var(--f-ui);font-size:16px}
-.review-banner span{display:block;font-size:13px;opacity:.9;margin-top:1px}
-.review-banner.calm span{color:var(--ink-soft);opacity:1}
-.review-go{
-  min-height:42px;padding:0 14px;border-radius:13px;background:#fff;color:var(--blue);
-  font-family:var(--f-ui);font-weight:700;font-size:14.5px;white-space:nowrap;flex:none;
-}
-.review-banner.calm .review-go{background:var(--blue-soft);color:var(--blue)}
-
-.quests-box{
-  background:var(--card);border:2px solid var(--line);border-radius:18px;padding:8px 12px;
-  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;justify-content:center;
-}
-.quests-hdr{display:flex;justify-content:space-between;align-items:center;font-family:var(--f-ui);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft)}
-.quests-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-@media (max-width:640px){.quests-row{grid-template-columns:1fr}}
-.qitem{
-  background:var(--ground);border-radius:11px;padding:6px 8px;display:flex;flex-direction:column;gap:3px;
-  border:1.5px solid var(--line);font-size:12px;line-height:1.18;
-}
-.qitem.done{border-color:var(--green);background:var(--green-soft)}
-.qitem-top{display:flex;justify-content:space-between;gap:4px;font-weight:700}
-.qitem-bar{height:5px;border-radius:99px;background:var(--line);overflow:hidden}
-.qitem-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
-.qitem.done .qitem-bar i{background:var(--green)}
-
 .sec-hdr{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
-  font-family:var(--f-ui);font-size:13px;font-weight:600;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--ink-soft);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--f-ui);font-size:13.5px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--ink-soft);margin-bottom:-6px;
 }
 .sec-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
-/* Symmetrical 5x2 Pack Grid (10 packs -> zero orphans in Landscape or Portrait) */
-.pack-grid{
-  display:grid;grid-template-columns:repeat(5,1fr);gap:8px;
-}
-@media (max-width:640px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
-.pack-btn{
-  background:var(--card);border:2.5px solid var(--line);border-radius:15px;
-  padding:7px 10px;text-align:left;box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:3px;transition:transform .12s,border-color .15s,background .15s;
-}
-.pack-btn:active{transform:scale(.97)}
-.pack-btn.on{border-color:var(--accent);background:var(--accent-soft)}
-.pack-top{display:flex;align-items:center;justify-content:space-between;gap:5px}
-.pack-ico{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;background:var(--ground);flex:none}
-.pack-btn.on .pack-ico{background:var(--card)}
-.pack-ico svg{width:16px;height:16px}
-.pack-name{font-family:var(--f-ui);font-weight:600;font-size:13.5px;line-height:1.15}
-.pack-sub{font-size:11.5px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums}
-.pack-prog{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
-.pack-prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
-
-/* Game Modes Grid (fits cleanly above 820px on Landscape and stays multi-column on iPad Portrait) */
-.modes-top{display:grid;grid-template-columns:1.25fr 1fr;gap:11px}
-.modes-bot{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
-@media (max-width:860px) and (min-width:641px){.modes-bot{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.modes-top,.modes-bot{grid-template-columns:1fr}}
+/* 3 Clear Hero Play Cards */
+.hero-modes{display:grid;grid-template-columns:1.25fr 1.05fr 1fr;gap:14px}
+@media (max-width:740px){.hero-modes{grid-template-columns:1fr}}
 .mcard{
-  background:var(--card);border:2.5px solid var(--line);border-radius:20px;
-  padding:12px 15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:5px;
+  background:var(--card);border:2.5px solid var(--line);border-radius:22px;
+  padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;
 }
-.mcard.featured{border-color:var(--accent);background:linear-gradient(165deg,var(--card) 62%,var(--accent-soft))}
+.mcard.featured{border-color:var(--accent);background:linear-gradient(165deg,var(--card) 58%,var(--accent-soft))}
+.mcard.featured.review-due{border-color:var(--blue);background:linear-gradient(165deg,var(--card) 58%,var(--blue-soft))}
+.mcard.match-card{border-color:var(--blue)}
 .mcard.story-card{border-color:var(--purple);background:linear-gradient(165deg,var(--card) 65%,var(--purple-soft))}
 .mcard-tag{
-  display:inline-flex;align-self:flex-start;padding:2px 9px;border-radius:999px;
-  font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;
+  font-family:var(--f-ui);font-size:11.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
   background:var(--blue-soft);color:var(--blue);
 }
 .mcard.featured .mcard-tag{background:var(--accent);color:#fff}
-.mcard-tag.green{background:var(--green-soft);color:var(--green)}
+.mcard.featured.review-due .mcard-tag{background:var(--blue);color:#fff}
 .mcard-tag.purple{background:var(--purple);color:#fff}
-.mcard-tag.gold{background:var(--gold-soft);color:#8A5600}
-:root[data-theme="dark"] .mcard-tag.gold{color:#FDE6A6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mcard-tag.gold{color:#FDE6A6}}
-.mcard h2{font-family:var(--f-ui);font-size:20px;font-weight:700;margin:0;line-height:1.1}
-.mcard p{margin:0;font-size:13.5px;color:var(--ink-soft);line-height:1.3}
-.mcard-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:4px}
+.mcard h2{font-family:var(--f-ui);font-size:23px;font-weight:700;margin:0;line-height:1.1}
+.mcard p{margin:0;font-size:14.5px;color:var(--ink-soft);line-height:1.35}
+.mcard-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
 .btn-primary,.btn-secondary{
-  min-height:42px;padding:0 14px;border-radius:13px;font-family:var(--f-ui);font-weight:600;font-size:14.5px;
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s;
+  min-height:46px;padding:0 16px;border-radius:14px;font-family:var(--f-ui);font-weight:600;font-size:15.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;transition:transform .12s;
 }
 .btn-primary:active,.btn-secondary:active{transform:scale(.96)}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);flex:1;min-width:118px}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.14);flex:1;min-width:120px}
 .btn-primary.blue{background:var(--blue)}
 .btn-primary.green{background:var(--green)}
 .btn-primary.purple{background:var(--purple)}
 .btn-primary.gold{background:#B8740A}
 .btn-secondary{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
-.btn-primary svg,.btn-secondary svg{width:17px;height:17px}
-.home-foot{font-family:var(--f-ui);font-size:14px;color:var(--ink-soft);padding-bottom:6px}
+.btn-primary svg,.btn-secondary svg{width:18px;height:18px}
+
+/* Direct Tap-to-Play Topic Grid (5x2 on iPad -> zero orphans) */
+.pack-grid{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:10px;
+}
+@media (max-width:660px){.pack-grid{grid-template-columns:repeat(2,1fr)}}
+.pack-btn{
+  background:var(--card);border:2.5px solid var(--line);border-radius:18px;
+  padding:11px 12px;text-align:left;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:5px;transition:transform .12s,border-color .15s,background .15s;
+}
+.pack-btn:active{transform:scale(.96)}
+@media (hover:hover){.pack-btn:hover{border-color:var(--accent);transform:translateY(-2px)}}
+.pack-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.pack-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--ground);flex:none}
+.pack-ico svg{width:18px;height:18px}
+.pack-name{font-family:var(--f-ui);font-weight:600;font-size:15px;line-height:1.15}
+.pack-sub{font-size:12px;color:var(--ink-soft);font-weight:700;font-variant-numeric:tabular-nums}
+.pack-prog{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:auto}
+.pack-prog i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .3s}
+
+.home-foot{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
+  font-family:var(--f-ui);font-size:14px;color:var(--ink-soft);padding-top:2px;
+}
+.goal-pill{
+  display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;
+  background:var(--card);border:2px solid var(--line);font-family:var(--f-ui);font-size:13.5px;
+}
+.goal-pill.done{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.goal-bar{width:64px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.goal-bar i{display:block;height:100%;background:var(--gold);border-radius:99px;transition:width .3s}
+.goal-pill.done .goal-bar i{background:var(--green)}
+
+/* Compact pack filter bar inside Study Word Cards & More Drills */
+.study-pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;flex:none;-webkit-overflow-scrolling:touch}
+.sp-chip{
+  padding:7px 13px;border-radius:999px;background:var(--card);border:2px solid var(--line);
+  font-family:var(--f-ui);font-size:13.5px;font-weight:600;color:var(--ink-soft);white-space:nowrap;flex:none;
+}
+.sp-chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.drill-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (max-width:480px){.drill-grid{grid-template-columns:1fr}}
+.drill-btn{
+  background:var(--ground);border:2px solid var(--line);border-radius:16px;padding:12px 14px;
+  text-align:left;display:flex;flex-direction:column;gap:3px;transition:border-color .15s,transform .1s;
+}
+.drill-btn:active{transform:scale(.97)}
+.drill-btn b{font-family:var(--f-ui);font-size:17px;color:var(--ink)}
+.drill-btn span{font-size:13px;color:var(--ink-soft);line-height:1.25}
 
 /* MATCH PAIRS SCREEN */
 .match-stage{
@@ -644,11 +632,11 @@ button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outli
 <body>
 <div id="app">
 
-<!-- HOME SCREEN -->
+<!-- HOME SCREEN (CONSOLIDATED) -->
 <section class="screen on" id="s-home">
   <div class="home">
     <div class="hometop">
-      <div class="brand">Spanish Explorer<small>120 words, 80 sentences, 5 two-voice mini-stories, and native audio</small></div>
+      <div class="brand">Spanish Explorer<small>Pick a lesson, match pairs, or jump straight into a topic</small></div>
       <div class="top-right">
         <div class="xp-bar-chip">
           <span class="streak-num" id="home-streak">1d</span>
@@ -663,82 +651,52 @@ button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outli
       </div>
     </div>
 
-    <div class="home-ribbon">
-      <div class="review-banner" id="smart-review-box">
-        <div>
-          <b id="sr-title">Smart Review</b>
-          <span id="sr-sub">Spaced repetition keeps your mastered Spanish fresh.</span>
-        </div>
-        <button class="review-go" id="btn-smart-review">Review</button>
-      </div>
-      <div class="quests-box">
-        <div class="quests-hdr"><span>Daily Quests (+25 XP each)</span><span id="quests-done-lbl">0 / 3</span></div>
-        <div class="quests-row" id="quests-row"></div>
-      </div>
-    </div>
-
-    <div class="sec-hdr">
-      <span>1. Choose a Topic Pack</span>
-      <div class="sec-actions">
-        <button class="pill-toggle accent" id="btn-mix-all"><span data-icon="pk_all"></span>Mix All (120)</button>
-        <button class="pill-toggle" id="btn-study-pack">Browse Word Cards</button>
-      </div>
-    </div>
-    <div class="pack-grid" id="pack-grid"></div>
-
-    <div class="sec-hdr"><span>2. Choose a Game Mode</span></div>
-    <div class="modes-top">
-      <div class="mcard featured">
-        <span class="mcard-tag">Featured Match Game</span>
-        <h2>Match Pairs</h2>
-        <p>Tap matching Spanish and English tiles with native audio, cue fading (1.5x XP picture-free), and buffered 60s Match Rush.</p>
+    <div class="hero-modes">
+      <div class="mcard featured" id="hero-lesson-card">
+        <span class="mcard-tag" id="hero-lesson-tag">Guided Mix</span>
+        <h2 id="hero-lesson-title">Start a Lesson</h2>
+        <p id="hero-lesson-sub">Go straight through matching, listening, sentences, and spelling in one quick session.</p>
         <div class="mcard-actions">
-          <button class="btn-primary" id="btn-match-waves"><span data-icon="play"></span><span id="lbl-waves">3 Waves</span></button>
+          <button class="btn-primary" id="btn-play-lesson"><span data-icon="play"></span><span id="lbl-play-lesson">Play Lesson</span></button>
+        </div>
+      </div>
+
+      <div class="mcard match-card">
+        <span class="mcard-tag">English &harr; Spanish</span>
+        <h2>Match Game</h2>
+        <p>Tap matching Spanish and English pairs with native audio and combo streaks.</p>
+        <div class="mcard-actions">
+          <button class="btn-primary blue" id="btn-match-waves"><span data-icon="play"></span>Match Pairs</button>
           <button class="btn-secondary" id="btn-match-rush"><span data-icon="bolt"></span>60s Rush</button>
         </div>
       </div>
 
       <div class="mcard story-card">
-        <span class="mcard-tag purple">Interactive Dialogues</span>
+        <span class="mcard-tag purple">Two-Voice Audio</span>
         <h2>Mini-Stories</h2>
-        <p>Follow 5 funny two-voice Spanish stories, tap any line to translate, and answer quick checks.</p>
+        <p>Follow 5 short Spanish dialogues with tap-to-translate and quick checks.</p>
         <div class="mcard-actions">
           <button class="btn-primary purple" id="btn-open-stories"><span data-icon="book"></span><span id="lbl-stories">5 Stories</span></button>
         </div>
       </div>
     </div>
 
-    <div class="modes-bot">
-      <div class="mcard">
-        <span class="mcard-tag">Audio + Photo Quiz</span>
-        <h2>Listen &amp; Match</h2>
-        <p>Mixes audio-only listening, photo prompts, and Spanish recognition with normal and slow replay.</p>
-        <div class="mcard-actions">
-          <button class="btn-primary blue" id="btn-start-quiz"><span data-icon="play"></span>Play Quiz</button>
-        </div>
-      </div>
-
-      <div class="mcard">
-        <span class="mcard-tag green">Word Bank</span>
-        <h2>Build the Sentence</h2>
-        <p>Assemble Spanish sentences from normalized tiles with tap-to-peek glossary clues and grammar tips.</p>
-        <div class="mcard-actions">
-          <button class="btn-primary green" id="btn-start-sent"><span data-icon="play"></span>Build Sentences</button>
-        </div>
-      </div>
-
-      <div class="mcard">
-        <span class="mcard-tag gold">Active Recall</span>
-        <h2>Word Forge</h2>
-        <p>Spell Spanish words from memory (type or letter tiles) or run an <em>el / la</em> gender and verb sprint.</p>
-        <div class="mcard-actions">
-          <button class="btn-primary gold" id="btn-start-spell"><span data-icon="edit"></span>Spell It</button>
-          <button class="btn-secondary" id="btn-start-sprint"><span data-icon="bolt"></span>El/La &amp; Verbs</button>
-        </div>
+    <div class="sec-hdr">
+      <span>Or tap any topic to start a lesson</span>
+      <div class="sec-actions">
+        <button class="pill-toggle" id="btn-study-pack">Word Cards</button>
+        <button class="pill-toggle" id="btn-more-drills">Single Drills</button>
       </div>
     </div>
+    <div class="pack-grid" id="pack-grid"></div>
 
-    <div class="home-foot" id="home-best"></div>
+    <div class="home-foot">
+      <div class="goal-pill" id="daily-goal-pill">
+        <span id="daily-goal-txt">Today: 0 / 50 XP</span>
+        <span class="goal-bar"><i id="daily-goal-fill" style="width:0%"></i></span>
+      </div>
+      <span id="home-best"></span>
+    </div>
   </div>
 </section>
 
@@ -847,6 +805,7 @@ button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outli
     </div>
   </div>
   <div class="study-wrap">
+    <div class="study-pills" id="study-pills"></div>
     <div class="rule-banner" id="study-rule"></div>
     <div class="deck-grid" id="deck-grid"></div>
   </div>
@@ -864,6 +823,20 @@ button:focus-visible,a.iconbtn:focus-visible,[role="button"]:focus-visible{outli
     </div>
   </div>
 </section>
+
+<!-- SINGLE DRILLS MODAL (tucked off main dashboard) -->
+<div class="modal-bg" id="modal-drills" hidden>
+  <div class="modal">
+    <h2>Single Drills <button class="iconbtn" id="btn-close-drills" style="width:40px;height:40px" aria-label="Close"><span data-icon="close"></span></button></h2>
+    <div class="study-pills" id="drill-pack-pills"></div>
+    <div class="drill-grid">
+      <button class="drill-btn" id="drill-quiz"><b>Listen &amp; Match</b><span>Audio-only listening and photo quiz</span></button>
+      <button class="drill-btn" id="drill-sent"><b>Build Sentences</b><span>Word-bank Spanish translation</span></button>
+      <button class="drill-btn" id="drill-spell"><b>Spell It</b><span>Type or tap letters from memory</span></button>
+      <button class="drill-btn" id="drill-sprint"><b>El / La &amp; Verbs</b><span>Gender sort and verb conjugation</span></button>
+    </div>
+  </div>
+</div>
 
 <!-- SETTINGS MODAL -->
 <div class="modal-bg" id="modal-settings" hidden>
@@ -954,6 +927,7 @@ const DEFAULT = {
   v: 2,
   pack: 'all',
   xp: 0,
+  dailyXp: { day: '', xp: 0 },
   bestRush: 0,
   bestCombo: 0,
   streak: { days: 1, lastDay: '' },
@@ -970,6 +944,7 @@ function load() {
       const o = JSON.parse(raw);
       return {
         ...DEFAULT, ...o,
+        dailyXp: { ...DEFAULT.dailyXp, ...(o.dailyXp || {}) },
         streak: { ...DEFAULT.streak, ...(o.streak || {}) },
         srs: { ...(o.srs || {}) },
         storiesDone: { ...(o.storiesDone || {}) },
@@ -1004,6 +979,9 @@ function ensureDailyState() {
   if (S.quests.day !== t) {
     S.quests = { day: t, matchNoPic: 0, listenOk: 0, prodDone: 0, claimed: {} };
   }
+  if (!S.dailyXp || S.dailyXp.day !== t) {
+    S.dailyXp = { day: t, xp: 0 };
+  }
   if (!S.streak.lastDay) {
     S.streak = { days: 1, lastDay: t };
   } else if (S.streak.lastDay !== t) {
@@ -1015,6 +993,13 @@ function ensureDailyState() {
     else if (diffDays > 3) S.streak.days = 1;
     S.streak.lastDay = t;
   }
+  save();
+}
+function addXp(amt) {
+  if (!amt) return;
+  ensureDailyState();
+  S.xp += amt;
+  S.dailyXp.xp = (S.dailyXp.xp || 0) + amt;
   save();
 }
 ensureDailyState();
@@ -1229,7 +1214,60 @@ function playSpanish(clipId, fallbackText, slow) {
 }
 window.addEventListener('pagehide', () => { stopAudio(); try { player.removeAttribute('src'); player.load(); } catch (e) {} });
 
-// ==================== HOME SCREEN ====================
+// ==================== HOME SCREEN & GUIDED LESSON ENGINE ====================
+const L = { active: false, pack: 'all', smart: false, stage: 0, xp: 0, ok: 0, total: 0, maxCombo: 0, missed: [], turn: 0 };
+
+function cancelLesson() { L.active = false; }
+
+function startLesson(packId, smart) {
+  stopAudio();
+  L.active = true;
+  L.pack = packId || 'all';
+  L.smart = !!smart;
+  L.stage = 1;
+  L.xp = 0; L.ok = 0; L.total = 0; L.maxCombo = 0; L.missed = [];
+  L.turn++;
+  S.pack = L.pack;
+  save();
+  // Stage 1: Quick 5-pair Match warm-up
+  startMatch('waves', { maxWaves: 1 });
+}
+
+function advanceLessonStage(stageXp, stageOk, stageTotal, stageMaxCombo, stageMissed) {
+  L.xp += stageXp || 0;
+  L.ok += stageOk || 0;
+  L.total += stageTotal || 0;
+  L.maxCombo = Math.max(L.maxCombo, stageMaxCombo || 0);
+  if (stageMissed && stageMissed.length) {
+    const seen = new Set(L.missed.map(x => x.es));
+    stageMissed.forEach(it => { if (!seen.has(it.es)) { seen.add(it.es); L.missed.push(it); } });
+  }
+  L.stage++;
+  if (L.stage === 2) {
+    toast('Step 2 of 4 · Listen & Match', 2000);
+    startQuiz(L.smart, { count: 3 });
+  } else if (L.stage === 3) {
+    toast('Step 3 of 4 · Build Sentences', 2000);
+    startSent({ count: 2 });
+  } else if (L.stage === 4) {
+    const preferSprint = ['power', 'questions', 'phrases'].includes(L.pack) || (L.pack === 'all' && L.turn % 2 === 0);
+    toast(preferSprint ? 'Step 4 of 4 · El/La & Verbs' : 'Step 4 of 4 · Spell It', 2000);
+    if (preferSprint) startSprint({ count: 2 });
+    else startSpell({ count: 2 });
+  } else {
+    const packObj = PACKS.find(p => p.id === L.pack);
+    const title = packObj ? `Lesson Complete: ${packObj.name}` : (L.smart ? 'Review Lesson Complete' : 'Spanish Lesson Complete');
+    const savedPack = L.pack, savedSmart = L.smart;
+    L.active = false;
+    save();
+    showEnd(title, [
+      { val: `${L.ok} / ${L.total}`, lbl: 'Clean Score', cls: 'green' },
+      { val: `+${L.xp}`, lbl: 'XP Earned', cls: 'gold' },
+      { val: `x${Math.max(1, L.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
+    ], L.missed, () => startLesson(savedPack, savedSmart));
+  }
+}
+
 function renderHome() {
   ensureDailyState();
   const masteredCount = WORDS.filter(w => isMastered(w.id)).length;
@@ -1237,75 +1275,90 @@ function renderHome() {
   $('home-xp').textContent = `${S.xp} XP`;
   $('home-mast').textContent = `${masteredCount} / ${WORDS.length}`;
 
-  // Smart Review banner
+  // Hero Lesson Card adapts smoothly when SRS review words are due
   const due = getDueWords();
-  const srBox = $('smart-review-box');
+  const heroCard = $('hero-lesson-card');
   if (due.length > 0) {
-    srBox.classList.remove('calm');
-    $('sr-title').textContent = `Smart Review (${due.length} due)`;
-    $('sr-sub').textContent = 'Quick mixed refresh of words ready for spaced recall.';
-    $('btn-smart-review').textContent = 'Start Review';
+    heroCard.classList.add('review-due');
+    $('hero-lesson-tag').textContent = `${due.length} Words Due`;
+    $('hero-lesson-title').textContent = 'Review Lesson';
+    $('hero-lesson-sub').textContent = 'Refresh your due words through matching, listening, sentences, and recall.';
+    $('lbl-play-lesson').textContent = 'Start Review';
+    $('btn-play-lesson').classList.add('blue');
   } else {
-    srBox.classList.add('calm');
-    $('sr-title').textContent = 'Smart Review';
-    $('sr-sub').textContent = 'All caught up. Try a quick mixed listening and recall quiz.';
-    $('btn-smart-review').textContent = 'Quick Mix';
+    heroCard.classList.remove('review-due');
+    $('hero-lesson-tag').textContent = 'Guided Mix';
+    $('hero-lesson-title').textContent = 'Start a Lesson';
+    $('hero-lesson-sub').textContent = 'Go straight through matching, listening, sentences, and spelling in one quick session.';
+    $('lbl-play-lesson').textContent = 'Play Lesson';
+    $('btn-play-lesson').classList.remove('blue');
   }
 
-  // Daily Quests
-  let qDone = 0;
-  $('quests-row').innerHTML = QUEST_DEFS.map(q => {
-    const val = Math.min(q.goal, S.quests[q.key] || 0);
-    const ok = val >= q.goal;
-    if (ok) qDone++;
-    const pct = Math.round((100 * val) / q.goal);
-    return `<div class="qitem ${ok ? 'done' : ''}">
-      <div class="qitem-top"><span>${q.label}</span><span>${val}/${q.goal}</span></div>
-      <div class="qitem-bar"><i style="width:${pct}%"></i></div>
-    </div>`;
-  }).join('');
-  $('quests-done-lbl').textContent = `${qDone} / 3`;
-
-  // Mix All toggle + 10-Pack 5x2 Grid
-  $('btn-mix-all').classList.toggle('accent', S.pack === 'all');
-  $('lbl-waves').textContent = S.pack === 'all' ? '3 Waves' : '2 Waves';
   const stDone = Object.keys(S.storiesDone || {}).length;
   $('lbl-stories').textContent = stDone ? `${stDone}/${STORIES.length} Done` : `${STORIES.length} Stories`;
 
+  // Tap any topic card to jump straight into a 4-stage Guided Lesson on that topic
   $('pack-grid').innerHTML = PACKS.map(p => {
     const items = getPool(p.id);
     const done = items.filter(w => isMastered(w.id)).length;
     const pct = Math.round((100 * done) / items.length);
-    return `<button class="pack-btn ${S.pack === p.id ? 'on' : ''}" data-pack="${p.id}">
+    return `<button class="pack-btn" data-pack="${p.id}">
       <div class="pack-top"><span class="pack-ico">${ICONS[p.icon]}</span><span class="pack-sub">${done}/${items.length}</span></div>
       <div class="pack-name">${p.name}</div>
       <div class="pack-prog"><i style="width:${pct}%"></i></div>
     </button>`;
   }).join('');
 
-  document.querySelectorAll('[data-pack]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#pack-grid [data-pack]').forEach(b => b.addEventListener('click', () => {
     sfxTap();
-    S.pack = b.dataset.pack;
-    save();
-    renderHome();
+    startLesson(b.dataset.pack, false);
   }));
 
+  // Clean daily XP goal pill + records footer
+  const dayXp = S.dailyXp?.xp || 0;
+  const goalPct = Math.min(100, Math.round((100 * dayXp) / 50));
+  $('daily-goal-txt').textContent = dayXp >= 50 ? `Daily goal met (${dayXp} XP)` : `Today: ${dayXp} / 50 XP`;
+  $('daily-goal-fill').style.width = goalPct + '%';
+  $('daily-goal-pill').classList.toggle('done', dayXp >= 50);
+
   const parts = [];
-  if (S.bestRush) parts.push(`60s Match Rush record (picture-free): ${S.bestRush} pairs`);
+  if (S.bestRush) parts.push(`60s Rush best: ${S.bestRush} pairs`);
   if (S.bestCombo >= 3) parts.push(`Best streak: x${S.bestCombo}`);
   $('home-best').textContent = parts.join('  ·  ');
 }
 
-$('btn-mix-all').addEventListener('click', () => { sfxTap(); S.pack = 'all'; save(); renderHome(); });
-$('btn-match-waves').addEventListener('click', () => { sfxTap(); startMatch('waves'); });
-$('btn-match-rush').addEventListener('click', () => { sfxTap(); startMatch('rush'); });
-$('btn-start-quiz').addEventListener('click', () => { sfxTap(); startQuiz(false); });
-$('btn-start-sent').addEventListener('click', () => { sfxTap(); startSent(); });
-$('btn-start-spell').addEventListener('click', () => { sfxTap(); startSpell(false); });
-$('btn-start-sprint').addEventListener('click', () => { sfxTap(); startSprint(); });
-$('btn-open-stories').addEventListener('click', () => { sfxTap(); openStoriesShelf(); });
-$('btn-study-pack').addEventListener('click', () => { sfxTap(); openStudy(); });
-$('btn-smart-review').addEventListener('click', () => { sfxTap(); startQuiz(true); });
+$('btn-play-lesson').addEventListener('click', () => { sfxTap(); startLesson('all', getDueWords().length > 0); });
+$('btn-match-waves').addEventListener('click', () => { sfxTap(); cancelLesson(); S.pack = 'all'; startMatch('waves'); });
+$('btn-match-rush').addEventListener('click', () => { sfxTap(); cancelLesson(); S.pack = 'all'; startMatch('rush'); });
+$('btn-open-stories').addEventListener('click', () => { sfxTap(); cancelLesson(); openStoriesShelf(); });
+$('btn-study-pack').addEventListener('click', () => { sfxTap(); cancelLesson(); openStudy('all'); });
+
+// Single Drills modal (clean secondary access to standalone modes)
+let drillPack = 'all';
+function renderDrillPackPills() {
+  const allPills = [{ id: 'all', name: 'Mix All' }, ...PACKS];
+  $('drill-pack-pills').innerHTML = allPills.map(p =>
+    `<button type="button" class="sp-chip ${drillPack === p.id ? 'on' : ''}" data-dp="${p.id}">${p.name}</button>`
+  ).join('');
+  document.querySelectorAll('#drill-pack-pills [data-dp]').forEach(b => b.addEventListener('click', () => {
+    sfxTap(); drillPack = b.dataset.dp; renderDrillPackPills();
+  }));
+}
+$('btn-more-drills').addEventListener('click', () => { sfxTap(); renderDrillPackPills(); $('modal-drills').hidden = false; });
+$('btn-close-drills').addEventListener('click', () => { $('modal-drills').hidden = true; });
+$('modal-drills').addEventListener('click', e => { if (e.target === $('modal-drills')) $('modal-drills').hidden = true; });
+function launchDrill(fn) {
+  $('modal-drills').hidden = true;
+  cancelLesson();
+  S.pack = drillPack;
+  save();
+  sfxTap();
+  fn();
+}
+$('drill-quiz').addEventListener('click', () => launchDrill(() => startQuiz(false)));
+$('drill-sent').addEventListener('click', () => launchDrill(() => startSent()));
+$('drill-spell').addEventListener('click', () => launchDrill(() => startSpell()));
+$('drill-sprint').addEventListener('click', () => launchDrill(() => startSprint()));
 
 // ==================== MODE 1: MATCH PAIRS (CUE FADING + BUFFERED RUSH REFILLS) ====================
 const M = {
@@ -1369,7 +1422,7 @@ function nextQueuedWord(excludeIds) {
   return anyOther || M.pool[0];
 }
 
-function startMatch(mode) {
+function startMatch(mode, opts) {
   stopAudio();
   clearInterval(M.rushTimer);
   clearTimeout(M.flushTimer); M.flushTimer = null;
@@ -1381,7 +1434,7 @@ function startMatch(mode) {
   M.pool = packPool.length >= 10 ? packPool : WORDS;
   M.queue = shuffle(M.pool).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
   M.wave = 1;
-  M.maxWaves = S.pack === 'all' ? 3 : 2;
+  M.maxWaves = (opts && opts.maxWaves) ? opts.maxWaves : (S.pack === 'all' ? 3 : 2);
   M.selEs = null; M.selEn = null;
   M.combo = 0; M.maxCombo = 0; M.matched = 0; M.mistakes = 0; M.xp = 0;
   M.missedMap = new Map();
@@ -1452,7 +1505,7 @@ function loadMatchBoard() {
   if (M.mode === 'waves') {
     const totalPairs = M.maxWaves * 5;
     $('m-fill').style.width = ((M.matched / totalPairs) * 100) + '%';
-    $('m-label').textContent = `Wave ${M.wave} / ${M.maxWaves}`;
+    $('m-label').textContent = L.active ? 'Lesson 1/4 · Match' : `Wave ${M.wave} / ${M.maxWaves}`;
   }
 }
 
@@ -1537,7 +1590,7 @@ function onMatchTileTap(btn) {
       const baseGain = 5 + Math.min(8, M.combo);
       const gain = wasPicHidden ? Math.round(baseGain * 1.5) : baseGain;
       M.xp += gain;
-      S.xp += gain;
+      addXp(gain);
       // Only award full SRS box advance when picture cue was hidden (or first exposure box 0 -> 1)
       if (wasPicHidden || getSrs(w.id).box === 0) recordSrs(w.id, true, 'match');
       if (wasPicHidden) bumpQuest('matchNoPic', 1);
@@ -1601,11 +1654,15 @@ function finishMatch() {
     newBest = true;
   }
   save();
+  const revItems = [...M.missedMap.values()].map(w => ({ clip: 'w_' + w.id, es: w.es, en: w.en }));
+  if (L.active) {
+    advanceLessonStage(M.xp, Math.max(0, M.matched - M.mistakes), M.matched, M.maxCombo, revItems);
+    return;
+  }
   const title = M.mode === 'rush'
     ? (newBest ? 'New Match Rush Record' : 'Match Rush Complete')
     : 'Match Pairs Complete';
   const acc = M.matched + M.mistakes > 0 ? Math.round((100 * M.matched) / (M.matched + M.mistakes)) : 100;
-  const revItems = [...M.missedMap.values()].map(w => ({ clip: 'w_' + w.id, es: w.es, en: w.en }));
   showEnd(title, [
     { val: M.matched, lbl: 'Pairs Matched', cls: 'green' },
     { val: `+${M.xp}`, lbl: 'XP Earned', cls: 'gold' },
@@ -1613,31 +1670,32 @@ function finishMatch() {
     { val: `x${Math.max(1, M.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
   ], revItems, () => startMatch(M.mode));
 }
-$('btn-match-home').addEventListener('click', () => { clearInterval(M.rushTimer); clearTimeout(M.flushTimer); M.flushTimer = null; stopAudio(); renderHome(); show('s-home'); });
+$('btn-match-home').addEventListener('click', () => { cancelLesson(); clearInterval(M.rushTimer); clearTimeout(M.flushTimer); M.flushTimer = null; stopAudio(); renderHome(); show('s-home'); });
 
 // ==================== MODE 2: LISTEN & MATCH QUIZ (PURE AUDIO + PHOTO + RE-QUEUE) ====================
 const Q = { queue: [], totalInit: 8, doneCount: 0, ok: 0, combo: 0, maxCombo: 0, xp: 0, busy: false, missed: new Map(), penalised: new Set(), smartMode: false };
 
-function startQuiz(smartMode) {
+function startQuiz(smartMode, opts) {
   stopAudio();
   Q.smartMode = !!smartMode;
+  const wantN = (opts && opts.count) ? opts.count : 8;
   let picked = [];
   if (smartMode) {
-    const due = getDueWords().sort((a, b) => (S.srs[a.id]?.dueAt || 0) - (S.srs[b.id]?.dueAt || 0)).slice(0, 8);
+    const due = getDueWords().sort((a, b) => (S.srs[a.id]?.dueAt || 0) - (S.srs[b.id]?.dueAt || 0)).slice(0, wantN);
     picked = due.slice();
-    if (picked.length < 8) {
+    if (picked.length < wantN) {
       const dueIds = new Set(picked.map(w => w.id));
       const extras = shuffle(WORDS.filter(w => !dueIds.has(w.id))).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
-      picked = picked.concat(extras.slice(0, 8 - picked.length));
+      picked = picked.concat(extras.slice(0, wantN - picked.length));
     }
     picked = shuffle(picked);
   } else {
     let pool = getPool(S.pack);
-    if (pool.length < 8) {
+    if (pool.length < wantN) {
       const extras = shuffle(WORDS.filter(w => !pool.includes(w))).sort((a, b) => getSrs(a.id).box - getSrs(b.id).box);
       pool = pool.concat(extras);
     }
-    picked = shuffle(pool.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, 8));
+    picked = shuffle(pool.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, wantN));
   }
   const types = ['listenOnly', 'photo2es', 'es2en'];
   Q.queue = picked.map((w, idx) => ({ w, kind: types[idx % types.length], retry: false, peeked: false }));
@@ -1664,7 +1722,9 @@ function renderQuizStep() {
   Q.busy = false;
   const totalNow = Q.doneCount + Q.queue.length;
   $('q-fill').style.width = ((Q.doneCount / totalNow) * 100) + '%';
-  $('q-label').textContent = item.retry ? `Review · ${Q.doneCount + 1}/${totalNow}` : `${Q.doneCount + 1} / ${totalNow}`;
+  $('q-label').textContent = L.active
+    ? `Lesson 2/4 · ${Q.doneCount + 1}/${totalNow}`
+    : (item.retry ? `Review · ${Q.doneCount + 1}/${totalNow}` : `${Q.doneCount + 1} / ${totalNow}`);
 
   const opts = shuffle([w, ...pickCategoryDistractors(w)]);
 
@@ -1783,7 +1843,7 @@ function onQuizChoice(btn, item) {
       if (Q.combo > S.bestCombo) S.bestCombo = Q.combo;
       const pureListen = item.kind === 'listenOnly' && !item.peeked;
       const gain = (pureListen ? 14 : 10) + Math.min(8, Q.combo * 2);
-      Q.xp += gain; S.xp += gain;
+      Q.xp += gain; addXp(gain);
       recordSrs(w.id, true, pureListen ? 'listen' : 'match');
       bumpQuest('listenOk', 1);
     }
@@ -1826,24 +1886,28 @@ function onQuizChoice(btn, item) {
 function finishQuiz() {
   save();
   const revItems = [...Q.missed.values()].map(w => ({ clip: 'w_' + w.id, es: w.es, en: w.en }));
+  if (L.active) {
+    advanceLessonStage(Q.xp, Q.ok, Q.totalInit, Q.maxCombo, revItems);
+    return;
+  }
   showEnd(Q.smartMode ? 'Smart Review Complete' : 'Listen & Match Complete', [
     { val: `${Q.ok} / ${Q.totalInit}`, lbl: 'First-Try Score', cls: 'green' },
     { val: `+${Q.xp}`, lbl: 'XP Earned', cls: 'gold' },
     { val: `x${Math.max(1, Q.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
   ], revItems, () => startQuiz(Q.smartMode));
 }
-$('btn-quiz-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
+$('btn-quiz-home').addEventListener('click', () => { cancelLesson(); stopAudio(); renderHome(); show('s-home'); });
 
 // ==================== MODE 3: BUILD THE SENTENCE (FIXED PACK FILTER, NORMALIZED TILES, GLOSSES) ====================
 const B = { items: [], i: 0, chosen: [], bank: [], ok: 0, combo: 0, maxCombo: 0, xp: 0, assisted: new Set(), hintUsed: new Set(), missedSents: [], solved: false, playTimer: null };
 
-function startSent() {
+function startSent(opts) {
   stopAudio();
+  const wantN = (opts && opts.count) ? opts.count : 6;
   const packSents = S.pack === 'all' ? SENTENCES : SENTENCES.filter(s => s.pack === S.pack);
-  // Keep ALL in-pack sentences (each pack has 8 -> 100% pure in-pack 6-sentence rounds!)
-  const pool = packSents.length >= 6
-    ? shuffle(packSents).slice(0, 6)
-    : shuffle(packSents.concat(shuffle(SENTENCES.filter(s => s.pack !== S.pack)).slice(0, 6 - packSents.length)));
+  const pool = packSents.length >= wantN
+    ? shuffle(packSents).slice(0, wantN)
+    : shuffle(packSents.concat(shuffle(SENTENCES.filter(s => s.pack !== S.pack)).slice(0, wantN - packSents.length)));
   B.items = pool;
   B.i = 0; B.ok = 0; B.combo = 0; B.maxCombo = 0; B.xp = 0;
   B.assisted = new Set(); B.hintUsed = new Set(); B.missedSents = [];
@@ -1859,7 +1923,7 @@ function renderSentStep() {
   // Normalize case & strip punctuation so tiles never leak start/end order
   B.bank = shuffle([...s.es, ...s.extra]).map((raw, idx) => ({ id: idx, txt: normToken(raw), used: false }));
   $('b-fill').style.width = ((B.i / B.items.length) * 100) + '%';
-  $('b-label').textContent = `${B.i + 1} / ${B.items.length}`;
+  $('b-label').textContent = L.active ? `Lesson 3/4 · ${B.i + 1}/${B.items.length}` : `${B.i + 1} / ${B.items.length}`;
 
   const glossEntries = shuffle(Object.entries(s.gloss || {}));
   const glossHTML = glossEntries.length
@@ -2011,7 +2075,7 @@ function checkSentence() {
       bumpQuest('prodDone', 1);
     }
     const gain = clean ? (15 + Math.min(10, B.combo * 2)) : (hintSpam ? 0 : 6);
-    B.xp += gain; S.xp += gain;
+    B.xp += gain; addXp(gain);
     save();
     updateComboPill('b-combo', B.combo);
     sfxMatch(B.combo || 1);
@@ -2039,13 +2103,17 @@ function checkSentence() {
 function finishSent() {
   save();
   const revItems = B.missedSents.map(s => ({ clip: s.id, es: s.es.join(' '), en: s.en }));
+  if (L.active) {
+    advanceLessonStage(B.xp, B.ok, B.items.length, B.maxCombo, revItems);
+    return;
+  }
   showEnd('Sentence Builder Complete', [
     { val: `${B.ok} / ${B.items.length}`, lbl: 'Clean Solves', cls: 'green' },
     { val: `+${B.xp}`, lbl: 'XP Earned', cls: 'gold' },
     { val: `x${Math.max(1, B.maxCombo)}`, lbl: 'Best Streak', cls: 'gold' }
   ], revItems, () => startSent());
 }
-$('btn-sent-home').addEventListener('click', () => { clearTimeout(B.playTimer); stopAudio(); renderHome(); show('s-home'); });
+$('btn-sent-home').addEventListener('click', () => { cancelLesson(); clearTimeout(B.playTimer); stopAudio(); renderHome(); show('s-home'); });
 
 // ==================== MODE 4: WORD FORGE (SPELL / TYPE IT & GENDER/VERB SPRINT) ====================
 const F = { kind: 'spell', items: [], i: 0, ok: 0, combo: 0, maxCombo: 0, xp: 0, missed: [], busy: false, tilesChosen: [], tilesBank: [] };
@@ -2061,13 +2129,14 @@ function setSpellInputMode(mode) {
 $('sm-type').addEventListener('click', () => { if (F.busy) return; sfxTap(); setSpellInputMode('type'); });
 $('sm-tiles').addEventListener('click', () => { if (F.busy) return; sfxTap(); setSpellInputMode('tiles'); });
 
-function startSpell() {
+function startSpell(opts) {
   stopAudio();
   F.kind = 'spell';
+  const wantN = (opts && opts.count) ? opts.count : 8;
   const fits = w => coreSpellTarget(w).replace(/\s+/g, '').length <= 13;
   const pool = getPool(S.pack).filter(fits);
-  const src = pool.length >= 8 ? pool : WORDS.filter(fits);
-  F.items = shuffle(src.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, 12)).slice(0, 8);
+  const src = pool.length >= wantN ? pool : WORDS.filter(fits);
+  F.items = shuffle(src.sort((a, b) => getSrs(a.id).box - getSrs(b.id).box).slice(0, Math.max(12, wantN))).slice(0, wantN);
   F.i = 0; F.ok = 0; F.combo = 0; F.maxCombo = 0; F.xp = 0; F.missed = [];
   updateComboPill('f-combo', 0);
   $('spell-input-mode').hidden = false;
@@ -2089,7 +2158,7 @@ function renderSpellStep() {
   F.busy = false;
   $('sm-type').disabled = false; $('sm-tiles').disabled = false;
   $('f-fill').style.width = ((F.i / F.items.length) * 100) + '%';
-  $('f-label').textContent = `${F.i + 1} / ${F.items.length}`;
+  $('f-label').textContent = L.active ? `Lesson 4/4 · ${F.i + 1}/${F.items.length}` : `${F.i + 1} / ${F.items.length}`;
 
   const useTiles = S.settings.spellInput === 'tiles';
   const wordBreaks = [];
@@ -2249,7 +2318,7 @@ function resolveSpell(ok, revealed, accentClose) {
       bumpQuest('prodDone', 1);
     }
     const gain = clean ? (15 + Math.min(10, F.combo * 2)) : 6;
-    F.xp += gain; S.xp += gain;
+    F.xp += gain; addXp(gain);
     if ($('f-input')) $('f-input').classList.add('ok');
     sfxMatch(F.combo || 1);
     const noteLead = accentClose ? `Correct — watch the accent mark: ${w.es}.` : `${w.es} = ${w.en}.`;
@@ -2270,6 +2339,10 @@ function resolveSpell(ok, revealed, accentClose) {
     F.i++;
     if (F.i >= F.items.length) {
       const revItems = F.missed.map(x => ({ clip: 'w_' + x.id, es: x.es, en: x.en }));
+      if (L.active) {
+        advanceLessonStage(F.xp, F.ok, F.items.length, F.maxCombo, revItems);
+        return;
+      }
       showEnd('Spell It Complete', [
         { val: `${F.ok} / ${F.items.length}`, lbl: 'Clean Spells', cls: 'green' },
         { val: `+${F.xp}`, lbl: 'XP Earned', cls: 'gold' },
@@ -2280,13 +2353,16 @@ function resolveSpell(ok, revealed, accentClose) {
 }
 
 // Gender (el / la) & Verb Conjugation Sprint
-function startSprint() {
+function startSprint(opts) {
   stopAudio();
   F.kind = 'sprint';
+  const wantN = (opts && opts.count) ? opts.count : 10;
+  const halfG = Math.floor(wantN / 2);
+  const halfV = wantN - halfG;
   // Exclude phonetic exception "el agua" from binary masculine/feminine gender sort
-  const gendered = shuffle(WORDS.filter(w => /^(el|la)\s+/i.test(w.es) && w.id !== 'agua')).slice(0, 5)
+  const gendered = shuffle(WORDS.filter(w => /^(el|la)\s+/i.test(w.es) && w.id !== 'agua')).slice(0, halfG)
     .map(w => ({ kind: 'gender', w, art: w.es.split(' ')[0].toLowerCase(), bare: w.es.replace(/^(el|la)\s+/i, '') }));
-  const verbs = shuffle(VERB_DRILLS).slice(0, 5).map(v => ({ kind: 'verb', v }));
+  const verbs = shuffle(VERB_DRILLS).slice(0, halfV).map(v => ({ kind: 'verb', v }));
   F.items = shuffle(gendered.concat(verbs));
   F.i = 0; F.ok = 0; F.combo = 0; F.maxCombo = 0; F.xp = 0; F.missed = [];
   updateComboPill('f-combo', 0);
@@ -2299,7 +2375,7 @@ function renderSprintStep() {
   const item = F.items[F.i];
   F.busy = false;
   $('f-fill').style.width = ((F.i / F.items.length) * 100) + '%';
-  $('f-label').textContent = `${F.i + 1} / ${F.items.length}`;
+  $('f-label').textContent = L.active ? `Lesson 4/4 · ${F.i + 1}/${F.items.length}` : `${F.i + 1} / ${F.items.length}`;
 
   if (item.kind === 'gender') {
     const w = item.w;
@@ -2347,7 +2423,7 @@ function renderSprintStep() {
       F.maxCombo = Math.max(F.maxCombo, F.combo);
       if (F.combo > S.bestCombo) S.bestCombo = F.combo;
       const gain = 10 + Math.min(8, F.combo);
-      F.xp += gain; S.xp += gain;
+      F.xp += gain; addXp(gain);
       btn.classList.add('ok');
       sfxMatch(F.combo);
       if (item.kind === 'gender') recordSrs(item.w.id, true, 'produce');
@@ -2379,6 +2455,10 @@ function renderSprintStep() {
       sfxTap(); stopAudio();
       F.i++;
       if (F.i >= F.items.length) {
+        if (L.active) {
+          advanceLessonStage(F.xp, F.ok, F.items.length, F.maxCombo, F.missed);
+          return;
+        }
         showEnd('El/La & Verb Sprint Complete', [
           { val: `${F.ok} / ${F.items.length}`, lbl: 'Score', cls: 'green' },
           { val: `+${F.xp}`, lbl: 'XP Earned', cls: 'gold' },
@@ -2388,7 +2468,7 @@ function renderSprintStep() {
     });
   }));
 }
-$('btn-forge-home').addEventListener('click', () => { stopAudio(); renderHome(); show('s-home'); });
+$('btn-forge-home').addEventListener('click', () => { cancelLesson(); stopAudio(); renderHome(); show('s-home'); });
 
 // ==================== MODE 5: INTERACTIVE MINI-STORIES (TWO NEURAL VOICES) ====================
 const ST = { story: null, stepIdx: 0, checksOk: 0, checksTot: 0, xp: 0, waitingCheck: false };
@@ -2437,7 +2517,7 @@ function advanceStory() {
     S.storiesDone[st.id] = true;
     const bonus = 30;
     ST.xp += bonus;
-    S.xp += bonus;
+    addXp(bonus);
     bumpQuest('prodDone', 3);
     save();
     showEnd(`Story Complete: ${st.title}`, [
@@ -2504,7 +2584,7 @@ function advanceStory() {
       if (!ST.waitingCheck) return;
       if (btn.dataset.v === step.answer) {
         ST.waitingCheck = false;
-        if (clean) { ST.checksOk++; ST.xp += 15; S.xp += 15; save(); }
+        if (clean) { ST.checksOk++; ST.xp += 15; addXp(15); }
         sfxMatch(2);
         btn.classList.add('ok');
         card.querySelectorAll('.story-opt').forEach(x => { if (x !== btn) x.disabled = true; });
@@ -2525,13 +2605,23 @@ function advanceStory() {
 }
 $('btn-story-back').addEventListener('click', () => { stopAudio(); openStoriesShelf(); });
 
-// ==================== FIXED BROWSE WORD CARDS (TAP TO HEAR + REVEAL GRAMMAR NOTE) ====================
+// ==================== FIXED BROWSE WORD CARDS (PACK SWITCHER + TAP-TO-HEAR + GRAMMAR NOTES) ====================
 let studySlow = false;
-function openStudy() {
+let studyPack = 'all';
+function openStudy(packId) {
   stopAudio();
-  const pack = PACKS.find(p => p.id === S.pack);
-  const items = getPool(S.pack);
-  $('study-title').textContent = pack ? `${pack.name} (${items.length})` : `All Words (${items.length})`;
+  if (packId !== undefined) studyPack = packId;
+  const allPills = [{ id: 'all', name: 'All (120)' }, ...PACKS];
+  $('study-pills').innerHTML = allPills.map(p =>
+    `<button type="button" class="sp-chip ${studyPack === p.id ? 'on' : ''}" data-sp="${p.id}">${p.name}</button>`
+  ).join('');
+  document.querySelectorAll('#study-pills [data-sp]').forEach(b => b.addEventListener('click', () => {
+    sfxTap(); openStudy(b.dataset.sp);
+  }));
+
+  const pack = PACKS.find(p => p.id === studyPack);
+  const items = getPool(studyPack);
+  $('study-title').textContent = pack ? `${pack.name} (${items.length})` : `Word Cards (${items.length})`;
   $('study-rule').innerHTML = pack
     ? `<b>20-Second Rule · ${pack.name}</b>${pack.rule}`
     : `<b>Study Deck · All 10 Packs</b>Tap any card to hear native Spanish pronunciation and reveal its grammar or etymology note.`;
