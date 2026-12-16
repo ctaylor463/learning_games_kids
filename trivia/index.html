@@ -344,6 +344,13 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   font-size:12px;padding:2px 9px;border-radius:999px;background:var(--green);color:var(--btn-ink);font-weight:700;
 }
 .fact-badge.clue-win{background:var(--blue);color:var(--btn-ink)}
+.try-this{
+  margin-top:8px;padding-top:8px;border-top:1.5px dashed rgba(36,126,73,.38);
+  display:flex;align-items:flex-start;gap:7px;font-size:clamp(13.5px,1.65vw,15px);
+  color:var(--ink);line-height:1.36;
+}
+.try-this b{font-family:var(--f-ui);color:var(--blue);white-space:nowrap}
+.try-this svg{width:16px;height:16px;flex:none;margin-top:2px;color:var(--blue)}
 
 /* 4-Choice and 5-Choice Balanced Grids with integrated tap-to-hear answer speakers */
 .q-pills{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -393,7 +400,8 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 }
 .choice-wrap.speaking{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
 .choice-wrap.speaking .choice-say{background:var(--blue);color:var(--btn-ink)}
-.choice-wrap.correct{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.choice-wrap.correct{border-color:var(--green);background:var(--green-soft);color:var(--ink);animation:winPulse .48s ease-out}
+@keyframes winPulse{0%{box-shadow:0 0 0 0 rgba(36,126,73,.55)}100%{box-shadow:0 0 0 12px rgba(36,126,73,0)}}
 .choice-wrap.correct .choice-let{background:var(--green);border-color:var(--green);color:var(--btn-ink)}
 .choice-wrap.correct .choice-say{border-left-color:var(--green);color:var(--green)}
 .choice-wrap.hint-glow{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
@@ -459,6 +467,22 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 .end-chip svg{width:14px;height:14px;flex:none;color:var(--amber)}
 .end-chip.star{border-color:var(--green);background:var(--green-soft)}
 .end-chip.clue{border-color:var(--amber);background:var(--amber-soft)}
+button.end-chip{cursor:pointer;transition:transform .12s,box-shadow .14s}
+button.end-chip:active{transform:scale(.96)}
+button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue)}
+.end-recap{
+  width:100%;max-width:620px;background:var(--card);border:2.5px solid var(--blue);
+  border-radius:18px;padding:13px 16px;text-align:left;box-shadow:var(--shadow);
+  font-size:15px;line-height:1.4;animation:popIn .2s ease-out;
+}
+.end-recap b{font-family:var(--f-ui);color:var(--blue);display:block;margin-bottom:3px;font-size:16px}
+.end-milestone{
+  width:100%;max-width:520px;background:var(--amber-soft);border:2.5px solid var(--amber);
+  border-radius:18px;padding:11px 16px;font-family:var(--f-ui);font-size:15.5px;font-weight:600;
+  color:#7B4B00;box-shadow:var(--shadow);
+}
+:root[data-theme="dark"] .end-milestone{color:#FDE6A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .end-milestone{color:#FDE6A6}}
 .end-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
 
 /* SETTINGS MODAL */
@@ -580,6 +604,12 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       </div>
     </div>
     <div class="set-row">
+      <div class="set-lbl"><b>Auto-Read Easy Choices</b><span>On Easy, read each answer aloud after the question</span></div>
+      <div class="seg" id="seg-auto-easy">
+        <button data-val="on">On</button><button data-val="off">Off</button>
+      </div>
+    </div>
+    <div class="set-row">
       <div class="set-lbl"><b>Sound Effects</b><span>Gentle chimes for answers and clues</span></div>
       <div class="seg" id="seg-sfx">
         <button data-val="on">On</button><button data-val="off">Off</button>
@@ -617,16 +647,16 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   const THEME_MAP = Object.fromEntries(THEMES.map(t => [t.id, t]));
   const LEVEL_MAP = Object.fromEntries(LEVELS.map(l => [l.id, l]));
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-  const ASSET_V = '3';
+  const ASSET_V = '4';
   let qMap = null, qMapResizeObs = null;
 
   const RANKS = [
     { min: 0, title: 'Curious Cub' },
-    { min: 15, title: 'Trail Scout' },
-    { min: 35, title: 'Field Naturalist' },
-    { min: 65, title: 'Fact Detective' },
-    { min: 100, title: 'World Scholar' },
-    { min: 135, title: 'Grand Explorer' }
+    { min: 20, title: 'Trail Scout' },
+    { min: 50, title: 'Field Naturalist' },
+    { min: 95, title: 'Fact Detective' },
+    { min: 150, title: 'World Scholar' },
+    { min: 210, title: 'Grand Explorer' }
   ];
 
   const ICONS = {
@@ -658,7 +688,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     solved: {},     // id -> { stars: 0|1, tries: number, ts: number }
     bestStreak: 0,
     rounds: 0,
-    settings: { voice: true, answerAudio: true, sfx: true, theme: 'auto', level: 'medium' }
+    settings: { voice: true, answerAudio: true, autoReadEasy: true, sfx: true, theme: 'auto', level: 'medium' }
   });
   let S = defaultState();
   try {
@@ -703,7 +733,12 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       });
     } catch (e) {}
   }
-  const sfxOk = () => tone([523.25, 659.25, 783.99], 0.14, 'triangle', 0.09);
+  const sfxOk = (streak = 1) => {
+    if (streak >= 10) tone([523.25, 659.25, 783.99, 1046.5, 1318.5], 0.13, 'triangle', 0.085);
+    else if (streak >= 5) tone([523.25, 659.25, 783.99, 1046.5], 0.13, 'triangle', 0.085);
+    else if (streak >= 3) tone([587.33, 739.99, 880], 0.13, 'triangle', 0.085);
+    else tone([523.25, 659.25, 783.99], 0.14, 'triangle', 0.09);
+  };
   const sfxClue = () => tone([392, 349.23], 0.14, 'sine', 0.07);
   const sfxPop = () => tone([480], 0.07, 'sine', 0.05);
   const sfxFanfare = () => tone([523.25, 659.25, 783.99, 1046.5], 0.16, 'triangle', 0.09);
@@ -722,12 +757,15 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   }
   ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, unlockAudioOnce, { once: true, capture: true }));
 
+  let seqTimer = 0, readAllToken = 0;
   function clearSpeakingUI() {
     document.querySelectorAll('#q-choices .choice-wrap.speaking').forEach(el => el.classList.remove('speaking'));
   }
 
   function stopVoice() {
     speechSeq++;
+    readAllToken++;
+    clearTimeout(seqTimer);
     clearSpeakingUI();
     if (audioEl) {
       try { audioEl.pause(); audioEl.currentTime = 0; audioEl.onended = null; audioEl.onerror = null; } catch (e) {}
@@ -893,6 +931,26 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     return QUESTIONS.filter(q => q.level === lvlId);
   }
 
+  function pickDiverseFromBucket(bucket, target, picked, usedIds) {
+    // First pass: at most one per theme inside this bucket before taking a second from the same bucket
+    const bucketThemes = new Set();
+    for (const q of bucket) {
+      if (picked.length >= target) break;
+      if (!usedIds.has(q.id) && !bucketThemes.has(q.theme)) {
+        bucketThemes.add(q.theme);
+        usedIds.add(q.id);
+        picked.push(q);
+      }
+    }
+    for (const q of bucket) {
+      if (picked.length >= target) break;
+      if (!usedIds.has(q.id)) {
+        usedIds.add(q.id);
+        picked.push(q);
+      }
+    }
+  }
+
   function pickMixQuestions(n, lvlId) {
     const base = questionsForLevel(lvlId || getActiveLevelId());
     const unseen = shuffle(base.filter(q => !S.solved[q.id]));
@@ -900,27 +958,12 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     const mastered = shuffle(base.filter(q => S.solved[q.id] && S.solved[q.id].stars))
       .sort((a, b) => (S.solved[a.id].ts || 0) - (S.solved[b.id].ts || 0));
 
-    // Cycle cleanly through all topics: first unseen, then clued, then oldest mastered
-    const pool = [...unseen, ...clued, ...mastered];
+    // Exhaust every unseen question before pulling any clued or mastered question
     const picked = [];
-    const seenThemes = new Set();
     const usedIds = new Set();
-
-    for (const q of pool) {
-      if (picked.length >= n) break;
-      if (!seenThemes.has(q.theme)) {
-        seenThemes.add(q.theme);
-        usedIds.add(q.id);
-        picked.push(q);
-      }
-    }
-    for (const q of pool) {
-      if (picked.length >= n) break;
-      if (!usedIds.has(q.id)) {
-        usedIds.add(q.id);
-        picked.push(q);
-      }
-    }
+    pickDiverseFromBucket(unseen, n, picked, usedIds);
+    pickDiverseFromBucket(clued, n, picked, usedIds);
+    pickDiverseFromBucket(mastered, n, picked, usedIds);
     return shuffle(picked);
   }
 
@@ -1127,17 +1170,43 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     }
   }
 
+  function readChoicesSequentially(force = true) {
+    if (R.solved) return;
+    if (!force && !S.settings.voice) return;
+    const wraps = [...document.querySelectorAll('#q-choices .choice-wrap:not(.dim)')];
+    if (!wraps.length) return;
+    stopVoice();
+    const myTok = readAllToken;
+    let i = 0;
+    function next() {
+      if (myTok !== readAllToken || R.solved || i >= wraps.length) return;
+      const w = wraps[i++];
+      if (w.classList.contains('dim')) { next(); return; }
+      let finished = false;
+      playVoice(w.dataset.clip, w.dataset.v, force, () => {
+        finished = true;
+        w.classList.remove('speaking');
+        if (myTok === readAllToken && !R.solved && i < wraps.length) {
+          seqTimer = setTimeout(next, 240);
+        }
+      });
+      readAllToken = myTok;
+      if (!finished) w.classList.add('speaking');
+    }
+    next();
+  }
+
   function renderBar() {
     const q = R.items[R.i];
     const bar = $('q-bar');
     if (!R.solved) {
       const clueBtnLabel = R.clueLevel === 0 ? 'Show Clue 1' : (R.clueLevel === 1 ? 'Show Clue 2' : 'Both Clues Shown');
       bar.innerHTML = `
-        <button class="act plain" id="btn-hear-q">${ICONS.voiceOn}<span>Read Aloud</span></button>
+        <button class="act plain" id="btn-read-choices">${ICONS.voiceOn}<span>Read Choices</span></button>
         <button class="act clue-btn" id="btn-need-clue" ${R.clueLevel >= 2 ? 'disabled' : ''}>${ICONS.clue}<span>${clueBtnLabel}</span></button>
       `;
-      $('btn-hear-q').addEventListener('click', () => {
-        playVoice(R.curClip, R.curText, true);
+      $('btn-read-choices').addEventListener('click', () => {
+        readChoicesSequentially(true);
       });
       $('btn-need-clue').addEventListener('click', () => {
         revealNextClue(true);
@@ -1163,10 +1232,8 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     if (R.solved || R.clueLevel >= 2) return;
     R.clueLevel++;
     if (manual) {
-      // Counting voluntary clue request gently prevents first-try star while helping deduction
+      // Voluntary clue requests keep First-Try Star strict without wiping the streak (rewarding deduction over guessing)
       R.tries = Math.max(R.tries, R.clueLevel);
-      R.streak = 0;
-      updateStreakPill();
       sfxClue();
     }
     const card = $('q-card');
@@ -1305,7 +1372,18 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     });
 
     renderBar();
-    playVoice(R.curClip, R.curText, false);
+    const shouldAutoChoices = q.level === 'easy' && S.settings.voice && S.settings.autoReadEasy !== false;
+    if (shouldAutoChoices) {
+      const myQ = q.id;
+      const myRound = R.i;
+      playVoice(R.curClip, R.curText, false, () => {
+        if (!R.solved && R.i === myRound && R.items[R.i] && R.items[R.i].id === myQ && S.settings.voice) {
+          seqTimer = setTimeout(() => readChoicesSequentially(false), 320);
+        }
+      });
+    } else {
+      playVoice(R.curClip, R.curText, false);
+    }
   }
 
   function disableChoiceWrap(wrap) {
@@ -1322,17 +1400,14 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       R.solved = true;
       clearToast();
       stopVoice();
-      sfxOk();
-
       const gotStar = R.tries === 0 && R.clueLevel === 0;
       if (gotStar) {
         R.firstTry++;
         R.streak++;
         if (R.streak > R.bestRoundStreak) R.bestRoundStreak = R.streak;
         if (R.streak > S.bestStreak) S.bestStreak = R.streak;
-      } else {
-        R.streak = 0;
       }
+      sfxOk(gotStar ? R.streak : 1);
       updateStreakPill();
 
       const prev = S.solved[q.id];
@@ -1363,10 +1438,15 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         ? '<span class="fact-badge">First-Try Star</span>'
         : '<span class="fact-badge clue-win">Solved with Clues</span>';
 
+      const tryHtml = q.tryThis
+        ? `<div class="try-this">${ICONS.spark}<span><b>Try this:</b> ${escHtml(q.tryThis)}</span></div>`
+        : '';
+
       $('q-feedback').innerHTML = `
         <div class="fact-box">
           <div class="fact-hdr"><span>Did You Know?</span>${badgeHtml}</div>
           <div>${escHtml(q.fact)}</div>
+          ${tryHtml}
         </div>
       `;
 
@@ -1420,17 +1500,34 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     const stars = R.firstTry;
     const clued = total - stars;
     const r = getRankInfo();
-    const headline = stars === total ? 'Flawless Sweep' : (stars >= Math.ceil(total * 0.7) ? 'Sharp Detective Work' : 'Great Curiosity Round');
+    const lvlId = (R.meta && R.meta.lvlId) || getActiveLevelId();
+    const lvl = LEVEL_MAP[lvlId] || LEVEL_MAP.medium;
+    const isEasy = lvlId === 'easy';
+    const headline = stars === total
+      ? (isEasy ? 'Super Explorer' : 'Flawless Sweep')
+      : (stars >= Math.ceil(total * 0.7)
+        ? (isEasy ? 'Awesome Thinking' : 'Sharp Detective Work')
+        : (isEasy ? 'Great Curious Mind' : 'Great Curiosity Round'));
     const starTxt = stars === 1 ? '1 first-try star' : `${stars} first-try stars`;
     const clueTxt = clued === 1 ? '1 tricky one' : `${clued} tricky ones`;
     const sub = clued > 0
       ? `You solved all ${total} questions in ${R.label}, earning ${starTxt} and using clues to crack ${clueTxt}.`
       : `You nailed every single question in ${R.label} on the very first try.`;
 
+    const lvlQs = questionsForLevel(lvlId);
+    const lvlDone = lvlQs.filter(q => S.solved[q.id]).length;
+    const lvlIdx = LEVELS.findIndex(l => l.id === lvlId);
+    const nextLvl = lvlIdx >= 0 && lvlIdx < LEVELS.length - 1 ? LEVELS[lvlIdx + 1] : null;
+    const tierComplete = lvlDone >= lvlQs.length && lvlQs.length > 0;
+    const milestoneHtml = tierComplete
+      ? `<div class="end-milestone">Level complete: you discovered all ${lvlQs.length} ${escHtml(lvl.name)} facts.${nextLvl ? ` Ready to try ${escHtml(nextLvl.name)} next?` : ' You have conquered the toughest tier.'}</div>`
+      : '';
+
     $('end-wrap').innerHTML = `
       <div class="end-medal">${ICONS.star}</div>
       <h1>${headline}</h1>
       <p class="end-sub">${escHtml(sub)}</p>
+      ${milestoneHtml}
       <div class="end-stats">
         <div class="estat green"><b>${total}</b><span>Discovered</span></div>
         <div class="estat gold"><b>${stars}</b><span>First-Try Stars</span></div>
@@ -1443,14 +1540,38 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         </div>
         <div class="rank-bar"><i style="width:${Math.max(5, r.pct)}%"></i></div>
       </div>
-      <div class="end-chips">
-        ${R.results.map(x => `<span class="end-chip ${x.gotStar ? 'star' : 'clue'}">${x.gotStar ? '★' : ICONS.clue} ${escHtml(x.q.chip || x.q.answer)}</span>`).join('')}
+      <div class="end-chips" id="end-chips">
+        ${R.results.map((x, idx) => `<button type="button" class="end-chip ${x.gotStar ? 'star' : 'clue'}" data-ridx="${idx}" title="Tap to read and hear this fact">${x.gotStar ? '★' : ICONS.clue} ${escHtml(x.q.chip || x.q.answer)}</button>`).join('')}
       </div>
+      <div class="end-recap" id="end-recap" hidden></div>
       <div class="end-actions">
         <button class="btn-primary" id="btn-end-again">${ICONS.play}<span>${R.meta && R.meta.n === 5 ? 'Another Quick 5' : 'Play 10 More'}</span></button>
+        ${tierComplete && nextLvl ? `<button class="btn-secondary" id="btn-end-next-lvl">Try ${escHtml(nextLvl.name)}</button>` : ''}
         <button class="btn-secondary" id="btn-end-home">${ICONS.home}<span>Change Level</span></button>
       </div>
     `;
+    $('end-chips').querySelectorAll('.end-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = +btn.dataset.ridx;
+        const item = R.results[idx]?.q;
+        if (!item) return;
+        sfxPop();
+        $('end-chips').querySelectorAll('.end-chip').forEach(b => b.classList.toggle('on', b === btn));
+        const recap = $('end-recap');
+        recap.hidden = false;
+        recap.innerHTML = `<b>${escHtml(item.chip || item.answer)}</b><div>${escHtml(item.fact)}</div>${item.tryThis ? `<div class="try-this">${ICONS.spark}<span><b>Try this:</b> ${escHtml(item.tryThis)}</span></div>` : ''}`;
+        playVoice('f_' + item.id, item.fact, true);
+      });
+    });
+    const nextLvlBtn = $('btn-end-next-lvl');
+    if (nextLvlBtn && nextLvl) {
+      nextLvlBtn.addEventListener('click', () => {
+        sfxPop();
+        S.settings.level = nextLvl.id;
+        save();
+        startRound(pickMixQuestions(10, nextLvl.id), `${nextLvl.name} (10)`, { type: 'mix', n: 10, lvlId: nextLvl.id });
+      });
+    }
     $('btn-end-again').addEventListener('click', () => {
       sfxPop();
       const lvlId = (R.meta && R.meta.lvlId) || getActiveLevelId();
@@ -1498,6 +1619,10 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       advanceQuestion();
       return;
     }
+    if (k === 'r') {
+      playVoice(R.curClip, R.curText, true);
+      return;
+    }
     if (!R.solved) {
       const numIdx = ['1', '2', '3', '4', '5'].indexOf(k);
       const letIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(k);
@@ -1516,6 +1641,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   function syncSettingsUI() {
     $('seg-voice').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.voice));
     $('seg-ans-audio').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === (S.settings.answerAudio !== false)));
+    $('seg-auto-easy').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === (S.settings.autoReadEasy !== false)));
     $('seg-sfx').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.sfx));
     $('seg-theme').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.val === (S.settings.theme || 'auto')));
     const curLvl = LEVEL_MAP[getActiveLevelId()];
@@ -1545,6 +1671,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   $('seg-ans-audio').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S.settings.answerAudio = b.dataset.val === 'on';
+    save(); sfxPop(); syncSettingsUI();
+  });
+  $('seg-auto-easy').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.settings.autoReadEasy = b.dataset.val === 'on';
     save(); sfxPop(); syncSettingsUI();
   });
   $('seg-sfx').addEventListener('click', e => {
