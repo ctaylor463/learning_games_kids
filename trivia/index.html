@@ -130,11 +130,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .streak-pill{color:#FDE6A6}}
 .streak-pill.pop{transform:scale(1.16)}
 
-/* HOME SCREEN (calm, consolidated, safe scroll centering without top clipping) */
+/* HOME SCREEN (ultra-minimal, calm, safe scroll centering without top clipping) */
 .home{
-  flex:1;display:flex;flex-direction:column;gap:16px;
-  padding:max(14px,var(--sat)) max(22px,var(--sar)) max(16px,var(--sab)) max(22px,var(--sal));
-  max-width:1040px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  flex:1;display:flex;flex-direction:column;gap:22px;
+  padding:max(14px,var(--sat)) max(22px,var(--sar)) max(18px,var(--sab)) max(22px,var(--sal));
+  max-width:920px;width:100%;margin:0 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;
 }
 .home > :first-child{margin-top:auto}
 .home > :last-child{margin-bottom:auto}
@@ -153,87 +153,77 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 .rank-chip .rk-count{color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .rank-chip .rk-stars{color:var(--amber);font-weight:700}
 
-/* Single Featured Hero Card */
-.hero{
-  background:linear-gradient(155deg,var(--card) 55%,var(--blue-soft));
-  border:3px solid var(--blue);border-radius:26px;padding:22px 24px;
-  box-shadow:var(--shadow);display:grid;grid-template-columns:1.35fr 1fr;gap:20px;align-items:center;
+/* Single Centered Play Card with 4-Level Difficulty Scale */
+.play-card{
+  background:linear-gradient(165deg,var(--card) 60%,var(--blue-soft));
+  border:3px solid var(--blue);border-radius:28px;padding:clamp(22px,3.6vw,34px);
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:16px;text-align:center;
 }
-@media (max-width:740px){.hero{grid-template-columns:1fr;gap:14px;padding:18px}}
+.play-card[data-lvl="easy"]{border-color:var(--green);background:linear-gradient(165deg,var(--card) 60%,var(--green-soft))}
+.play-card[data-lvl="hard"]{border-color:var(--amber);background:linear-gradient(165deg,var(--card) 60%,var(--amber-soft))}
+.play-card[data-lvl="extra"]{border-color:var(--purple);background:linear-gradient(165deg,var(--card) 60%,var(--purple-soft))}
 .hero-tag{
-  display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;
-  background:var(--blue);color:var(--btn-ink);font-family:var(--f-ui);font-size:12px;font-weight:700;
+  display:inline-flex;align-self:center;align-items:center;gap:6px;padding:4px 14px;border-radius:999px;
+  background:var(--blue);color:var(--btn-ink);font-family:var(--f-ui);font-size:12.5px;font-weight:700;
   letter-spacing:.06em;text-transform:uppercase;
 }
-.hero h1{font-family:var(--f-ui);font-size:clamp(27px,3.6vw,35px);font-weight:700;margin:8px 0 6px;line-height:1.08}
-.hero p{margin:0;font-size:16px;color:var(--ink-soft);line-height:1.4;max-width:44ch}
-.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.play-card[data-lvl="easy"] .hero-tag{background:var(--green)}
+.play-card[data-lvl="hard"] .hero-tag{background:var(--amber)}
+.play-card[data-lvl="extra"] .hero-tag{background:var(--purple)}
+.play-card h1{font-family:var(--f-ui);font-size:clamp(28px,4vw,38px);font-weight:700;margin:0;line-height:1.08}
+.level-desc{margin:0 auto;font-size:clamp(15.5px,1.9vw,17.5px);color:var(--ink-soft);line-height:1.42;max-width:52ch}
+
+.level-picker{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%;max-width:740px;margin:2px auto 0;
+}
+@media (max-width:620px){.level-picker{grid-template-columns:repeat(2,1fr)}}
+.lvl-btn{
+  background:var(--card);border:2.5px solid var(--line);border-radius:18px;
+  padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  box-shadow:var(--shadow);transition:transform .12s,border-color .16s,background .16s;
+}
+.lvl-btn:active{transform:scale(.97)}
+.lvl-btn b{font-family:var(--f-ui);font-size:clamp(16px,2vw,19px);font-weight:700;color:var(--ink);line-height:1.15}
+.lvl-btn .lvl-age{font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--ink-soft)}
+.lvl-btn .lvl-prog{font-size:12px;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums;margin-top:2px}
+.lvl-btn.on{transform:translateY(-2px);border-width:3px}
+.lvl-btn.on[data-lvl="easy"]{border-color:var(--green);background:var(--green-soft)}
+.lvl-btn.on[data-lvl="easy"] b{color:var(--green)}
+.lvl-btn.on[data-lvl="medium"]{border-color:var(--blue);background:var(--blue-soft)}
+.lvl-btn.on[data-lvl="medium"] b{color:var(--blue)}
+.lvl-btn.on[data-lvl="hard"]{border-color:var(--amber);background:var(--amber-soft)}
+.lvl-btn.on[data-lvl="hard"] b{color:var(--amber)}
+.lvl-btn.on[data-lvl="extra"]{border-color:var(--purple);background:var(--purple-soft)}
+.lvl-btn.on[data-lvl="extra"] b{color:var(--purple)}
+
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:6px}
 .btn-primary,.btn-secondary{
-  min-height:50px;padding:0 20px;border-radius:16px;font-family:var(--f-ui);font-weight:600;font-size:17px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s;
+  min-height:54px;padding:0 26px;border-radius:18px;font-family:var(--f-ui);font-weight:600;font-size:18.5px;
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .12s;
 }
 .btn-primary:active,.btn-secondary:active{transform:scale(.96)}
-.btn-primary{background:var(--accent);color:var(--btn-ink);box-shadow:0 3px 0 rgba(0,0,0,.15)}
-.btn-primary.blue{background:var(--blue);color:var(--btn-ink)}
-.btn-secondary{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow)}
-.btn-primary svg,.btn-secondary svg{width:20px;height:20px}
+.btn-primary{background:var(--accent);color:var(--btn-ink);box-shadow:0 3px 0 rgba(0,0,0,.15);min-width:220px}
+.btn-secondary{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:var(--shadow);min-width:130px}
+.btn-primary svg,.btn-secondary svg{width:21px;height:21px}
 
-.hero-side{
-  background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;
-  display:flex;flex-direction:column;gap:11px;
+.play-foot{
+  display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;
+  font-family:var(--f-ui);font-size:13.5px;color:var(--ink-soft);min-height:32px;
 }
+.rematch-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+  background:var(--card);color:#7B4B00;border:2px solid var(--amber);
+  font-family:var(--f-ui);font-size:13.5px;font-weight:700;
+}
+.rematch-pill svg{width:15px;height:15px}
+:root[data-theme="dark"] .rematch-pill{color:#FDE6A6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rematch-pill{color:#FDE6A6}}
+
 .hero-stat-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-family:var(--f-ui);font-size:14.5px}
 .hero-stat-row b{font-size:16px;color:var(--ink)}
 .hero-stat-row span{color:var(--ink-soft)}
 .rank-bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
 .rank-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--accent));border-radius:999px;transition:width .35s}
-.media-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.mbadge{
-  background:var(--ground);border-radius:13px;padding:8px 6px;text-align:center;
-  font-family:var(--f-ui);font-size:12.5px;color:var(--ink-soft);line-height:1.2;
-}
-.mbadge b{display:block;font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
-
-/* Topic Grid (4x2 balanced with zero orphans) */
-.sec-label{
-  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  font-family:var(--f-ui);font-size:13.5px;font-weight:600;letter-spacing:.07em;
-  text-transform:uppercase;color:var(--ink-soft);margin-bottom:-6px;
-}
-.rematch-pill{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;
-  background:var(--amber-soft);color:#7B4B00;border:2px solid var(--amber);
-  font-family:var(--f-ui);font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:none;
-}
-.rematch-pill svg{width:14px;height:14px}
-:root[data-theme="dark"] .rematch-pill{color:#FDE6A6}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rematch-pill{color:#FDE6A6}}
-.topic-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:11px;
-  align-content:start;grid-auto-rows:max-content;
-}
-@media (max-width:700px){.topic-grid{grid-template-columns:repeat(2,1fr)}}
-.topic-btn{
-  --tc:var(--tcolor);
-  background:var(--card);border:2.5px solid var(--line);border-radius:19px;
-  padding:13px 14px;text-align:left;box-shadow:var(--shadow);
-  display:flex;flex-direction:column;gap:7px;transition:transform .12s,border-color .15s;
-}
-:root[data-theme="dark"] .topic-btn{--tc:var(--tcolor-dark,var(--tcolor))}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .topic-btn{--tc:var(--tcolor-dark,var(--tcolor))}}
-.topic-btn:active{transform:scale(.97)}
-@media (hover:hover){.topic-btn:hover{border-color:var(--tc,var(--blue));transform:translateY(-2px)}}
-.topic-btn.special{border-style:dashed;border-color:var(--amber);background:linear-gradient(160deg,var(--card) 62%,var(--amber-soft))}
-.topic-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.topic-ico{
-  width:34px;height:34px;border-radius:11px;display:grid;place-items:center;
-  background:var(--ground);color:var(--tc,var(--blue));flex:none;border:1.5px solid var(--line);
-}
-.topic-ico svg{width:20px;height:20px}
-.topic-count{font-family:var(--f-ui);font-size:13px;font-weight:600;color:var(--ink-soft);font-variant-numeric:tabular-nums}
-.topic-name{font-family:var(--f-ui);font-size:17px;font-weight:700;line-height:1.15;color:var(--ink)}
-.topic-prog{height:6px;border-radius:999px;background:var(--line);overflow:hidden;margin-top:2px}
-.topic-prog i{display:block;height:100%;background:var(--tc,var(--green));border-radius:999px;transition:width .3s}
 
 /* QUIZ PLAY SCREEN */
 .stage{
@@ -355,40 +345,61 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 }
 .fact-badge.clue-win{background:var(--blue);color:var(--btn-ink)}
 
-/* 4-Choice and 5-Choice Balanced Grids (Zero Orphan Gaps) */
+/* 4-Choice and 5-Choice Balanced Grids with integrated tap-to-hear answer speakers */
+.q-pills{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.q-lvl-pill{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;
+  font-family:var(--f-ui);font-size:12px;font-weight:600;color:var(--ink-soft);
+  background:var(--ground);border:1.5px solid var(--line);
+}
 .choices{
   display:grid;grid-template-columns:repeat(2,1fr);gap:11px;width:100%;
 }
 .choices.five{grid-template-columns:repeat(6,1fr)}
-.choices.five .choice-btn:nth-child(1),
-.choices.five .choice-btn:nth-child(2){grid-column:span 3}
-.choices.five .choice-btn:nth-child(3),
-.choices.five .choice-btn:nth-child(4),
-.choices.five .choice-btn:nth-child(5){grid-column:span 2}
+.choices.five .choice-wrap:nth-child(1),
+.choices.five .choice-wrap:nth-child(2){grid-column:span 3}
+.choices.five .choice-wrap:nth-child(3),
+.choices.five .choice-wrap:nth-child(4),
+.choices.five .choice-wrap:nth-child(5){grid-column:span 2}
 @media (max-width:680px){
   .choices,.choices.five{grid-template-columns:1fr}
-  .choices.five .choice-btn:nth-child(n){grid-column:auto}
+  .choices.five .choice-wrap:nth-child(n){grid-column:auto}
 }
-.choice-btn{
-  display:flex;align-items:center;gap:12px;text-align:left;
-  background:var(--card);border:3px solid var(--line);border-radius:19px;
-  padding:13px 16px;min-height:66px;box-shadow:var(--shadow);
+.choice-wrap{
+  display:flex;align-items:stretch;background:var(--card);border:3px solid var(--line);
+  border-radius:19px;box-shadow:var(--shadow);overflow:hidden;min-height:66px;
+  transition:transform .12s,border-color .18s,background .18s,opacity .2s,box-shadow .18s;
+}
+@media (hover:hover){.choice-wrap:not(.dim):not(.correct):hover{border-color:var(--blue)}}
+.choice-main{
+  flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;
+  padding:12px 12px 12px 14px;
   font-family:var(--f-ui);font-size:clamp(16px,2vw,19.5px);font-weight:600;line-height:1.22;
-  transition:transform .12s,border-color .18s,background .18s,opacity .2s;
 }
-.choice-btn:active{transform:scale(.98)}
-@media (hover:hover){.choice-btn:not(.dim):not(.correct):hover{border-color:var(--blue)}}
+.choice-main:active{transform:scale(.99)}
+.choice-say{
+  width:50px;flex:none;display:grid;place-items:center;color:var(--blue);
+  border-left:2px solid var(--line);background:rgba(30,102,154,.07);
+  transition:background .14s;
+}
+:root[data-theme="dark"] .choice-say{background:rgba(103,180,234,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .choice-say{background:rgba(103,180,234,.12)}}
+.choice-say:active{background:var(--blue-soft)}
+.choice-say svg{width:21px;height:21px}
 .choice-let{
-  width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;
+  width:31px;height:31px;border-radius:10px;flex:none;display:grid;place-items:center;
   background:var(--ground);border:1.5px solid var(--line);
   font-family:var(--f-ui);font-size:15px;font-weight:700;color:var(--ink-soft);
 }
-.choice-btn.correct{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
-.choice-btn.correct .choice-let{background:var(--green);border-color:var(--green);color:var(--btn-ink)}
-.choice-btn.hint-glow{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
-.choice-btn.dim{opacity:.32;pointer-events:none}
-.choice-btn.wrong-mark{border-color:var(--accent);background:var(--accent-soft)}
-.choice-btn.wrong-mark .choice-let{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.choice-wrap.speaking{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.choice-wrap.speaking .choice-say{background:var(--blue);color:var(--btn-ink)}
+.choice-wrap.correct{border-color:var(--green);background:var(--green-soft);color:var(--ink)}
+.choice-wrap.correct .choice-let{background:var(--green);border-color:var(--green);color:var(--btn-ink)}
+.choice-wrap.correct .choice-say{border-left-color:var(--green);color:var(--green)}
+.choice-wrap.hint-glow{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.choice-wrap.dim{opacity:.32;pointer-events:none}
+.choice-wrap.wrong-mark{border-color:var(--accent);background:var(--accent-soft)}
+.choice-wrap.wrong-mark .choice-let{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
 
 /* Bottom Action Bar */
 .bar{
@@ -502,7 +513,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       <header class="hometop">
         <div class="brand-row">
           <img class="brand-ico" src="icon.svg" alt="">
-          <div class="brand">Wonder Quiz<small>Curiosity trivia with real photos, live maps, and clues</small></div>
+          <div class="brand">Wonder Quiz<small>Photos, live maps, and trivia with clues</small></div>
         </div>
         <div class="top-right">
           <div class="rank-chip" id="home-rank-chip"></div>
@@ -513,35 +524,17 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         </div>
       </header>
 
-      <div class="hero">
-        <div>
-          <span class="hero-tag" id="hero-tag">All 7 Topics Shuffled</span>
-          <h1>Mystery Mix</h1>
-          <p>Jump into a fresh mix of animals, Earth science, space, world maps, history, art, and word puzzles. Miss a question and unlock two helpful clues to figure it out.</p>
-          <div class="hero-actions">
-            <button class="btn-primary" id="btn-mix-10"></button>
-            <button class="btn-secondary" id="btn-mix-5">Quick 5</button>
-          </div>
+      <div class="play-card" id="play-card" data-lvl="medium">
+        <span class="hero-tag" id="hero-tag">50 New Questions</span>
+        <h1>Pick a Level &amp; Play</h1>
+        <div class="level-picker" id="level-picker" role="radiogroup" aria-label="Difficulty level"></div>
+        <p class="level-desc" id="level-desc"></p>
+        <div class="hero-actions">
+          <button class="btn-primary" id="btn-mix-10"></button>
+          <button class="btn-secondary" id="btn-mix-5">Quick 5</button>
         </div>
-        <div class="hero-side">
-          <div class="hero-stat-row">
-            <b id="side-rank-name">Curious Cub</b>
-            <span id="side-rank-next">0 / 70 discovered</span>
-          </div>
-          <div class="rank-bar"><i id="side-rank-fill" style="width:0%"></i></div>
-          <div class="media-badges">
-            <div class="mbadge"><b>45</b>Real Photos</div>
-            <div class="mbadge"><b>9</b>Live Maps</div>
-            <div class="mbadge"><b>16</b>Diagrams</div>
-          </div>
-        </div>
+        <div class="play-foot" id="play-foot"></div>
       </div>
-
-      <div class="sec-label">
-        <span>Or pick a topic</span>
-        <span id="sec-progress-note">Tap any card to start</span>
-      </div>
-      <div class="topic-grid" id="topic-grid"></div>
     </div>
   </section>
 
@@ -575,8 +568,14 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       <button class="iconbtn" id="btn-close-settings" aria-label="Close settings"></button>
     </div>
     <div class="set-row">
-      <div class="set-lbl"><b>Read Aloud</b><span>Natural voice reads questions, clues, and facts</span></div>
+      <div class="set-lbl"><b>Read Aloud</b><span>Natural voice reads questions, clues, and facts automatically</span></div>
       <div class="seg" id="seg-voice">
+        <button data-val="on">On</button><button data-val="off">Off</button>
+      </div>
+    </div>
+    <div class="set-row">
+      <div class="set-lbl"><b>Answer Speakers</b><span>Show a speaker button beside every answer choice</span></div>
+      <div class="seg" id="seg-ans-audio">
         <button data-val="on">On</button><button data-val="off">Off</button>
       </div>
     </div>
@@ -593,12 +592,15 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       </div>
     </div>
     <div class="set-row">
-      <div class="set-lbl"><b>Offline Play</b><span>Save all 45 photos and 280 voice clips on this device</span></div>
-      <button class="pbtn blue" id="btn-cache-offline">Save Offline</button>
+      <div class="set-lbl"><b>Offline Play</b><span>Save photos, map data, and voice clips on this device</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="pbtn blue" id="btn-cache-level">Save This Level</button>
+        <button class="pbtn" id="btn-cache-all">Save All Levels</button>
+      </div>
       <div class="cache-prog" id="cache-prog" hidden></div>
     </div>
     <div class="set-row">
-      <div class="set-lbl"><b>Progress</b><span>Clear discovered facts, stars, and streak stats</span></div>
+      <div class="set-lbl"><b>Progress</b><span id="set-prog-summary">Clear discovered facts, stars, and streak stats</span></div>
       <button class="pbtn" id="btn-reset-progress">Reset Progress</button>
     </div>
   </div>
@@ -611,19 +613,20 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 <script>
 (() => {
   const $ = id => document.getElementById(id);
-  const { SVGS, THEMES, QUESTIONS } = window.WQ_DATA;
+  const { SVGS, LEVELS, THEMES, QUESTIONS } = window.WQ_DATA;
   const THEME_MAP = Object.fromEntries(THEMES.map(t => [t.id, t]));
+  const LEVEL_MAP = Object.fromEntries(LEVELS.map(l => [l.id, l]));
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-  const ASSET_V = '2';
+  const ASSET_V = '3';
   let qMap = null, qMapResizeObs = null;
 
   const RANKS = [
     { min: 0, title: 'Curious Cub' },
-    { min: 10, title: 'Trail Scout' },
-    { min: 22, title: 'Field Naturalist' },
-    { min: 36, title: 'Fact Detective' },
-    { min: 52, title: 'World Scholar' },
-    { min: 65, title: 'Grand Explorer' }
+    { min: 15, title: 'Trail Scout' },
+    { min: 35, title: 'Field Naturalist' },
+    { min: 65, title: 'Fact Detective' },
+    { min: 100, title: 'World Scholar' },
+    { min: 135, title: 'Grand Explorer' }
   ];
 
   const ICONS = {
@@ -655,7 +658,7 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     solved: {},     // id -> { stars: 0|1, tries: number, ts: number }
     bestStreak: 0,
     rounds: 0,
-    settings: { voice: true, sfx: true, theme: 'auto' }
+    settings: { voice: true, answerAudio: true, sfx: true, theme: 'auto', level: 'medium' }
   });
   let S = defaultState();
   try {
@@ -719,46 +722,66 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   }
   ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, unlockAudioOnce, { once: true, capture: true }));
 
+  function clearSpeakingUI() {
+    document.querySelectorAll('#q-choices .choice-wrap.speaking').forEach(el => el.classList.remove('speaking'));
+  }
+
   function stopVoice() {
     speechSeq++;
+    clearSpeakingUI();
     if (audioEl) {
-      try { audioEl.pause(); audioEl.currentTime = 0; } catch (e) {}
+      try { audioEl.pause(); audioEl.currentTime = 0; audioEl.onended = null; audioEl.onerror = null; } catch (e) {}
     }
     try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
   }
   window.addEventListener('pagehide', stopVoice);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
 
-  function speakFallback(text, mySeq) {
-    if (mySeq !== speechSeq || !text || !('speechSynthesis' in window)) return;
+  function speakFallback(text, mySeq, onDone) {
+    if (mySeq !== speechSeq || !text || !('speechSynthesis' in window)) {
+      if (onDone) onDone();
+      return;
+    }
     try {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'en-US';
-      u.rate = 0.94;
+      u.rate = S.settings.level === 'easy' ? 0.88 : 0.94;
+      u.onend = () => { if (mySeq === speechSeq && onDone) onDone(); };
+      u.onerror = () => { if (mySeq === speechSeq && onDone) onDone(); };
       window.speechSynthesis.speak(u);
-    } catch (e) {}
+    } catch (e) {
+      if (onDone) onDone();
+    }
   }
 
-  function playVoice(clipId, fallbackText, force = false) {
-    if (!force && !S.settings.voice) return;
+  function playVoice(clipId, fallbackText, force = false, onDone = null) {
+    if (!force && !S.settings.voice) {
+      if (onDone) onDone();
+      return;
+    }
     stopVoice();
     const mySeq = speechSeq;
     const url = `audio/${clipId}.mp3?v=${ASSET_V}`;
+    const finish = () => { if (mySeq === speechSeq && onDone) onDone(); };
     try {
       if (!audioEl) {
         audioEl = new Audio();
         audioEl.preload = 'auto';
       }
-      audioEl.onended = null;
-      audioEl.onerror = () => { if (mySeq === speechSeq) speakFallback(fallbackText, mySeq); };
+      audioEl.onended = finish;
+      audioEl.onerror = () => { if (mySeq === speechSeq) speakFallback(fallbackText, mySeq, onDone); };
       audioEl.src = url;
       const p = audioEl.play();
       if (p && typeof p.catch === 'function') {
-        p.catch(() => { if (mySeq === speechSeq && force) speakFallback(fallbackText, mySeq); });
+        p.catch(() => {
+          if (mySeq === speechSeq && force) speakFallback(fallbackText, mySeq, onDone);
+          else finish();
+        });
       }
     } catch (e) {
-      if (force) speakFallback(fallbackText, mySeq);
+      if (force) speakFallback(fallbackText, mySeq, onDone);
+      else finish();
     }
   }
 
@@ -861,20 +884,28 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   $('btn-quiz-voice').addEventListener('click', toggleVoice);
   updateVoiceButtons();
 
-  // ==================== HOME RENDERING ====================
-  function pickMixQuestions(n) {
-    const unseen = shuffle(QUESTIONS.filter(q => !S.solved[q.id]));
-    const clued = shuffle(QUESTIONS.filter(q => S.solved[q.id] && !S.solved[q.id].stars));
-    const mastered = shuffle(QUESTIONS.filter(q => S.solved[q.id] && S.solved[q.id].stars))
+  // ==================== HOME RENDERING (MINIMAL 4-LEVEL PLAY CARD) ====================
+  function getActiveLevelId() {
+    return LEVEL_MAP[S.settings.level] ? S.settings.level : 'medium';
+  }
+
+  function questionsForLevel(lvlId) {
+    return QUESTIONS.filter(q => q.level === lvlId);
+  }
+
+  function pickMixQuestions(n, lvlId) {
+    const base = questionsForLevel(lvlId || getActiveLevelId());
+    const unseen = shuffle(base.filter(q => !S.solved[q.id]));
+    const clued = shuffle(base.filter(q => S.solved[q.id] && !S.solved[q.id].stars));
+    const mastered = shuffle(base.filter(q => S.solved[q.id] && S.solved[q.id].stars))
       .sort((a, b) => (S.solved[a.id].ts || 0) - (S.solved[b.id].ts || 0));
 
-    // Aim for broad topic diversity across all 7 themes
+    // Cycle cleanly through all topics: first unseen, then clued, then oldest mastered
     const pool = [...unseen, ...clued, ...mastered];
     const picked = [];
     const seenThemes = new Set();
     const usedIds = new Set();
 
-    // First pass: up to 1 per theme so a round covers many topics
     for (const q of pool) {
       if (picked.length >= n) break;
       if (!seenThemes.has(q.theme)) {
@@ -883,7 +914,6 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         picked.push(q);
       }
     }
-    // Second pass: fill remaining slots with unseen/priority questions
     for (const q of pool) {
       if (picked.length >= n) break;
       if (!usedIds.has(q.id)) {
@@ -897,83 +927,65 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   function renderHome() {
     const r = getRankInfo();
     $('home-rank-chip').innerHTML = `<span class="rk-title">${escHtml(r.cur.title)}</span> · <span class="rk-count">${r.count}/${QUESTIONS.length}</span> · <span class="rk-stars">★ ${r.stars}</span>`;
-    $('side-rank-name').textContent = r.cur.title;
-    $('side-rank-next').textContent = r.nxt ? `${r.nxt.min - r.count} more to ${r.nxt.title}` : `All ranks unlocked (${r.count}/${QUESTIONS.length})`;
-    $('side-rank-fill').style.width = `${Math.max(4, r.pct)}%`;
 
-    const unseenCount = QUESTIONS.filter(q => !S.solved[q.id]).length;
-    $('hero-tag').textContent = unseenCount > 0 ? `${unseenCount} New Questions Waiting` : 'All 70 Discovered · Remix Mode';
+    const lvlId = getActiveLevelId();
+    const lvl = LEVEL_MAP[lvlId];
+    const lvlQs = questionsForLevel(lvlId);
+    const unseenCount = lvlQs.filter(q => !S.solved[q.id]).length;
+    const clueRetry = lvlQs.filter(q => S.solved[q.id] && !S.solved[q.id].stars);
 
-    const clueRetry = QUESTIONS.filter(q => S.solved[q.id] && !S.solved[q.id].stars);
-    const noteSlot = $('sec-progress-note');
+    $('play-card').setAttribute('data-lvl', lvlId);
+    $('hero-tag').textContent = unseenCount > 0
+      ? `${lvl.name} · ${unseenCount} of ${lvlQs.length} New`
+      : `${lvl.name} · All ${lvlQs.length} Discovered · Cycling`;
+    $('level-desc').textContent = lvl.desc;
+
+    const picker = $('level-picker');
+    picker.innerHTML = LEVELS.map(l => {
+      const qs = questionsForLevel(l.id);
+      const done = qs.filter(q => S.solved[q.id]).length;
+      const on = l.id === lvlId;
+      return `
+        <button class="lvl-btn ${on ? 'on' : ''}" type="button" role="radio" aria-checked="${on}" data-lvl="${l.id}">
+          <b>${escHtml(l.name)}</b>
+          <span class="lvl-age">${escHtml(l.age)}</span>
+          <span class="lvl-prog">${done} / ${qs.length}</span>
+        </button>`;
+    }).join('');
+
+    picker.querySelectorAll('.lvl-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.lvl === S.settings.level) return;
+        S.settings.level = btn.dataset.lvl;
+        save();
+        sfxPop();
+        renderHome();
+      });
+    });
+
+    const foot = $('play-foot');
     if (clueRetry.length > 0) {
-      noteSlot.innerHTML = `<button class="rematch-pill" id="btn-rematch-clued" type="button">${ICONS.clue}<span>Rematch ${clueRetry.length} Clued</span></button>`;
+      foot.innerHTML = `<button class="rematch-pill" id="btn-rematch-clued" type="button">${ICONS.clue}<span>Practice ${clueRetry.length} tricky ${clueRetry.length === 1 ? 'one' : 'ones'} (${escHtml(lvl.name)})</span></button>`;
       $('btn-rematch-clued').addEventListener('click', () => {
         sfxPop();
-        startRound(shuffle(clueRetry).slice(0, 10), 'Rematch Clued', { type: 'retry' });
+        startRound(shuffle(clueRetry).slice(0, 10), `${lvl.name} Practice`, { type: 'retry', lvlId });
       });
     } else {
-      noteSlot.textContent = 'Tap any card to start';
-    }
-
-    const grid = $('topic-grid');
-    const topicCards = THEMES.map(t => {
-      const qs = QUESTIONS.filter(q => q.theme === t.id);
-      const done = qs.filter(q => S.solved[q.id]).length;
-      const pct = Math.round((done / qs.length) * 100);
-      return `
-        <button class="topic-btn" data-topic="${t.id}" style="--tcolor:${t.color};--tcolor-dark:${t.darkColor}">
-          <div class="topic-top">
-            <span class="topic-ico">${ICONS[t.icon] || ICONS.spark}</span>
-            <span class="topic-count">${done} / ${qs.length}</span>
-          </div>
-          <div class="topic-name">${escHtml(t.name)}</div>
-          <div class="topic-prog"><i style="width:${pct}%"></i></div>
-        </button>`;
-    });
-
-    // Always keep Map Explorer visible in the 8th slot so it never disappears
-    const mapsDone = QUESTIONS.filter(q => q.media === 'map' && S.solved[q.id]).length;
-    const specialCard = `
-      <button class="topic-btn special" data-special="maps" style="--tcolor:#B84E1F;--tcolor-dark:#F28B5E">
-        <div class="topic-top">
-          <span class="topic-ico">${ICONS.th_geo}</span>
-          <span class="topic-count">${mapsDone} / 9</span>
-        </div>
-        <div class="topic-name">Map Explorer</div>
-        <div class="topic-prog"><i style="width:${Math.round((mapsDone / 9) * 100)}%"></i></div>
-      </button>`;
-
-    grid.innerHTML = topicCards.join('') + specialCard;
-
-    grid.querySelectorAll('[data-topic]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        sfxPop();
-        const tid = btn.dataset.topic;
-        const pool = QUESTIONS.filter(q => q.theme === tid);
-        const unseen = shuffle(pool.filter(q => !S.solved[q.id]));
-        const rest = shuffle(pool.filter(q => S.solved[q.id]));
-        startRound([...unseen, ...rest], THEME_MAP[tid].name, { type: 'topic', tid });
-      });
-    });
-
-    const sp = grid.querySelector('[data-special="maps"]');
-    if (sp) {
-      sp.addEventListener('click', () => {
-        sfxPop();
-        const maps = shuffle(QUESTIONS.filter(q => q.media === 'map'));
-        startRound(maps, 'Map Explorer', { type: 'maps' });
-      });
+      foot.textContent = 'Cycles through all topics automatically without repeating until you finish the set.';
     }
   }
 
   $('btn-mix-10').addEventListener('click', () => {
     sfxPop();
-    startRound(pickMixQuestions(10), 'Mystery Mix', { type: 'mix', n: 10 });
+    const lvlId = getActiveLevelId();
+    const lvl = LEVEL_MAP[lvlId];
+    startRound(pickMixQuestions(10, lvlId), `${lvl.name} (10)`, { type: 'mix', n: 10, lvlId });
   });
   $('btn-mix-5').addEventListener('click', () => {
     sfxPop();
-    startRound(pickMixQuestions(5), 'Quick 5 Mix', { type: 'mix', n: 5 });
+    const lvlId = getActiveLevelId();
+    const lvl = LEVEL_MAP[lvlId];
+    startRound(pickMixQuestions(5, lvlId), `${lvl.name} (Quick 5)`, { type: 'mix', n: 5, lvlId });
   });
 
   // ==================== LIVE EMBEDDED LEAFLET MAP ====================
@@ -1216,12 +1228,18 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         </div>`;
     }
 
+    const lvl = LEVEL_MAP[q.level] || { name: 'Medium' };
+    const showAnswerSay = S.settings.answerAudio !== false;
+
     $('q-stage').innerHTML = `
       <div class="q-card" id="q-card">
         ${mediaHtml}
         <div class="q-body">
           <div class="q-meta-row">
-            <span class="q-topic-pill" style="background:${th.color}">${escHtml(th.name)}</span>
+            <div class="q-pills">
+              <span class="q-topic-pill" style="background:${th.color}">${escHtml(th.name)}</span>
+              <span class="q-lvl-pill">${escHtml(lvl.name)}</span>
+            </div>
             <button class="q-hear-mini" id="btn-mini-hear" type="button">${ICONS.voiceOn}<span>Hear</span></button>
           </div>
           <h2 class="q-prompt">${escHtml(q.q)}</h2>
@@ -1229,11 +1247,18 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         </div>
       </div>
       <div class="choices ${R.currentOpts.length === 5 ? 'five' : ''}" id="q-choices">
-        ${R.currentOpts.map((opt, idx) => `
-          <button class="choice-btn" type="button" data-idx="${idx}" data-v="${escHtml(opt)}">
-            <span class="choice-let">${LETTERS[idx]}</span>
-            <span>${escHtml(opt)}</span>
-          </button>`).join('')}
+        ${R.currentOpts.map((opt, idx) => {
+          const origIdx = q.opts.indexOf(opt);
+          const safeOpt = escHtml(opt);
+          return `
+          <div class="choice-wrap" data-idx="${idx}" data-v="${safeOpt}" data-clip="o_${q.id}_${origIdx}">
+            <button class="choice-main" type="button">
+              <span class="choice-let">${LETTERS[idx]}</span>
+              <span>${safeOpt}</span>
+            </button>
+            ${showAnswerSay ? `<button class="choice-say" type="button" aria-label="Hear choice ${LETTERS[idx]}: ${safeOpt}" title="Hear this answer">${ICONS.voiceOn}</button>` : ''}
+          </div>`;
+        }).join('')}
       </div>
     `;
 
@@ -1264,18 +1289,34 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       playVoice(R.curClip, R.curText, true);
     });
 
-    document.querySelectorAll('#q-choices .choice-btn').forEach(btn => {
-      btn.addEventListener('click', () => handleChoice(btn));
+    document.querySelectorAll('#q-choices .choice-wrap').forEach(wrap => {
+      wrap.querySelector('.choice-main').addEventListener('click', () => handleChoice(wrap));
+      const sayBtn = wrap.querySelector('.choice-say');
+      if (sayBtn) {
+        sayBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (wrap.classList.contains('dim')) return;
+          sfxPop();
+          let done = false;
+          playVoice(wrap.dataset.clip, wrap.dataset.v, true, () => { done = true; wrap.classList.remove('speaking'); });
+          if (!done) wrap.classList.add('speaking');
+        });
+      }
     });
 
     renderBar();
     playVoice(R.curClip, R.curText, false);
   }
 
-  function handleChoice(btn) {
-    if (R.solved || btn.classList.contains('dim')) return;
+  function disableChoiceWrap(wrap) {
+    wrap.classList.add('dim');
+    wrap.querySelectorAll('button').forEach(b => { b.disabled = true; });
+  }
+
+  function handleChoice(wrap) {
+    if (R.solved || wrap.classList.contains('dim')) return;
     const q = R.items[R.i];
-    const val = btn.dataset.v;
+    const val = wrap.dataset.v;
 
     if (val === q.answer) {
       R.solved = true;
@@ -1304,10 +1345,10 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
 
       R.results.push({ q, gotStar, tries: R.tries });
 
-      btn.classList.remove('hint-glow');
-      btn.classList.add('correct');
-      document.querySelectorAll('#q-choices .choice-btn').forEach(b => {
-        if (b !== btn) { b.classList.add('dim'); b.disabled = true; }
+      wrap.classList.remove('hint-glow', 'speaking');
+      wrap.classList.add('correct');
+      document.querySelectorAll('#q-choices .choice-wrap').forEach(w => {
+        if (w !== wrap) disableChoiceWrap(w);
       });
 
       const card = $('q-card');
@@ -1340,20 +1381,20 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       updateStreakPill();
       sfxClue();
 
-      btn.classList.add('dim', 'wrong-mark', 'shake');
-      btn.disabled = true;
-      setTimeout(() => btn.classList.remove('shake'), 360);
+      wrap.classList.remove('speaking');
+      wrap.classList.add('wrong-mark', 'shake');
+      disableChoiceWrap(wrap);
+      setTimeout(() => wrap.classList.remove('shake'), 360);
 
       if (R.clueLevel < 2) {
         revealNextClue(false);
       } else {
-        // After both clues are shown and another miss happens, highlight the right answer subtly so no one gets stuck
-        const remaining = [...document.querySelectorAll('#q-choices .choice-btn:not(.dim)')];
+        const remaining = [...document.querySelectorAll('#q-choices .choice-wrap:not(.dim)')];
         if (remaining.length <= 2) {
-          const rightBtn = remaining.find(b => b.dataset.v === q.answer);
-          if (rightBtn) rightBtn.classList.add('hint-glow');
+          const rightWrap = remaining.find(w => w.dataset.v === q.answer);
+          if (rightWrap) rightWrap.classList.add('hint-glow');
         }
-        toast('Read the clues closely and try again.');
+        toast('Read or listen to the clues closely and try again.');
       }
     }
   }
@@ -1406,34 +1447,24 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         ${R.results.map(x => `<span class="end-chip ${x.gotStar ? 'star' : 'clue'}">${x.gotStar ? '★' : ICONS.clue} ${escHtml(x.q.chip || x.q.answer)}</span>`).join('')}
       </div>
       <div class="end-actions">
-        <button class="btn-primary" id="btn-end-again">${ICONS.play}<span>${R.meta && R.meta.type === 'topic' ? `Replay ${escHtml(R.label)}` : (R.meta && R.meta.type === 'mix' && R.meta.n === 5 ? 'Another Quick 5' : 'Play Fresh Mix')}</span></button>
-        ${R.meta && R.meta.type !== 'mix' ? `<button class="btn-secondary" id="btn-end-mix">${ICONS.spark}<span>Mystery Mix</span></button>` : ''}
-        <button class="btn-secondary" id="btn-end-home">${ICONS.home}<span>Back to Topics</span></button>
+        <button class="btn-primary" id="btn-end-again">${ICONS.play}<span>${R.meta && R.meta.n === 5 ? 'Another Quick 5' : 'Play 10 More'}</span></button>
+        <button class="btn-secondary" id="btn-end-home">${ICONS.home}<span>Change Level</span></button>
       </div>
     `;
     $('btn-end-again').addEventListener('click', () => {
       sfxPop();
-      if (R.meta && R.meta.type === 'topic') {
-        const pool = shuffle(QUESTIONS.filter(q => q.theme === R.meta.tid));
-        startRound(pool, R.label, R.meta);
-      } else if (R.meta && R.meta.type === 'maps') {
-        startRound(shuffle(QUESTIONS.filter(q => q.media === 'map')), 'Map Explorer', { type: 'maps' });
-      } else if (R.meta && R.meta.type === 'retry') {
-        const retryPool = shuffle(QUESTIONS.filter(q => S.solved[q.id] && !S.solved[q.id].stars));
-        if (retryPool.length) startRound(retryPool.slice(0, 10), 'Rematch Clued', { type: 'retry' });
-        else startRound(pickMixQuestions(10), 'Mystery Mix', { type: 'mix', n: 10 });
-      } else {
-        const n = (R.meta && R.meta.n) || 10;
-        startRound(pickMixQuestions(n), n === 5 ? 'Quick 5 Mix' : 'Mystery Mix', { type: 'mix', n });
+      const lvlId = (R.meta && R.meta.lvlId) || getActiveLevelId();
+      const lvl = LEVEL_MAP[lvlId] || LEVEL_MAP.medium;
+      if (R.meta && R.meta.type === 'retry') {
+        const retryPool = shuffle(questionsForLevel(lvlId).filter(q => S.solved[q.id] && !S.solved[q.id].stars));
+        if (retryPool.length) {
+          startRound(retryPool.slice(0, 10), `${lvl.name} Practice`, { type: 'retry', lvlId });
+          return;
+        }
       }
+      const n = (R.meta && R.meta.n) || 10;
+      startRound(pickMixQuestions(n, lvlId), `${lvl.name} (${n === 5 ? 'Quick 5' : n})`, { type: 'mix', n, lvlId });
     });
-    const mixBtn = $('btn-end-mix');
-    if (mixBtn) {
-      mixBtn.addEventListener('click', () => {
-        sfxPop();
-        startRound(pickMixQuestions(10), 'Mystery Mix', { type: 'mix', n: 10 });
-      });
-    }
     $('btn-end-home').addEventListener('click', () => {
       sfxPop();
       renderHome();
@@ -1472,8 +1503,8 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
       const letIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(k);
       const idx = numIdx >= 0 ? numIdx : letIdx;
       if (idx >= 0) {
-        const btn = document.querySelector(`#q-choices .choice-btn[data-idx="${idx}"]`);
-        if (btn && !btn.disabled && !btn.classList.contains('dim')) handleChoice(btn);
+        const wrap = document.querySelector(`#q-choices .choice-wrap[data-idx="${idx}"]`);
+        if (wrap && !wrap.classList.contains('dim')) handleChoice(wrap);
       } else if (k === 'h') {
         revealNextClue(true);
       }
@@ -1484,8 +1515,16 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   let resetArmed = false;
   function syncSettingsUI() {
     $('seg-voice').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.voice));
+    $('seg-ans-audio').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === (S.settings.answerAudio !== false)));
     $('seg-sfx').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.sfx));
     $('seg-theme').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.val === (S.settings.theme || 'auto')));
+    const curLvl = LEVEL_MAP[getActiveLevelId()];
+    $('btn-cache-level').textContent = `Save ${curLvl.name}`;
+    $('set-prog-summary').textContent = LEVELS.map(l => {
+      const qs = questionsForLevel(l.id);
+      const done = qs.filter(q => S.solved[q.id]).length;
+      return `${l.name} ${done}/${qs.length}`;
+    }).join(' · ');
     resetArmed = false;
     $('btn-reset-progress').textContent = 'Reset Progress';
     $('btn-reset-progress').classList.remove('warn');
@@ -1502,6 +1541,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     S.settings.voice = b.dataset.val === 'on';
     save(); sfxPop(); updateVoiceButtons(); syncSettingsUI();
     if (!S.settings.voice) stopVoice();
+  });
+  $('seg-ans-audio').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    S.settings.answerAudio = b.dataset.val === 'on';
+    save(); sfxPop(); syncSettingsUI();
   });
   $('seg-sfx').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -1529,19 +1573,23 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     toast('Progress cleared.');
   });
 
-  $('btn-cache-offline').addEventListener('click', async () => {
-    const btn = $('btn-cache-offline');
+  async function downloadOffline(lvlFilter) {
+    const btnLvl = $('btn-cache-level');
+    const btnAll = $('btn-cache-all');
     const prog = $('cache-prog');
     if (!('caches' in window)) {
       toast('Offline storage is unavailable in this browser.');
       return;
     }
-    btn.disabled = true;
+    btnLvl.disabled = true;
+    btnAll.disabled = true;
     prog.hidden = false;
+    const subset = lvlFilter ? questionsForLevel(lvlFilter) : QUESTIONS;
     const urls = ['../map_world/countries_hi.json'];
-    QUESTIONS.forEach(q => {
+    subset.forEach(q => {
       if (q.media === 'photo' && q.img) urls.push(`${q.img}?v=${ASSET_V}`);
       urls.push(`audio/q_${q.id}.mp3?v=${ASSET_V}`, `audio/c1_${q.id}.mp3?v=${ASSET_V}`, `audio/c2_${q.id}.mp3?v=${ASSET_V}`, `audio/f_${q.id}.mp3?v=${ASSET_V}`);
+      q.opts.forEach((_, idx) => urls.push(`audio/o_${q.id}_${idx}.mp3?v=${ASSET_V}`));
     });
     const unique = [...new Set(urls)];
     let okCount = 0, failCount = 0;
@@ -1550,8 +1598,8 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         navigator.serviceWorker.ready.then(r => r.active && r.active.postMessage('warm')).catch(() => {});
       }
       const cache = await caches.open('lgk-static');
-      for (let i = 0; i < unique.length; i += 8) {
-        const batch = unique.slice(i, i + 8);
+      for (let i = 0; i < unique.length; i += 12) {
+        const batch = unique.slice(i, i + 12);
         await Promise.all(batch.map(async u => {
           try {
             const absUrl = new URL(u, location.href).href;
@@ -1563,8 +1611,9 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
         }));
         prog.textContent = `Saved ${okCount} of ${unique.length} files for offline play...`;
       }
+      const scopeName = lvlFilter ? LEVEL_MAP[lvlFilter].name : 'all levels';
       if (failCount === 0) {
-        prog.textContent = `All ${okCount} photos, voice clips, and map files saved offline.`;
+        prog.textContent = `Saved all ${okCount} files for ${scopeName}.`;
         toast('Ready for offline play.');
       } else {
         prog.textContent = `Saved ${okCount} of ${unique.length} files (${failCount} failed — check connection and retry).`;
@@ -1573,8 +1622,11 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
     } catch (e) {
       prog.textContent = 'Could not finish offline download. Check your connection and try again.';
     }
-    btn.disabled = false;
-  });
+    btnLvl.disabled = false;
+    btnAll.disabled = false;
+  }
+  $('btn-cache-level').addEventListener('click', () => downloadOffline(getActiveLevelId()));
+  $('btn-cache-all').addEventListener('click', () => downloadOffline(null));
 
   // Register root service worker and warm offline map tiles
   if ('serviceWorker' in navigator) {
