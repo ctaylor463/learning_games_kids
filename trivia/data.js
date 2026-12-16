@@ -404,8 +404,8 @@ window.WQ_DATA = (() => {
     {
       id: 'ani_penguin', level: 'medium', theme: 'animals', media: 'photo', img: 'img/penguin.jpg', cap: 'Emperor penguins with a chick on Antarctic sea ice', chip: 'Father penguin',
       q: 'In the freezing Antarctic winter, which parent balances the Emperor penguin\'s single egg on its feet for two months without eating?',
-      opts: ['The father penguin', 'The mother penguin', 'They swap turns every single day', 'An older brother penguin'],
-      answer: 'The father penguin',
+      opts: ['Father penguin', 'Mother penguin', 'Swap turns every day', 'Older brother penguin'],
+      answer: 'Father penguin',
       clue1: 'One parent treks far back to the open sea to hunt fish right after the egg is laid.',
       clue2: 'He tucks the egg under a warm belly flap on top of his feet while huddling against blizzards.',
       fact: 'Male Emperor penguins fast for over two months in temperatures below -40 degrees Fahrenheit, balancing the egg off the ice on top of their feet until the mother returns.'
@@ -413,8 +413,8 @@ window.WQ_DATA = (() => {
     {
       id: 'ani_narwhal', level: 'hard', theme: 'animals', media: 'photo', img: 'img/narwhal.jpg', cap: 'Arctic narwhal surfacing with its spiral tusk', chip: 'Giant spiral tooth',
       q: 'The Arctic narwhal looks like a unicorn of the sea. What is its long spiral tusk actually made of?',
-      opts: ['A giant spiral tooth growing through its lip', 'A hardened bone horn growing from its brow', 'A hollow breathing snorkel made of cartilage', 'A long spear-shaped nose bone from its skull'],
-      answer: 'A giant spiral tooth growing through its lip',
+      opts: ['Giant spiral tooth growing through its lip', 'Hardened bone horn growing from its brow', 'Hollow breathing snorkel made of cartilage', 'Long spear-shaped nose bone from its skull'],
+      answer: 'Giant spiral tooth growing through its lip',
       clue1: 'It is packed with millions of tiny nerve endings, just like something inside your own mouth when you bite into ice cream.',
       clue2: 'It is actually an overgrown left canine tooth that spirals up to 10 feet long.',
       fact: 'A narwhal\'s tusk is an inside-out spiral tooth packed with millions of nerve endings. Scientists think narwhals use it to sense water temperature, saltiness, and nearby fish.'
@@ -431,8 +431,8 @@ window.WQ_DATA = (() => {
     {
       id: 'ani_cheetah', level: 'medium', theme: 'animals', media: 'photo', img: 'img/cheetah.jpg', cap: 'Cheetah scanning the African savanna', chip: 'Absorb sun glare',
       q: 'Cheetahs are the fastest land animals on Earth. Why do they have dark black tear-stripe marks running down from their eyes?',
-      opts: ['To absorb bright sunlight glare while hunting', 'To warn hungry lions that they are venomous', 'To trap rainwater to drink in the dry desert', 'To help other cheetahs spot them in the dark'],
-      answer: 'To absorb bright sunlight glare while hunting',
+      opts: ['Absorb bright sunlight glare while hunting', 'Warn hungry lions that they are venomous', 'Trap rainwater to drink in the dry desert', 'Help other cheetahs spot them in the dark'],
+      answer: 'Absorb bright sunlight glare while hunting',
       clue1: 'Baseball and football players sometimes paint dark black strips right under their eyes for the exact same reason.',
       clue2: 'Unlike most big cats, cheetahs hunt in bright daytime sun and need clear vision.',
       fact: 'Those black tear marks soak up harsh daytime glare from the sun, working like natural anti-glare eye black so cheetahs can focus while sprinting up to 60 miles per hour.',
@@ -441,8 +441,8 @@ window.WQ_DATA = (() => {
     {
       id: 'ani_honeybee', level: 'medium', theme: 'animals', media: 'photo', img: 'img/honeybee.jpg', cap: 'Honeybee collecting golden pollen from a flower', chip: 'Waggle dance',
       q: 'When a scout honeybee finds a patch of great flowers, how does it tell the rest of the hive the exact direction and distance?',
-      opts: ['By performing a figure-eight "waggle dance"', 'By buzzing in rapid Morse-code wing clicks', 'By painting arrows on wax with yellow pollen', 'By flying back and tapping each bee\'s wings', 'By leaving glowing scent trails in the air'],
-      answer: 'By performing a figure-eight "waggle dance"',
+      opts: ['Performing a figure-eight "waggle dance"', 'Buzzing in rapid Morse-code wing clicks', 'Painting arrows on wax with yellow pollen', 'Flying back and tapping each bee\'s wings', 'Leaving glowing scent trails in the air'],
+      answer: 'Performing a figure-eight "waggle dance"',
       clue1: 'The scout moves across the vertical honeycomb inside the dark hive, angling its body relative to the sun.',
       clue2: 'Scientists named this famous bee signal after the shaking dance step it does in the middle.',
       fact: 'The angle of a bee\'s waggle dance shows the direction to the flowers compared to the sun, and the length of the waggle tells hive-mates how far away the flowers are.',
@@ -544,8 +544,8 @@ window.WQ_DATA = (() => {
     {
       id: 'nat_ring', level: 'medium', theme: 'nature', media: 'map', map: { lat: 24, lon: 134, zoom: 1.7, pin: [35.36, 138.73], pins: [[43.0, 144.0], [35.36, 138.73], [24.0, 121.5], [14.6, 121.0], [1.5, 127.4]], label: 'Pacific Ring of Fire' }, chip: 'Pacific Ocean',
       q: 'Around 75% of all active volcanoes on Earth sit in a giant horseshoe-shaped belt bordering which ocean?',
-      opts: ['The Pacific Ocean', 'The Atlantic Ocean', 'The Indian Ocean', 'The Arctic Ocean'],
-      answer: 'The Pacific Ocean',
+      opts: ['Pacific Ocean', 'Atlantic Ocean', 'Indian Ocean', 'Arctic Ocean'],
+      answer: 'Pacific Ocean',
       clue1: 'This volcanic horseshoe borders Japan, the Philippines, and Indonesia on one side, and stretches across to Alaska and South America on the other.',
       clue2: 'Scientists call this volcanic horseshoe the "Ring of Fire" — surrounding Earth\'s biggest ocean.',
       fact: 'The Pacific Ring of Fire traces the edges where the giant Pacific tectonic plate grinds and dives beneath neighboring plates, triggering most of Earth\'s volcanoes and earthquakes.'
@@ -592,8 +592,8 @@ window.WQ_DATA = (() => {
     {
       id: 'sci_jupiter', level: 'medium', theme: 'science', media: 'photo', img: 'img/jupiter.jpg', cap: 'Swirling clouds and Great Red Spot on Jupiter', darkFit: true, chip: 'Great Red Spot storm',
       q: 'What is the famous Great Red Spot on Jupiter, which is wide enough to swallow the entire planet Earth?',
-      opts: ['A giant hurricane-like storm', 'A towering erupting volcano', 'A deep red asteroid crater', 'A frozen sea of red methane'],
-      answer: 'A giant hurricane-like storm',
+      opts: ['Giant hurricane-like storm', 'Towering erupting volcano', 'Deep red asteroid crater', 'Frozen sea of red methane'],
+      answer: 'Giant hurricane-like storm',
       clue1: 'Jupiter is a gas giant with no solid rocky surface at all — only deep swirling layers of gas and clouds.',
       clue2: 'Astronomers with telescopes have watched this towering whirlwind spin for nearly 200 years.',
       fact: 'Jupiter\'s Great Red Spot is a colossal high-pressure storm with winds over 250 miles per hour. Because Jupiter has no solid land to slow storms down, it has raged for centuries.'
@@ -608,10 +608,10 @@ window.WQ_DATA = (() => {
       fact: 'Because the Space Station zips around Earth once every 90 minutes, astronauts cross from day to night 16 times every 24 hours — seeing 16 sunrises and 16 sunsets daily.'
     },
     {
-      id: 'sci_eclipse', level: 'medium', theme: 'science', media: 'photo', img: 'img/eclipse.jpg', cap: 'Total solar eclipse showing the Sun\'s glowing corona', darkFit: true, chip: 'The Moon',
+      id: 'sci_eclipse', level: 'medium', theme: 'science', media: 'photo', img: 'img/eclipse.jpg', cap: 'Total solar eclipse showing the Sun\'s glowing corona', darkFit: true, chip: 'Moon',
       q: 'What lines up directly between the Earth and the Sun to cause a total solar eclipse?',
-      opts: ['The Moon', 'Venus', 'Mars', 'Halley\'s Comet', 'A giant storm cloud'],
-      answer: 'The Moon',
+      opts: ['Moon', 'Venus', 'Mars', 'Halley\'s Comet', 'Giant storm cloud'],
+      answer: 'Moon',
       clue1: 'Even though the Sun is 400 times wider, this nearby neighbor happens to be about 400 times closer to Earth.',
       clue2: 'Its shadow sweeps across Earth in daylight, turning noon into twilight for a few minutes.',
       fact: 'A remarkable cosmic coincidence makes total solar eclipses possible: the Sun is roughly 400 times larger than the Moon, and also about 400 times farther away, so they look the same size in our sky.'
@@ -638,8 +638,8 @@ window.WQ_DATA = (() => {
     {
       id: 'sci_bones', level: 'medium', theme: 'science', media: 'svg', svg: 'skeleton', cap: 'Human skeletal system', chip: 'Newborn baby',
       q: 'Surprising human-body fact: who actually has more separate bones inside their skeleton?',
-      opts: ['A newborn baby', 'A full-grown adult', 'Both have the exact same number', 'A teenager has twice as many as a baby'],
-      answer: 'A newborn baby',
+      opts: ['Newborn baby', 'Full-grown adult', 'Exact same number', 'Teenager (twice as many)'],
+      answer: 'Newborn baby',
       clue1: 'As kids grow up, many smaller soft bones and cartilage pieces slowly join together into larger solid bones.',
       clue2: 'Adults end up with 206 bones because nearly 100 smaller bones fuse together as you grow.',
       fact: 'Newborn babies start with around 300 bones and cartilage pieces — including separate skull plates that help them grow — which fuse into 206 sturdy adult bones.'
@@ -658,8 +658,8 @@ window.WQ_DATA = (() => {
     {
       id: 'geo_amazon', level: 'medium', theme: 'geo', media: 'map', map: { lat: -10, lon: -60, zoom: 1.9, pin: [-3.1, -60.0], label: 'Amazon River, South America' },
       q: 'Look at this South American map pin. Which mighty river here carries more fresh water to the ocean than any other river on Earth?',
-      opts: ['The Amazon River', 'The Nile River', 'The Mississippi River', 'The Danube River', 'The Yangtze River'],
-      answer: 'The Amazon River',
+      opts: ['Amazon River', 'Nile River', 'Mississippi River', 'Danube River', 'Yangtze River'],
+      answer: 'Amazon River',
       clue1: 'It winds eastward from the Andes Mountains right through the world\'s largest tropical rainforest in Brazil.',
       clue2: 'It shares its name with a giant rainforest — and starts with the first letter of the alphabet.',
       fact: 'The Amazon discharges about one-fifth of all river water entering Earth\'s oceans. It is so wide in places during the rainy season that you cannot see the opposite bank.'
@@ -667,8 +667,8 @@ window.WQ_DATA = (() => {
     {
       id: 'geo_sahara', level: 'medium', theme: 'geo', media: 'map', map: { lat: 21, lon: 13, zoom: 2.0, pin: [23.4, 12.0], label: 'Sahara Desert, North Africa' },
       q: 'This pin marks Earth\'s largest hot desert, roughly the size of the entire United States. What is its name?',
-      opts: ['The Sahara Desert', 'The Gobi Desert', 'The Mojave Desert', 'The Atacama Desert'],
-      answer: 'The Sahara Desert',
+      opts: ['Sahara Desert', 'Gobi Desert', 'Mojave Desert', 'Atacama Desert'],
+      answer: 'Sahara Desert',
       clue1: 'It stretches across 11 countries in northern Africa from the Atlantic Ocean all the way to the Red Sea.',
       clue2: 'Its name comes from the Arabic word "sahra", which literally means "desert".',
       fact: 'The Sahara spans over 3.5 million square miles across North Africa. Scientists have found ancient rock paintings of hippos and giraffes proving parts of it were lush green grasslands 7,000 years ago.'
@@ -685,8 +685,8 @@ window.WQ_DATA = (() => {
     {
       id: 'geo_panama', level: 'hard', theme: 'geo', media: 'map', map: { lat: 10, lon: -80, zoom: 3.2, pin: [9.08, -79.68], label: 'Panama Canal' },
       q: 'Ships save an 8,000-mile voyage around the bottom of South America by sailing through a famous shortcut at this narrow strip of land. What is it called?',
-      opts: ['The Panama Canal', 'The Suez Canal', 'The Erie Canal', 'The Strait of Gibraltar'],
-      answer: 'The Panama Canal',
+      opts: ['Panama Canal', 'Suez Canal', 'Erie Canal', 'Strait of Gibraltar'],
+      answer: 'Panama Canal',
       clue1: 'Giant water elevators called locks lift cargo ships 85 feet up over Central America between the Atlantic and Pacific Oceans.',
       clue2: 'It is named after the narrow Central American country it cuts across.',
       fact: 'Opened in 1914, the 51-mile Panama Canal connects the Atlantic and Pacific Oceans. Huge locks fill with fresh lake water to lift ships up and over the central hills.'
@@ -712,17 +712,17 @@ window.WQ_DATA = (() => {
     {
       id: 'geo_everest', level: 'medium', theme: 'geo', media: 'photo', img: 'img/everest.jpg', cap: 'Mount Everest rising above the Himalayas',
       q: 'Mount Everest rises 29,032 feet above sea level, making it the tallest mountain above sea level on Earth. Which Asian mountain range is it part of?',
-      opts: ['The Himalayas', 'The Alps', 'The Andes', 'The Rocky Mountains', 'The Appalachians'],
-      answer: 'The Himalayas',
+      opts: ['Himalayas', 'Alps', 'Andes', 'Rocky Mountains', 'Appalachians'],
+      answer: 'Himalayas',
       clue1: 'This giant mountain wall stretches along the border between Nepal, Tibet, and India.',
       clue2: 'Its name comes from ancient Sanskrit words meaning "Home of Snow" — starting with H.',
       fact: 'Mount Everest sits in the Himalayas on the border of Nepal and Tibet. In Nepali it is called Sagarmatha, and in Tibetan it is called Chomolungma ("Goddess Mother of the World").'
     },
     {
-      id: 'geo_machu', level: 'medium', theme: 'geo', media: 'photo', img: 'img/machu_picchu.jpg', cap: 'Stone terraces of Machu Picchu high in Peru\'s Andes Mountains', chip: 'The Inca',
+      id: 'geo_machu', level: 'medium', theme: 'geo', media: 'photo', img: 'img/machu_picchu.jpg', cap: 'Stone terraces of Machu Picchu high in Peru\'s Andes Mountains', chip: 'Inca',
       q: 'High in the misty Andes Mountains of Peru, which ancient civilization built this famous stone city of Machu Picchu?',
-      opts: ['The Inca', 'The Maya', 'The Aztec', 'The Ancient Egyptians'],
-      answer: 'The Inca',
+      opts: ['Inca', 'Maya', 'Aztec', 'Ancient Egyptians'],
+      answer: 'Inca',
       clue1: 'Their empire stretched along the west coast of South America and used knotted strings called quipu to keep records.',
       clue2: 'They fitted giant stones together so tightly without mortar that not even a thin knife blade fits between them.',
       fact: 'Built by the Inca Empire in the 1400s, Machu Picchu sits nearly 8,000 feet high in the Peruvian Andes. Its interlocking stones were designed to wiggle slightly and survive earthquakes.'
@@ -750,8 +750,8 @@ window.WQ_DATA = (() => {
     {
       id: 'his_pyramids', level: 'medium', theme: 'history', media: 'photo', img: 'img/pyramids.jpg', cap: 'The Great Pyramid of Giza near Cairo, Egypt',
       q: 'Built over 4,500 years ago, the Great Pyramid of Giza is the ONLY one of the Seven Wonders of the Ancient World still standing. Which river flows near it?',
-      opts: ['The Nile River', 'The Amazon River', 'The Tigris River', 'The Thames River'],
-      answer: 'The Nile River',
+      opts: ['Nile River', 'Amazon River', 'Tigris River', 'Thames River'],
+      answer: 'Nile River',
       clue1: 'Ancient Egyptians floated massive limestone blocks on barges along this famous river flowing north through Egypt.',
       clue2: 'It is the longest river in Africa and starts with the letter N.',
       fact: 'The Great Pyramid was built for Pharaoh Khufu out of more than two million stone blocks. For over 3,800 years, it was the tallest human-made structure on Earth.'
@@ -804,8 +804,8 @@ window.WQ_DATA = (() => {
     {
       id: 'his_colosseum', level: 'medium', theme: 'history', media: 'photo', img: 'img/colosseum.jpg', cap: 'The Colosseum amphitheater in Rome, Italy', chip: 'Sunshade awning',
       q: 'Finished in 80 CE, the Roman Colosseum could seat over 50,000 spectators — and it even had a giant retractable canvas awning overhead. What was the awning for?',
-      opts: ['To shade the crowd from the hot Italian sun', 'To catch rainwater for indoor swimming races', 'To launch hot-air balloons above the stadium', 'To bounce echoes so speakers sounded louder'],
-      answer: 'To shade the crowd from the hot Italian sun',
+      opts: ['Shade the crowd from the hot Italian sun', 'Catch rainwater for indoor swimming races', 'Launch hot-air balloons above the stadium', 'Bounce echoes so speakers sounded louder'],
+      answer: 'Shade the crowd from the hot Italian sun',
       clue1: 'Roman sailors from the navy were specially stationed on the top rim to pull ropes and rigging across the open roof.',
       clue2: 'Sitting in an outdoor stadium in summer in Rome gets scorching hot without shade.',
       fact: 'Called the velarium, the Colosseum\'s huge retractable sunshade was operated by Roman navy sailors using ropes and masts. Beneath the arena floor was a maze of trapdoors and elevators for animals and scenery.'
@@ -813,17 +813,17 @@ window.WQ_DATA = (() => {
     {
       id: 'his_trex', level: 'hard', theme: 'history', media: 'photo', img: 'img/trex.jpg', cap: 'Fossilized skeleton of Tyrannosaurus rex', chip: 'Cretaceous Period',
       q: 'Many movies lump all dinosaurs together, but Tyrannosaurus rex actually lived during which prehistoric period — closer in time to humans than to Stegosaurus?',
-      opts: ['The Cretaceous Period', 'The Jurassic Period', 'The Ice Age', 'The Bronze Age'],
-      answer: 'The Cretaceous Period',
+      opts: ['Cretaceous Period', 'Jurassic Period', 'Ice Age', 'Bronze Age'],
+      answer: 'Cretaceous Period',
       clue1: 'Stegosaurus lived in the Jurassic Period and had already been extinct for over 80 million years before T. rex ever walked Earth.',
       clue2: 'This was the final age of non-bird dinosaurs, ending 66 million years ago with an asteroid impact — starting with C.',
       fact: 'Tyrannosaurus rex lived near the very end of the Cretaceous Period, about 68 to 66 million years ago. That means T. rex is closer in time to you today than it was to Stegosaurus.'
     },
     {
-      id: 'his_silkroad', level: 'medium', theme: 'history', media: 'map', map: { lat: 36, lon: 68, zoom: 1.4, pin: [39.65, 66.96], route: [[34.26, 108.94], [40.14, 94.66], [39.47, 75.99], [39.65, 66.96], [35.69, 51.39], [41.01, 28.98]], label: 'The Silk Road' }, chip: 'The Silk Road',
+      id: 'his_silkroad', level: 'medium', theme: 'history', media: 'map', map: { lat: 36, lon: 68, zoom: 1.4, pin: [39.65, 66.96], route: [[34.26, 108.94], [40.14, 94.66], [39.47, 75.99], [39.65, 66.96], [35.69, 51.39], [41.01, 28.98]], label: 'The Silk Road' }, chip: 'Silk Road',
       q: 'For over 1,500 years, camel caravans carried silk, spices, paper, and ideas across Asia between China and the Mediterranean. What were these famous trade routes called?',
-      opts: ['The Silk Road', 'The Oregon Trail', 'The Pony Express', 'The Spice Highway'],
-      answer: 'The Silk Road',
+      opts: ['Silk Road', 'Oregon Trail', 'Pony Express', 'Spice Highway'],
+      answer: 'Silk Road',
       clue1: 'Explorer Marco Polo famously wrote about traveling along branches of these Asian trade routes in the 1200s.',
       clue2: 'They were named after China\'s most prized luxury fabric, spun from the cocoons of tiny caterpillars.',
       fact: 'The Silk Road was a giant network of desert and mountain trails linking China, Central Asia, India, Persia, and Europe. Along with silk and spices, travelers shared paper, compasses, astronomy, and music.'
@@ -851,7 +851,7 @@ window.WQ_DATA = (() => {
     {
       id: 'art_wave', level: 'hard', theme: 'art', media: 'photo', img: 'img/great_wave.jpg', cap: 'The Great Wave off Kanagawa (c. 1831) by Katsushika Hokusai',
       q: 'In this famous Japanese woodblock print by Hokusai, a towering blue ocean wave rises over fishing boats. What famous landmark peeks out in the background?',
-      opts: ['Mount Fuji', 'Mount Everest', 'The Eiffel Tower', 'The Great Wall'],
+      opts: ['Mount Fuji', 'Mount Everest', 'Eiffel Tower', 'Great Wall'],
       answer: 'Mount Fuji',
       clue1: 'Look low near the center under the giant claw-like crest of foam for a snow-capped cone.',
       clue2: 'It is Japan\'s tallest and most iconic volcanic peak.',
@@ -860,8 +860,8 @@ window.WQ_DATA = (() => {
     {
       id: 'art_mona', level: 'medium', theme: 'art', media: 'photo', img: 'img/mona_lisa.jpg', cap: 'Mona Lisa (c. 1503–1519) by Leonardo da Vinci',
       q: 'Leonardo da Vinci painted the mysterious smile of the "Mona Lisa" over 500 years ago. Which world-famous museum in Paris displays it today?',
-      opts: ['The Louvre', 'The Smithsonian', 'The British Museum', 'The Prado'],
-      answer: 'The Louvre',
+      opts: ['Louvre', 'Smithsonian', 'British Museum', 'Prado'],
+      answer: 'Louvre',
       clue1: 'This enormous former royal palace in France has a famous glass pyramid right in its courtyard.',
       clue2: 'Its name starts with "The L..." and it is the most visited art museum on Earth.',
       fact: 'Leonardo da Vinci kept the Mona Lisa with him for years, adding ultra-thin layers of paint to blend soft shadows around her eyes and smile. Today millions of visitors see it behind bulletproof glass at the Louvre in Paris.'
@@ -885,10 +885,10 @@ window.WQ_DATA = (() => {
       fact: 'Construction on the Sagrada Família began in 1882 — taking longer than Egypt\'s Great Pyramid. Gaudí modeled its soaring interior columns after branching trees so stained-glass light feels like sunlight filtering through a forest.'
     },
     {
-      id: 'art_cello', level: 'medium', theme: 'art', media: 'photo', img: 'img/cello.jpg', cap: 'Wooden orchestral cello shown front and side', chip: 'The double bass',
+      id: 'art_cello', level: 'medium', theme: 'art', media: 'photo', img: 'img/cello.jpg', cap: 'Wooden orchestral cello shown front and side', chip: 'Double bass',
       q: 'This cello is much larger than a violin, so it plays deep notes — but one even bigger cousin in the string family plays the lowest notes of all. Which instrument is it?',
-      opts: ['The double bass', 'The concert harp', 'The viola', 'The acoustic guitar'],
-      answer: 'The double bass',
+      opts: ['Double bass', 'Concert harp', 'Viola', 'Acoustic guitar'],
+      answer: 'Double bass',
       clue1: 'In music physics, bigger instruments with longer, thicker strings vibrate more slowly and make lower pitches.',
       clue2: 'This giant instrument is so tall that musicians stand up or sit on a high stool to play it.',
       fact: 'The double bass stands over six feet tall and anchors both symphony orchestras and jazz bands with deep, booming notes. Longer strings vibrate more slowly, creating lower sounds.'
@@ -903,7 +903,7 @@ window.WQ_DATA = (() => {
       fact: 'The marimba is a pitched percussion instrument with roots in Africa and Central America. Hanging metal pipes under the rosewood bars amplify each note so it rings warmly.'
     },
     {
-      id: 'art_origami', level: 'medium', theme: 'art', media: 'photo', img: 'img/origami.jpg', cap: 'Paper cranes folded using Japanese origami', chip: 'A special wish',
+      id: 'art_origami', level: 'medium', theme: 'art', media: 'photo', img: 'img/origami.jpg', cap: 'Paper cranes folded using Japanese origami', chip: 'Special wish',
       q: 'The Japanese word "origami" comes from two words: "ori" (folding) and "kami" (paper). According to Japanese tradition, what happens if you fold 1,000 paper cranes?',
       opts: ['You are granted a special wish', 'You unlock a secret royal palace', 'It summons rain for the harvest', 'You earn the title of Grand Master'],
       answer: 'You are granted a special wish',
@@ -913,10 +913,10 @@ window.WQ_DATA = (() => {
       tryThis: 'Take a scrap sheet of paper and fold it in half diagonally to turn a rectangle into a clean square for origami.'
     },
     {
-      id: 'art_notes', level: 'medium', theme: 'art', media: 'svg', svg: 'music_staff', cap: 'The seven letter names of the Western musical alphabet', chip: 'The note A',
+      id: 'art_notes', level: 'medium', theme: 'art', media: 'svg', svg: 'music_staff', cap: 'The seven letter names of the Western musical alphabet', chip: 'Note A',
       q: 'In Western music, the musical alphabet uses seven letter names from A to G. What note comes immediately after G?',
-      opts: ['The note A', 'The note H', 'The note M', 'The note Z', 'A silent beat'],
-      answer: 'The note A',
+      opts: ['Note A', 'Note H', 'Note M', 'Note Z', 'Silent beat'],
+      answer: 'Note A',
       clue1: 'Look at a piano keyboard — the exact same pattern of white and black keys repeats over and over from left to right.',
       clue2: 'When you reach G, the cycle loops right back to the very first letter.',
       fact: 'Every time you step seven white piano keys up — from A to the next A — the sound wave vibrates exactly twice as fast. Musicians call that matching jump an octave.'
@@ -935,8 +935,8 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_palindrome', level: 'medium', theme: 'words', media: 'svg', svg: 'palindrome', cap: 'Words that read identically forward and backward',
       q: 'Words like "racecar", "level", and "kayak" spell the exact same thing forward and backward. What is the special name for a word like that?',
-      opts: ['A palindrome', 'A synonym', 'An acronym', 'A metaphor', 'A tongue-twister'],
-      answer: 'A palindrome',
+      opts: ['Palindrome', 'Synonym', 'Acronym', 'Metaphor', 'Tongue-twister'],
+      answer: 'Palindrome',
       clue1: 'Its name comes from ancient Greek words meaning "running back again".',
       clue2: 'Numbers like 12321 and whole sentences like "Taco cat" can be one too — and the word starts with P.',
       fact: 'Palindromes work with words, dates, and even whole phrases like "Never odd or even" and "Was it a car or a cat I saw?".',
@@ -952,19 +952,19 @@ window.WQ_DATA = (() => {
       fact: 'Roman numerals are still used on clock faces, Super Bowl titles, book chapters, and movie sequels. Putting X before L subtracts 10 from 50 to make 40.'
     },
     {
-      id: 'wrd_flamingos', level: 'medium', theme: 'words', media: 'photo', img: 'img/flamingo.jpg', cap: 'Greater flamingos wading in shallow water', chip: 'A flamboyance',
+      id: 'wrd_flamingos', level: 'medium', theme: 'words', media: 'photo', img: 'img/flamingo.jpg', cap: 'Greater flamingos wading in shallow water', chip: 'Flamboyance',
       q: 'English has wonderfully strange names for animal groups — a "pride" of lions, a "pod" of whales. What is a group of bright pink flamingos called?',
-      opts: ['A flamboyance', 'A kaleidoscope', 'A spectacle', 'A procession', 'A constellation'],
-      answer: 'A flamboyance',
+      opts: ['Flamboyance', 'Kaleidoscope', 'Spectacle', 'Procession', 'Constellation'],
+      answer: 'Flamboyance',
       clue1: 'It comes from a word meaning showy, bold, and brightly colorful — just like bright pink feathers.',
       clue2: 'It starts with the exact same "flam-" sound as "flamingo".',
       fact: 'A group of flamingos is called a flamboyance. Even cooler, baby flamingos are actually born grey and white — they only turn pink from natural pigments in the tiny shrimp and algae they eat.'
     },
     {
-      id: 'wrd_pangram', level: 'hard', theme: 'words', media: 'svg', svg: 'pangram', cap: 'A sentence containing all 26 letters of the alphabet', chip: 'A pangram',
+      id: 'wrd_pangram', level: 'hard', theme: 'words', media: 'svg', svg: 'pangram', cap: 'A sentence containing all 26 letters of the alphabet', chip: 'Pangram',
       q: '"The quick brown fox jumps over the lazy dog" uses every single letter of the English alphabet from A to Z. What do word lovers call a sentence like this?',
-      opts: ['A pangram', 'A haiku', 'A limerick', 'A riddle'],
-      answer: 'A pangram',
+      opts: ['Pangram', 'Haiku', 'Limerick', 'Riddle'],
+      answer: 'Pangram',
       clue1: 'In Greek, "pan" means "all" (just like in panorama or Pangaea) and "gram" means "letter or writing".',
       clue2: 'Put "all" + "letters" together — starting with P.',
       fact: 'Font designers and keyboard testers love pangrams because one short sentence shows off every single letter A through Z. Another fun one is "Sphinx of black quartz, judge my vow."'
@@ -999,8 +999,8 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_brunch', level: 'hard', theme: 'words', media: 'svg', svg: 'portmanteau', cap: 'Blending two words into one new word',
       q: 'Words like "brunch" (breakfast + lunch), "smog" (smoke + fog), and "spork" (spoon + fork) blend two words into one. What is this type of blended word called?',
-      opts: ['A portmanteau', 'An antonym', 'A homophone', 'A prefix'],
-      answer: 'A portmanteau',
+      opts: ['Portmanteau', 'Antonym', 'Homophone', 'Prefix'],
+      answer: 'Portmanteau',
       clue1: 'Lewis Carroll popularized this French word in "Through the Looking-Glass", comparing it to a suitcase with two halves packed into one.',
       clue2: 'Think of a fancy French suitcase word starting with "port-".',
       fact: 'In "Through the Looking-Glass", Humpty Dumpty explains that "slithy" packs "lithe" and "slimy" together like a two-sided portmanteau suitcase. Today we use portmanteaus all the time, like "podcast" and "motel".'
@@ -1017,8 +1017,8 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_anagram', level: 'medium', theme: 'words', media: 'svg', svg: 'anagram', cap: 'Rearranging all the exact same letters to form a new word',
       q: 'If you rearrange all the letters in "LISTEN", you get "SILENT" — and "EARTH" rearranges into "HEART". What do word-puzzle fans call a pair like this?',
-      opts: ['An anagram', 'A rhyme', 'A syllable', 'A compound word', 'A simile'],
-      answer: 'An anagram',
+      opts: ['Anagram', 'Rhyme', 'Syllable', 'Compound word', 'Simile'],
+      answer: 'Anagram',
       clue1: 'Every single letter gets reused exactly once, just shuffled into a brand-new order.',
       clue2: 'Its name ends in "-gram" (letter) and starts with "ana-".',
       fact: 'Anagrams shuffle the exact same letters into a brand-new word or phrase. Even "astronomer" rearranges neatly into "moon starer", and "dormitory" rearranges into "dirty room".'
@@ -1036,10 +1036,10 @@ window.WQ_DATA = (() => {
       fact: 'A giraffe uses its long neck and purple tongue to nibble tasty leaves from the very tops of thorny acacia trees.'
     },
     {
-      id: 'e_ani_elephant', level: 'easy', theme: 'animals', media: 'photo', img: 'img/elephant.jpg', cap: 'African elephant walking on a dirt trail', chip: 'Its trunk',
+      id: 'e_ani_elephant', level: 'easy', theme: 'animals', media: 'photo', img: 'img/elephant.jpg', cap: 'African elephant walking on a dirt trail', chip: 'Trunk',
       q: 'An elephant drinks water, picks up fruit, and gives itself dust baths. Which long body part does it use like a hand?',
-      opts: ['Its trunk', 'Its tail', 'Its tusk', 'Its ear'],
-      answer: 'Its trunk',
+      opts: ['Trunk', 'Tail', 'Tusk', 'Ear'],
+      answer: 'Trunk',
       clue1: 'It hangs right down from the front of the elephant\'s face and can also smell and trumpet loudly.',
       clue2: 'It is actually a super-long nose joined with its upper lip.',
       fact: 'An elephant\'s trunk has over 40,000 tiny muscles — strong enough to lift a heavy log yet gentle enough to pick up a single peanut.'
@@ -1065,8 +1065,8 @@ window.WQ_DATA = (() => {
     {
       id: 'e_ani_owl', level: 'easy', theme: 'animals', media: 'photo', img: 'img/owl.jpg', cap: 'Barn owl perched quietly at night', darkFit: true, chip: 'Nocturnal',
       q: 'This barn owl sleeps while the sun is bright, then wakes up to hunt. When do most owls stay awake?',
-      opts: ['At night', 'At noon', 'In winter only', 'On rainy mornings'],
-      answer: 'At night',
+      opts: ['Night', 'Noon', 'Winter only', 'Rainy mornings'],
+      answer: 'Night',
       clue1: 'Look at the dark sky behind this owl. It has huge eyes built for dim moonlight.',
       clue2: 'Animals that sleep all day and wake up under the stars are called nocturnal.',
       fact: 'Owls have soft, fringed feathers that let them swoop through the dark sky almost completely silently.',
@@ -1075,19 +1075,19 @@ window.WQ_DATA = (() => {
 
     // --- Easy: Earth & Nature (5) ---
     {
-      id: 'e_nat_butterfly', level: 'easy', theme: 'nature', media: 'photo', img: 'img/butterfly.jpg', cap: 'Orange and black monarch butterfly on a flower', chip: 'A caterpillar',
+      id: 'e_nat_butterfly', level: 'easy', theme: 'nature', media: 'photo', img: 'img/butterfly.jpg', cap: 'Orange and black monarch butterfly on a flower', chip: 'Caterpillar',
       q: 'Before this bright orange monarch butterfly grew wings and learned to fly, what crawling baby did it start out as?',
-      opts: ['A caterpillar', 'A tadpole', 'A puppy', 'A ladybug'],
-      answer: 'A caterpillar',
+      opts: ['Caterpillar', 'Tadpole', 'Puppy', 'Ladybug'],
+      answer: 'Caterpillar',
       clue1: 'It starts out wiggly and hungry, munching on green milkweed leaves before wrapping into a cozy chrysalis.',
       clue2: 'Its name starts with "cat-" and it crawls on lots of tiny feet.',
       fact: 'A monarch caterpillar grows huge on leaves, tucks inside a green chrysalis for about two weeks, and comes out as a winged butterfly.'
     },
     {
-      id: 'e_nat_frog', level: 'easy', theme: 'nature', media: 'photo', img: 'img/tree_frog.jpg', cap: 'Red-eyed tree frog resting on a green leaf', chip: 'A tadpole',
+      id: 'e_nat_frog', level: 'easy', theme: 'nature', media: 'photo', img: 'img/tree_frog.jpg', cap: 'Red-eyed tree frog resting on a green leaf', chip: 'Tadpole',
       q: 'Frogs hatch from tiny jelly-like eggs in ponds. What is a baby frog with a wiggly swimming tail called?',
-      opts: ['A tadpole', 'A kitten', 'A duckling', 'A worm'],
-      answer: 'A tadpole',
+      opts: ['Tadpole', 'Kitten', 'Duckling', 'Worm'],
+      answer: 'Tadpole',
       clue1: 'Before it grows hopping legs, it swims underwater using its tail just like a tiny fish.',
       clue2: 'It starts with the sound "tad-".',
       fact: 'As a tadpole grows, it first sprouts back legs, then front legs, and slowly shrinks its tail until it is ready to hop onto land as a frog.'
@@ -1104,8 +1104,8 @@ window.WQ_DATA = (() => {
     {
       id: 'e_nat_sunflower', level: 'easy', theme: 'nature', media: 'photo', img: 'img/sunflower.jpg', cap: 'Golden sunflower facing a bright blue sky', chip: 'Sunflower',
       q: 'This tall yellow flower turns its young face to follow the bright Sun across the sky all day. What is it called?',
-      opts: ['A sunflower', 'A rosebud', 'A daisy', 'A tulip'],
-      answer: 'A sunflower',
+      opts: ['Sunflower', 'Rosebud', 'Daisy', 'Tulip'],
+      answer: 'Sunflower',
       clue1: 'Its round head of bright golden petals looks just like the glowing star in our daytime sky.',
       clue2: 'Its name is simply "sun" plus "flower".',
       fact: 'What looks like one giant sunflower is actually thousands of tiny flowers packed tightly in the center, and each one can grow into a seed.'
@@ -1131,10 +1131,10 @@ window.WQ_DATA = (() => {
       fact: 'Saturn is made mostly of swirling gas, and its wide rings are built from billions of sparkling pieces of ice and rock.'
     },
     {
-      id: 'e_sci_moon', level: 'easy', theme: 'science', media: 'photo', img: 'img/full_moon.jpg', cap: 'Full Moon showing round dark plains and craters', darkFit: true, chip: 'The Moon',
+      id: 'e_sci_moon', level: 'easy', theme: 'science', media: 'photo', img: 'img/full_moon.jpg', cap: 'Full Moon showing round dark plains and craters', darkFit: true, chip: 'Moon',
       q: 'You can spot this glowing round ball covered in dusty gray craters shining in our night sky. What travels in a circle around Earth?',
-      opts: ['The Moon', 'The Sun', 'A comet', 'A star'],
-      answer: 'The Moon',
+      opts: ['Moon', 'Sun', 'Comet', 'Star'],
+      answer: 'Moon',
       clue1: 'Sometimes it looks like a full bright circle, and other nights it looks like a thin curved banana.',
       clue2: 'Astronauts flew rockets all the way there to leave footprints in its gray dust.',
       fact: 'The Moon does not make its own light — it shines bright in our night sky by reflecting sunlight like a giant dusty mirror.'
@@ -1225,19 +1225,19 @@ window.WQ_DATA = (() => {
       fact: 'Dinosaurs lived on Earth for over 160 million years. T. rex had teeth as long as bananas and tiny two-fingered arms.'
     },
     {
-      id: 'e_his_apollo', level: 'easy', theme: 'history', media: 'photo', img: 'img/apollo.jpg', cap: 'Astronaut wearing a bulky spacesuit on the Moon', darkFit: true, chip: 'To breathe air',
+      id: 'e_his_apollo', level: 'easy', theme: 'history', media: 'photo', img: 'img/apollo.jpg', cap: 'Astronaut wearing a bulky spacesuit on the Moon', darkFit: true, chip: 'Breathe air',
       q: 'This astronaut is walking on the Moon wearing a thick white spacesuit and shiny helmet. Why does an astronaut need to wear a spacesuit in space?',
-      opts: ['To bring air along', 'To swim in puddles', 'To hide from birds', 'To look very tall'],
-      answer: 'To bring air along',
+      opts: ['Bring air along', 'Swim in puddles', 'Hide from birds', 'Look very tall'],
+      answer: 'Bring air along',
       clue1: 'Unlike Earth, the Moon has no breeze, no clouds, and no sky full of air to breathe.',
       clue2: 'The big backpack carries fresh oxygen so the astronaut can breathe safely.',
       fact: 'A spacesuit works like a tiny personal spaceship — it gives astronauts air to breathe, water to drink, and keeps them safe from freezing cold and blazing heat.'
     },
     {
-      id: 'e_his_pyramids', level: 'easy', theme: 'history', media: 'photo', img: 'img/pyramids.jpg', cap: 'Giant stone Great Pyramid of Giza in Egypt', chip: 'A pyramid',
+      id: 'e_his_pyramids', level: 'easy', theme: 'history', media: 'photo', img: 'img/pyramids.jpg', cap: 'Giant stone Great Pyramid of Giza in Egypt', chip: 'Pyramid',
       q: 'Long ago in sunny Egypt, builders stacked millions of giant heavy stones into this huge pointed mountain. What is this shape called?',
-      opts: ['A pyramid', 'A circle', 'A pancake', 'A bridge'],
-      answer: 'A pyramid',
+      opts: ['Pyramid', 'Circle', 'Pancake', 'Bridge'],
+      answer: 'Pyramid',
       clue1: 'It has a flat square bottom and four triangle sides that meet at a sharp pointy top.',
       clue2: 'Its name starts with "pyra-" and it is one of the oldest buildings in the world.',
       fact: 'The Great Pyramid in Egypt was built over 4,500 years ago as a grand stone resting place for an ancient king called a pharaoh.'
@@ -1245,8 +1245,8 @@ window.WQ_DATA = (() => {
     {
       id: 'e_his_wright', level: 'easy', theme: 'history', media: 'photo', img: 'img/wright_flyer.jpg', cap: 'The Wright brothers first airplane flying in 1903', chip: 'First airplane',
       q: 'Over 100 years ago, two clever brothers built this wooden machine with fabric wings and took off from a sandy beach. What did they invent?',
-      opts: ['The first airplane', 'The first sailboat', 'The first bicycle', 'The first subway'],
-      answer: 'The first airplane',
+      opts: ['First airplane', 'First sailboat', 'First bicycle', 'First subway'],
+      answer: 'First airplane',
       clue1: 'Look at the two long flat wings gliding right up off the ground with a pilot lying flat inside.',
       clue2: 'Today much bigger ones carry people across whole oceans through the clouds.',
       fact: 'Orville and Wilbur Wright flew their first powered airplane in 1903. The very first hop stayed in the air for just 12 seconds.'
@@ -1310,10 +1310,10 @@ window.WQ_DATA = (() => {
 
     // --- Easy: Words & Logic (5) ---
     {
-      id: 'e_wrd_shapes', level: 'easy', theme: 'words', media: 'svg', svg: 'shapes_easy', cap: 'Triangle (3 sides), square (4 sides), and hexagon (6 sides)', chip: 'A hexagon',
+      id: 'e_wrd_shapes', level: 'easy', theme: 'words', media: 'svg', svg: 'shapes_easy', cap: 'Triangle (3 sides), square (4 sides), and hexagon (6 sides)', chip: 'Hexagon',
       q: 'A triangle has 3 sides and a square has 4 sides. What is the special name for a six-sided shape like a bee\'s honeycomb cell?',
-      opts: ['A hexagon', 'A circle', 'A triangle', 'A rectangle'],
-      answer: 'A hexagon',
+      opts: ['Hexagon', 'Circle', 'Triangle', 'Rectangle'],
+      answer: 'Hexagon',
       clue1: 'It has six straight edges and six corners all the way around.',
       clue2: 'Both "six" and this shape\'s name have the letter X inside them.',
       fact: 'Honeybees build their wax honeycombs out of hexagons because six-sided shapes fit together snugly with zero wasted gaps.'
@@ -1367,28 +1367,28 @@ window.WQ_DATA = (() => {
       fact: 'A giant panda eats up to 38 pounds of bamboo every single day — about as heavy as a five-year-old kid.'
     },
     {
-      id: 'e_ani_kangaroo', level: 'easy', theme: 'animals', media: 'photo', img: 'img/kangaroo.jpg', cap: 'Red kangaroo standing on dry ground in Australia', chip: 'A joey',
+      id: 'e_ani_kangaroo', level: 'easy', theme: 'animals', media: 'photo', img: 'img/kangaroo.jpg', cap: 'Red kangaroo standing on dry ground in Australia', chip: 'Joey',
       q: 'A mother kangaroo carries her tiny baby in a cozy pouch. What is the baby called?',
-      opts: ['A joey', 'A puppy', 'A calf', 'A chick'],
-      answer: 'A joey',
+      opts: ['Joey', 'Puppy', 'Calf', 'Chick'],
+      answer: 'Joey',
       clue1: 'When it is born, it is no bigger than a jellybean and climbs straight into the warm pouch.',
       clue2: 'It is a cute four-letter name starting with the letter J.',
       fact: 'Baby kangaroos are called joeys. They stay cozy inside their mother\'s pouch for around eight months before hopping around on their own.'
     },
     {
-      id: 'e_ani_dolphin', level: 'easy', theme: 'animals', media: 'photo', img: 'img/dolphin.jpg', cap: 'Bottlenose dolphin surfacing in ocean waves', chip: 'A blowhole for air',
+      id: 'e_ani_dolphin', level: 'easy', theme: 'animals', media: 'photo', img: 'img/dolphin.jpg', cap: 'Bottlenose dolphin surfacing in ocean waves', chip: 'Blowhole for air',
       q: 'Dolphins swim in the ocean like fish, yet they pop up to the top often. Why?',
-      opts: ['To breathe air', 'To find grass', 'To chase birds', 'To take a bath'],
-      answer: 'To breathe air',
+      opts: ['Breathe air', 'Find grass', 'Chase birds', 'Take a bath'],
+      answer: 'Breathe air',
       clue1: 'Dolphins are warm-blooded mammals like us, so they have lungs instead of fish gills.',
       clue2: 'They breathe fresh air through a tiny hole right on top of their head.',
       fact: 'A dolphin breathes through its blowhole — a special nostril on top of its head that snaps tightly shut whenever it dives underwater.'
     },
     {
-      id: 'e_nat_tornado', level: 'easy', theme: 'nature', media: 'photo', img: 'img/tornado.jpg', cap: 'Spinning funnel-shaped tornado touching the ground', chip: 'A tornado',
+      id: 'e_nat_tornado', level: 'easy', theme: 'nature', media: 'photo', img: 'img/tornado.jpg', cap: 'Spinning funnel-shaped tornado touching the ground', chip: 'Tornado',
       q: 'Look at this tall, fast-spinning cone of storm wind touching the ground. What is it called?',
-      opts: ['A tornado', 'A rainbow', 'A glacier', 'A blizzard'],
-      answer: 'A tornado',
+      opts: ['Tornado', 'Rainbow', 'Glacier', 'Blizzard'],
+      answer: 'Tornado',
       clue1: 'People also call it a twister because the wind spins wildly in a tight circle.',
       clue2: 'Its name starts with "tor-" and it drops down from big dark thunderclouds.',
       fact: 'Tornadoes are the fastest winds on Earth, spinning like giant funnels during powerful thunderstorms.'
@@ -1404,10 +1404,10 @@ window.WQ_DATA = (() => {
       tryThis: 'Next time you drink ice water, gently poke an ice cube down with a spoon and watch how much stays under the top.'
     },
     {
-      id: 'e_nat_canyon', level: 'easy', theme: 'nature', media: 'photo', img: 'img/grand_canyon.jpg', cap: 'Deep layered red cliffs of the Grand Canyon', chip: 'A flowing river',
+      id: 'e_nat_canyon', level: 'easy', theme: 'nature', media: 'photo', img: 'img/grand_canyon.jpg', cap: 'Deep layered red cliffs of the Grand Canyon', chip: 'Flowing river',
       q: 'The Grand Canyon is a mile-deep crack in the desert rock. What carved it over millions of years?',
-      opts: ['A flowing river', 'Giant diggers', 'Strong snowfall', 'Falling leaves'],
-      answer: 'A flowing river',
+      opts: ['Flowing river', 'Giant diggers', 'Strong snowfall', 'Falling leaves'],
+      answer: 'Flowing river',
       clue1: 'Look way down at the bottom of the canyon — rushing water still sparkles there today.',
       clue2: 'Moving water slowly carried away tiny grains of sand and rock day after day.',
       fact: 'The Colorado River carved the Grand Canyon over roughly five to six million years, slicing through colorful layers of ancient rock.'
@@ -1453,8 +1453,8 @@ window.WQ_DATA = (() => {
     {
       id: 'e_sci_popcorn', level: 'easy', theme: 'science', media: 'svg', svg: 'popcorn_heat', cap: 'Tiny drop of water inside a corn kernel turning into steam', chip: 'Tiny drop of water',
       q: 'What tiny thing hides inside every hard popcorn kernel and explodes when it gets hot?',
-      opts: ['A drop of water', 'A pinch of salt', 'A tiny spring', 'A bit of glue'],
-      answer: 'A drop of water',
+      opts: ['Drop of water', 'Pinch of salt', 'Tiny spring', 'Bit of glue'],
+      answer: 'Drop of water',
       clue1: 'When you heat it on a stove, it boils and turns into puffing steam.',
       clue2: 'The steam pushes so hard against the shell that the kernel flips inside out with a pop.',
       fact: 'Every popcorn kernel holds a microscopic drop of water. At around 356 degrees Fahrenheit, that water turns to steam and bursts the kernel into fluffy white foam.',
@@ -1535,10 +1535,10 @@ window.WQ_DATA = (() => {
       tryThis: 'Hum the lowest booming sound you can make, then slide your voice up to the highest squeaky sound.'
     },
     {
-      id: 'e_art_braille', level: 'easy', theme: 'art', media: 'photo', img: 'img/braille.jpg', cap: 'Fingertip reading raised Braille dots on a page', chip: 'With their fingers',
+      id: 'e_art_braille', level: 'easy', theme: 'art', media: 'photo', img: 'img/braille.jpg', cap: 'Fingertip reading raised Braille dots on a page', chip: 'Fingers',
       q: 'Braille uses tiny bumpy dots pressed into paper so blind people can read books. How do they read it?',
-      opts: ['With their fingers', 'With a flashlight', 'With their elbows', 'With a whistle'],
-      answer: 'With their fingers',
+      opts: ['Fingers', 'Flashlight', 'Elbows', 'Whistle'],
+      answer: 'Fingers',
       clue1: 'You can even feel these raised bumpy dots on elevator buttons when you close your eyes.',
       clue2: 'Instead of looking at ink, readers gently feel the patterns of raised bumps.',
       fact: 'Braille was invented by a clever boy named Louis Braille in France when he was only 15 years old. Every letter is made from a tiny grid of up to six raised dots.',
@@ -1554,7 +1554,7 @@ window.WQ_DATA = (() => {
       fact: 'Flamingos really are what they eat. Natural pigments in tiny brine shrimp slowly tint their feathers bright pink or coral.'
     },
     {
-      id: 'e_wrd_odd_bug', level: 'easy', theme: 'words', media: 'photo', img: 'img/sea_turtle.jpg', cap: 'Green sea turtle swimming in bright blue water', chip: 'An elephant',
+      id: 'e_wrd_odd_bug', level: 'easy', theme: 'words', media: 'photo', img: 'img/sea_turtle.jpg', cap: 'Green sea turtle swimming in bright blue water', chip: 'Elephant',
       q: 'Odd one out: three of these animals live in the ocean. Which one does NOT belong?',
       opts: ['Elephant', 'Sea turtle', 'Dolphin', 'Shark'],
       answer: 'Elephant',
@@ -1563,25 +1563,25 @@ window.WQ_DATA = (() => {
       fact: 'Green sea turtles spend almost their entire lives swimming in warm oceans, using their wide front flippers like underwater wings.'
     },
     {
-      id: 'e_wrd_moon', level: 'easy', theme: 'words', media: 'svg', svg: 'moon_phases', cap: 'Moon shapes from New Moon to Full Moon', chip: 'A crescent',
+      id: 'e_wrd_moon', level: 'easy', theme: 'words', media: 'svg', svg: 'moon_phases', cap: 'Moon shapes from New Moon to Full Moon', chip: 'Crescent',
       q: 'Sometimes the glowing Moon looks like a thin curved smile or a banana slice. What is that shape called?',
-      opts: ['A crescent', 'A square', 'A triangle', 'A cube'],
-      answer: 'A crescent',
+      opts: ['Crescent', 'Square', 'Triangle', 'Cube'],
+      answer: 'Crescent',
       clue1: 'Look at the second Moon in the picture — only a slim curved sliver is lit up.',
       clue2: 'The word starts with "cres-" and also gives its shape to a buttery croissant roll.',
       fact: 'The Moon does not really shrink or grow — as it circles Earth, we simply see more or less of the side lit up by the Sun.'
     },
     {
-      id: 'e_wrd_matter', level: 'easy', theme: 'words', media: 'svg', svg: 'states_matter', cap: 'Three states of matter: solid, liquid, and gas', chip: 'A liquid',
+      id: 'e_wrd_matter', level: 'easy', theme: 'words', media: 'svg', svg: 'states_matter', cap: 'Three states of matter: solid, liquid, and gas', chip: 'Liquid',
       q: 'An ice cube is a hard solid. When it melts into a splashy puddle you can pour, what is it?',
-      opts: ['A liquid', 'A rock', 'A cloud', 'A shadow'],
-      answer: 'A liquid',
+      opts: ['Liquid', 'Rock', 'Cloud', 'Shadow'],
+      answer: 'Liquid',
       clue1: 'Milk, orange juice, and rain are all in this pourable group.',
       clue2: 'The three states of matter are solid, gas, and one word starting with L.',
       fact: 'Water is special because we see it in all three states right in our kitchen: solid ice, liquid water, and invisible water-vapor gas.'
     },
     {
-      id: 'e_wrd_shark', level: 'easy', theme: 'words', media: 'photo', img: 'img/shark.jpg', cap: 'Reef sharks gliding through clear ocean water', chip: 'A new tooth grows',
+      id: 'e_wrd_shark', level: 'easy', theme: 'words', media: 'photo', img: 'img/shark.jpg', cap: 'Reef sharks gliding through clear ocean water', chip: 'New tooth grows',
       q: 'When a shark loses a sharp tooth while biting its dinner, what happens next?',
       opts: ['A new one grows', 'It drinks soup', 'It gets a cap', 'It stops eating'],
       answer: 'A new one grows',
@@ -1613,17 +1613,17 @@ window.WQ_DATA = (() => {
     {
       id: 'm_nat_iceberg', level: 'medium', theme: 'nature', media: 'photo', img: 'img/glacier.jpg', cap: 'Iceberg showing the huge submerged mass beneath the surface', chip: 'About 90% underwater',
       q: 'When sailors spot a giant iceberg floating in the ocean, roughly how much of it is actually hidden UNDERWATER?',
-      opts: ['About 90%', 'About 10%', 'About 30%', 'About 50%'],
-      answer: 'About 90%',
+      opts: ['90%', '10%', '30%', '50%'],
+      answer: '90%',
       clue1: 'Pure ice is only a tiny bit less dense than salty seawater, so almost all of it sinks just below the surface.',
       clue2: 'That is why people say "just the tip of the iceberg" — only about one-tenth sticks up into the air.',
       fact: 'Roughly 90% of a floating iceberg hides beneath the waves because freshwater ice has about 90% the density of cold salty seawater.'
     },
     {
-      id: 'm_nat_canyon', level: 'medium', theme: 'nature', media: 'photo', img: 'img/grand_canyon.jpg', cap: 'Horizontal rock layers exposed along Grand Canyon cliffs', chip: 'At the very bottom',
+      id: 'm_nat_canyon', level: 'medium', theme: 'nature', media: 'photo', img: 'img/grand_canyon.jpg', cap: 'Horizontal rock layers exposed along Grand Canyon cliffs', chip: 'Bottom',
       q: 'The Grand Canyon\'s colorful cliffs look like a giant layered cake of rock. Where do geologists find the OLDEST rock layers?',
-      opts: ['At the very bottom', 'Right across the top', 'Only in the middle', 'Scattered at random'],
-      answer: 'At the very bottom',
+      opts: ['Bottom', 'Top', 'Middle', 'Random spots'],
+      answer: 'Bottom',
       clue1: 'Think about stacking pancakes on a plate or piling dirty laundry in a basket over a week.',
       clue2: 'The first layer laid down stays underneath every newer layer piled on top of it.',
       fact: 'The rocks at the top rim of the Grand Canyon are about 270 million years old, while the dark rocks down along the river at the bottom are nearly 2 billion years old.'
@@ -1638,7 +1638,7 @@ window.WQ_DATA = (() => {
       fact: 'Galileo predicted this over 380 years earlier, and astronaut David Scott proved it on live TV in 1971: without air resistance, a hammer and a falcon feather hit the Moon\'s dust at the exact same instant.'
     },
     {
-      id: 'm_sci_illusion', level: 'medium', theme: 'science', media: 'svg', svg: 'ebbinghaus', cap: 'Ebbinghaus optical illusion: both orange circles are identical', chip: 'The exact same size',
+      id: 'm_sci_illusion', level: 'medium', theme: 'science', media: 'svg', svg: 'ebbinghaus', cap: 'Ebbinghaus optical illusion: both orange circles are identical', chip: 'Exact same size',
       q: 'Look closely at the two bright orange circles in this picture. How do their actual sizes compare?',
       opts: ['They are the exact same size', 'The right one is much bigger', 'The left one is slightly bigger', 'The right one is twice as wide'],
       answer: 'They are the exact same size',
@@ -1657,10 +1657,10 @@ window.WQ_DATA = (() => {
       fact: 'The Maya were brilliant astronomers. On the spring and autumn equinoxes, sunlight casts a triangle shadow along El Castillo\'s staircase that looks like a giant feathered serpent slithering down.'
     },
     {
-      id: 'm_his_braille', level: 'medium', theme: 'history', media: 'photo', img: 'img/braille.jpg', cap: 'Raised Braille dot cells read by fingertips', chip: 'A 15-year-old boy',
+      id: 'm_his_braille', level: 'medium', theme: 'history', media: 'photo', img: 'img/braille.jpg', cap: 'Raised Braille dot cells read by fingertips', chip: '15-year-old boy',
       q: 'The Braille raised-dot alphabet lets millions of blind people read books and music. Who invented it in France in 1824?',
-      opts: ['A 15-year-old student', 'A famous French king', 'A ship\'s mapmaker', 'A retired clockmaker'],
-      answer: 'A 15-year-old student',
+      opts: ['15-year-old student', 'Famous French king', 'Ship\'s mapmaker', 'Retired clockmaker'],
+      answer: '15-year-old student',
       clue1: 'He lost his sight in a childhood accident and was inspired by a bumpy "night writing" code used by soldiers.',
       clue2: 'His name was Louis Braille — and he was still a teenager at the Royal Institute for Blind Youth.',
       fact: 'Louis Braille simplified a bulky 12-dot military code into a neat 6-dot rectangle at age 15 so a single fingertip could feel an entire letter in one quick touch.'
@@ -1668,8 +1668,8 @@ window.WQ_DATA = (() => {
     {
       id: 'm_art_balloon', level: 'medium', theme: 'art', media: 'photo', img: 'img/hot_air_balloon.jpg', cap: 'Colorful hot-air balloon drifting through the sky', chip: 'Sheep, duck, rooster',
       q: 'In 1783 in France, before any human dared ride in the first hot-air balloon, King Louis XVI watched three surprise passengers go up first. Who were they?',
-      opts: ['A sheep, a duck, and a rooster', 'A cat, a dog, and a goldfish', 'A horse, a pig, and a pigeon', 'A fox, a rabbit, and a frog'],
-      answer: 'A sheep, a duck, and a rooster',
+      opts: ['Sheep, duck, and rooster', 'Cat, dog, and goldfish', 'Horse, pig, and pigeon', 'Fox, rabbit, and frog'],
+      answer: 'Sheep, duck, and rooster',
       clue1: 'They were three ordinary barnyard animals chosen to test whether living creatures could breathe high up in the sky.',
       clue2: 'One flew naturally (duck), one crowed on the ground (rooster), and one was a woolly mammal (sheep).',
       fact: 'Built by the Montgolfier brothers, the 1783 balloon carried a sheep, a duck, and a rooster nearly two miles across the sky — and all three landed safely without a scratch.'
@@ -1705,10 +1705,10 @@ window.WQ_DATA = (() => {
       fact: 'Sea turtles can detect both the angle and strength of Earth\'s magnetic field, allowing them to remember the magnetic signature of their home beach decades after hatching.'
     },
     {
-      id: 'h_ani_panda', level: 'hard', theme: 'animals', media: 'photo', img: 'img/panda.jpg', cap: 'Giant panda walking through lush forest', chip: 'A wrist bone thumb',
+      id: 'h_ani_panda', level: 'hard', theme: 'animals', media: 'photo', img: 'img/panda.jpg', cap: 'Giant panda walking through lush forest', chip: 'Wrist bone thumb',
       q: 'Giant pandas belong to the bear family and have five regular clawed fingers, yet they grip slippery bamboo stalks tightly with a clever sixth "thumb". What is it really?',
-      opts: ['An enlarged wrist bone', 'A hardened clump of fur', 'An extra curved toenail', 'A stiff flap of tongue'],
-      answer: 'An enlarged wrist bone',
+      opts: ['Enlarged wrist bone', 'Hardened clump of fur', 'Extra curved toenail', 'Stiff flap of tongue'],
+      answer: 'Enlarged wrist bone',
       clue1: 'True primates like humans have an opposable finger bone; pandas repurposed a tiny bone right at the base of the hand.',
       clue2: 'Scientists call this radial sesamoid bone a "pseudo-thumb" because it acts just like a thumb without being a finger.',
       fact: 'A giant panda\'s "false thumb" is an enlarged wrist bone that presses against its paw pad so it can peel bamboo shoots neatly while sitting.'
@@ -1734,8 +1734,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_nat_tornado', level: 'hard', theme: 'nature', media: 'photo', img: 'img/tornado.jpg', cap: 'Tornado funnel descending from a supercell thunderstorm', chip: 'Enhanced Fujita scale',
       q: 'Earthquakes are measured by magnitude and hurricanes by Categories 1 to 5. What scale ranks tornado damage from EF0 up to EF5?',
-      opts: ['The Enhanced Fujita scale', 'The Mohs hardness scale', 'The Beaufort wind scale', 'The Richter shock scale', 'The Kelvin heat scale'],
-      answer: 'The Enhanced Fujita scale',
+      opts: ['Enhanced Fujita scale', 'Mohs hardness scale', 'Beaufort wind scale', 'Richter shock scale', 'Kelvin heat scale'],
+      answer: 'Enhanced Fujita scale',
       clue1: 'It was created by Japanese-American storm scientist Ted Fujita in 1971 and updated in 2007.',
       clue2: 'Its initials "EF" stand right at the front of the name.',
       fact: 'Because tornadoes are too fierce and short-lived to stick wind gauges inside every funnel, meteorologists rate them from EF0 to EF5 by inspecting the damage left behind.'
@@ -1770,8 +1770,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_sci_stapes', level: 'hard', theme: 'science', media: 'svg', svg: 'skeleton', cap: 'Human skeleton containing 206 bones', chip: 'Inside your ear',
       q: 'Your longest bone (the femur) is in your thigh. Where in your body do you find the tiniest bone — the stapes, no bigger than a grain of rice?',
-      opts: ['Inside your middle ear', 'At the tip of your pinky', 'Inside your big left toe', 'Right behind your kneecap', 'Underneath your front tooth'],
-      answer: 'Inside your middle ear',
+      opts: ['Middle ear', 'Tip of pinky finger', 'Big left toe', 'Behind the kneecap', 'Under a front tooth'],
+      answer: 'Middle ear',
       clue1: 'It works alongside two other tiny bones — the hammer and anvil — to pass delicate vibrations inward.',
       clue2: 'Without this rice-sized bone, your brain could not pick up spoken words or music.',
       fact: 'Shaped like a tiny horse-riding stirrup, the stapes is only about 3 millimeters long. It is one of the very few bones already full-grown at the size it will be as an adult.'
@@ -1795,10 +1795,10 @@ window.WQ_DATA = (() => {
       fact: 'This effect is called Rayleigh scattering. At sunset, sunlight travels through far more atmosphere, scattering away the blue light and leaving dramatic reds and oranges behind.'
     },
     {
-      id: 'h_geo_deadsea', level: 'hard', theme: 'geo', media: 'map', map: { lat: 31.5, lon: 35.5, zoom: 5.0, pin: [31.5, 35.5], label: 'The Dead Sea' }, chip: 'The Dead Sea',
+      id: 'h_geo_deadsea', level: 'hard', theme: 'geo', media: 'map', map: { lat: 31.5, lon: 35.5, zoom: 5.0, pin: [31.5, 35.5], label: 'The Dead Sea' }, chip: 'Dead Sea',
       q: 'Sitting over 1,400 feet below sea level between Jordan and Israel, this lake is nearly ten times saltier than the ocean — so swimmers bob like corks. What is it?',
-      opts: ['The Dead Sea', 'The Red Sea', 'The Caspian Sea', 'The Black Sea', 'The Aral Sea'],
-      answer: 'The Dead Sea',
+      opts: ['Dead Sea', 'Red Sea', 'Caspian Sea', 'Black Sea', 'Aral Sea'],
+      answer: 'Dead Sea',
       clue1: 'Its water is so extraordinarily salty that almost no fish or water plants can survive inside it — giving it its dramatic name.',
       clue2: 'The Jordan River flows into it, and because it has no outlet, desert heat evaporates the water and leaves the salt behind.',
       fact: 'Its shore is the lowest land elevation on Earth. Because salty water is much denser than fresh water, you can float effortlessly on your back and read a book without sinking.'
@@ -1815,8 +1815,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_his_aqueduct', level: 'hard', theme: 'history', media: 'photo', img: 'img/roman_aqueduct.jpg', cap: 'Pont du Gard, a three-tier Roman stone aqueduct in southern France', chip: 'Gentle downhill gravity',
       q: 'Two thousand years ago, ancient Roman engineers built towering stone aqueducts like the Pont du Gard to carry fresh spring water miles into cities. What moved the water with zero electric pumps?',
-      opts: ['A tiny downhill gravity slope', 'Giant wooden paddle wheels', 'Teams of horses pulling buckets', 'Sails catching valley breezes'],
-      answer: 'A tiny downhill gravity slope',
+      opts: ['Tiny downhill gravity slope', 'Giant wooden paddle wheels', 'Teams of horses pulling buckets', 'Sails catching valley breezes'],
+      answer: 'Tiny downhill gravity slope',
       clue1: 'The entire channel tilted downward by only a few inches per mile — like the gentlest waterslide imaginable.',
       clue2: 'Too flat and the water would sit still; too steep and it would burst through the stone channels.',
       fact: 'Roman surveyors used weighted plumb lines and water-leveling tools to build the 31-mile Nîmes aqueduct dropping only about 40 feet across its entire length — powered purely by gravity.'
@@ -1833,8 +1833,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_his_cacao', level: 'hard', theme: 'history', media: 'photo', img: 'img/cacao.jpg', cap: 'Cacao pods harvested in the tropics', chip: 'Spicy bitter drink',
       q: 'Long before sweet milk chocolate bars existed, how did the ancient Maya and Aztec people enjoy cacao beans?',
-      opts: ['As a frothy spicy bitter drink', 'Baked inside frosted sugar cakes', 'Frozen into creamy ice pops', 'Spread as jam on wheat toast'],
-      answer: 'As a frothy spicy bitter drink',
+      opts: ['Frothy spicy bitter drink', 'Baked inside frosted sugar cakes', 'Frozen into creamy ice pops', 'Spread as jam on wheat toast'],
+      answer: 'Frothy spicy bitter drink',
       clue1: 'They had no refined cane sugar or dairy cows — instead they mixed roasted cacao with chili peppers, vanilla, and cornmeal.',
       clue2: 'Aztec rulers valued cacao beans so highly they even used whole beans as everyday money.',
       fact: 'The Aztec word "xocolatl" (bitter water) gave us the word chocolate. Only after Spanish ships brought cacao to Europe in the 1500s did people begin adding sugar and later milk.'
@@ -1842,7 +1842,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_art_lascaux', level: 'hard', theme: 'art', media: 'photo', img: 'img/lascaux_cave.jpg', cap: 'Paleolithic horse and bull paintings at Lascaux, France', chip: 'Four teenage boys',
       q: 'In 1940, the famous 17,000-year-old cave paintings at Lascaux, France were discovered completely by accident — by whom?',
-      opts: ['Four teenagers and their dog', 'A team of museum divers', 'An airplane pilot landing nearby', 'A famous French painter'],
+      opts: ['Four teenagers and their dog', 'Team of museum divers', 'Airplane pilot landing nearby', 'Famous French painter'],
       answer: 'Four teenagers and their dog',
       clue1: 'Their dog Robot sniffed out a narrow hole left by an uprooted pine tree while exploring the woods.',
       clue2: 'Squeezing down the shaft with a lantern, they stumbled into a hidden gallery of Ice Age bulls and horses.',
@@ -1895,7 +1895,7 @@ window.WQ_DATA = (() => {
       tryThis: 'Clap once in a tiled bathroom and once in a bedroom with a bed and rug. Notice how much sharper the bounce sounds off hard tile.'
     },
     {
-      id: 'h_wrd_odd_fruit', level: 'hard', theme: 'words', media: 'svg', svg: 'odd_fruit', cap: 'Botanical fruit vs. root vegetable comparison', chip: 'A carrot (it is a root)',
+      id: 'h_wrd_odd_fruit', level: 'hard', theme: 'words', media: 'svg', svg: 'odd_fruit', cap: 'Botanical fruit vs. root vegetable comparison', chip: 'Carrot (root)',
       q: 'Botanical odd one out: scientists define a "fruit" as the seed-carrying part that grows from a flower. Which of these is NOT a fruit to a botanist?',
       opts: ['Carrot', 'Tomato', 'Cucumber', 'Pumpkin', 'Bell pepper'],
       answer: 'Carrot',
@@ -1926,8 +1926,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_ani_giraffe', level: 'hard', theme: 'animals', media: 'photo', img: 'img/giraffe.jpg', cap: 'Giraffe with its towering neck on the savanna', chip: 'Seven neck bones',
       q: 'A giraffe\'s neck can measure over six feet long. How many neck bones (vertebrae) does a giraffe have compared to a human?',
-      opts: ['The exact same: seven', 'About four times as many', 'Around fifty small bones', 'One single flexible bone'],
-      answer: 'The exact same: seven',
+      opts: ['Exact same: seven', 'Four times as many', 'Fifty small bones', 'One single flexible bone'],
+      answer: 'Exact same: seven',
       clue1: 'Almost every mammal on Earth — from tiny mice to whales — shares the exact same blueprint for neck bone count.',
       clue2: 'Instead of adding extra bones, each giraffe neck vertebra simply grows over 10 inches tall.',
       fact: 'Both humans and giraffes have exactly seven neck vertebrae. Each bone in a giraffe\'s neck is simply stretched to roughly the length of a dinner plate.',
@@ -1936,7 +1936,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_nat_lightning', level: 'hard', theme: 'nature', media: 'photo', img: 'img/lightning.jpg', cap: 'Bright lightning bolts flashing across a storm sky', chip: 'Five times hotter',
       q: 'A bolt of lightning heats the narrow channel of air around it to around 50,000 degrees Fahrenheit. How does that compare to the surface of the Sun?',
-      opts: ['Roughly five times hotter', 'About half as hot', 'Nearly the exact same', 'Ten times cooler'],
+      opts: ['Roughly five times hotter', 'Half as hot', 'Nearly the exact same', 'Ten times cooler'],
       answer: 'Roughly five times hotter',
       clue1: 'The glowing visible surface of the Sun sits around 10,000 degrees Fahrenheit — much cooler than the Sun\'s core.',
       clue2: 'Divide 50,000 degrees by 10,000 degrees to compare them.',
@@ -1979,10 +1979,10 @@ window.WQ_DATA = (() => {
       fact: 'Because Madagascar has been isolated for roughly 88 million years, about 90% of its native wildlife — including over 100 species of lemurs — is found nowhere else on Earth.'
     },
     {
-      id: 'h_geo_suez', level: 'hard', theme: 'geo', media: 'map', map: { lat: 29.8, lon: 32.5, zoom: 3.9, pin: [30.45, 32.35], label: 'Suez Canal, Egypt' }, chip: 'The Suez Canal',
+      id: 'h_geo_suez', level: 'hard', theme: 'geo', media: 'map', map: { lat: 29.8, lon: 32.5, zoom: 3.9, pin: [30.45, 32.35], label: 'Suez Canal, Egypt' }, chip: 'Suez Canal',
       q: 'This artificial waterway in Egypt lets ships sail straight between the Mediterranean Sea and the Red Sea without circling all of Africa. What is it called?',
-      opts: ['The Suez Canal', 'The Panama Canal', 'The Strait of Hormuz', 'The Grand Canal'],
-      answer: 'The Suez Canal',
+      opts: ['Suez Canal', 'Panama Canal', 'Strait of Hormuz', 'Grand Canal'],
+      answer: 'Suez Canal',
       clue1: 'Unlike the Panama Canal, both seas sit at nearly the same height, so ships glide straight through without locks.',
       clue2: 'Opened in 1869, it separates mainland Egypt from the Sinai Peninsula and starts with S.',
       fact: 'Roughly 12% of global seaborne trade passes through the 120-mile Suez Canal each year, shaving thousands of miles off voyages between Europe and Asia.'
@@ -1990,7 +1990,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_his_stonehenge', level: 'hard', theme: 'history', media: 'photo', img: 'img/stonehenge.jpg', cap: 'Prehistoric stone ring of Stonehenge in England', chip: 'Summer solstice',
       q: 'Built in southern England over 4,000 years ago, the giant stones of Stonehenge are carefully lined up with what yearly sky event?',
-      opts: ['Sunrise on the summer solstice', 'A total eclipse of planet Mars', 'The annual appearance of snow', 'The full moon of every October'],
+      opts: ['Sunrise on the summer solstice', 'Total eclipse of Mars', 'Annual appearance of snow', 'Full moon of October'],
       answer: 'Sunrise on the summer solstice',
       clue1: 'Stand inside the stone circle on the longest day of the year in June and look straight down the main entrance avenue.',
       clue2: 'The Heel Stone lines up directly with the rising Sun on June 21 — the solstice.',
@@ -1999,8 +1999,8 @@ window.WQ_DATA = (() => {
     {
       id: 'h_his_taj', level: 'hard', theme: 'history', media: 'photo', img: 'img/taj_mahal.jpg', cap: 'White marble Taj Mahal and reflecting pool in Agra, India', chip: 'Mughal marble tomb',
       q: 'Completed in Agra, India in the mid-1600s out of gleaming white marble, why did Mughal Emperor Shah Jahan build the Taj Mahal?',
-      opts: ['As a tomb for his beloved wife', 'As a giant fort guarding a river', 'As an observatory for tracking stars', 'As a university for royal scholars'],
-      answer: 'As a tomb for his beloved wife',
+      opts: ['Tomb for his beloved wife', 'Giant fort guarding a river', 'Observatory for tracking stars', 'University for royal scholars'],
+      answer: 'Tomb for his beloved wife',
       clue1: 'Although it looks like a glowing palace, it was built to honor Empress Mumtaz Mahal after she died in 1631.',
       clue2: 'A grand monument built as a resting place is called a mausoleum or tomb.',
       fact: 'Over 20,000 artisans spent roughly two decades crafting the Taj Mahal from white Makrana marble inlaid with semiprecious stones like jade, jasper, and lapis lazuli.'
@@ -2064,8 +2064,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_tortoise', level: 'extra', theme: 'animals', media: 'photo', img: 'img/tortoise.jpg', cap: 'Galapagos giant tortoise', chip: 'Shell shape',
       q: 'When Charles Darwin visited the Galápagos Islands in 1835, he learned locals could tell which exact island a giant tortoise came from just by looking at what?',
-      opts: ['The shape of its shell', 'The color of its claws', 'The number of its toes', 'The length of its tail'],
-      answer: 'The shape of its shell',
+      opts: ['Shape of its shell', 'Color of its claws', 'Number of its toes', 'Length of its tail'],
+      answer: 'Shape of its shell',
       clue1: 'On lush islands, tortoises grazed low grass; on dry islands, they had to stretch their necks up to reach tall cactus pads.',
       clue2: 'Some evolved low round domes while dry-island tortoises evolved a raised "saddleback" opening at the front.',
       fact: 'Comparing dome-shaped and saddleback Galápagos tortoises — alongside differently beaked finches — helped inspire Darwin\'s theory of evolution by natural selection.'
@@ -2082,8 +2082,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_octopus', level: 'extra', theme: 'animals', media: 'photo', img: 'img/octopus.jpg', cap: 'Octopus with decentralized nervous system', chip: 'Inside its arms',
       q: 'An octopus has roughly 500 million neurons — similar to a dog. Where are about two-thirds of those neurons actually located?',
-      opts: ['Inside its eight arms', 'Packed behind its eyes', 'Ringed around its beak', 'Lining its skin mantle'],
-      answer: 'Inside its eight arms',
+      opts: ['Eight arms', 'Packed behind its eyes', 'Ringed around its beak', 'Lining its skin mantle'],
+      answer: 'Eight arms',
       clue1: 'The central brain sends broad goals like "explore that crevice", while individual limbs solve the fine details themselves.',
       clue2: 'Each limb can taste, touch, grasp, and open a clam shell almost independently.',
       fact: 'Roughly two-thirds of an octopus\'s neurons sit in nerve cords running through its eight arms, giving it a decentralized nervous system where each arm has a mini-brain of its own.'
@@ -2091,8 +2091,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_trench', level: 'extra', theme: 'nature', media: 'map', map: { lat: 16, lon: 140, zoom: 2.3, pin: [11.35, 142.2], label: 'Mariana Trench' }, chip: 'Mariana Trench',
       q: 'Nearly 36,000 feet deep — deeper than Mount Everest is tall — the Challenger Deep marks the deepest known point in Earth\'s oceans. Which trench holds it?',
-      opts: ['The Mariana Trench', 'The Tonga Trench', 'The Puerto Rico Trench', 'The Java Trench'],
-      answer: 'The Mariana Trench',
+      opts: ['Mariana Trench', 'Tonga Trench', 'Puerto Rico Trench', 'Java Trench'],
+      answer: 'Mariana Trench',
       clue1: 'It forms a deep curved scar in the western Pacific Ocean east of the Philippines and near Guam.',
       clue2: 'It is named after a nearby chain of Pacific islands starting with M.',
       fact: 'At the bottom of the Mariana Trench, water pressure is over 1,000 times greater than at sea level — like balancing roughly 50 jumbo jets on top of one person. Specialized amphipods, sea cucumbers, and microbes live there, while the deepest known fish stop nearly two miles higher.'
@@ -2127,7 +2127,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_au', level: 'extra', theme: 'science', media: 'svg', svg: 'periodic_au', cap: 'Periodic table tile for gold (Au, atomic number 79)', chip: 'Latin "aurum"',
       q: 'On the periodic table, gold has atomic number 79 and the chemical symbol Au. Where does the symbol Au come from?',
-      opts: ['Latin "aurum" for gold', 'Australia\'s giant mines', 'An astronomer named Aulus', 'Latin "auster" for warm wind'],
+      opts: ['Latin "aurum" for gold', 'Australia\'s giant mines', 'Astronomer named Aulus', 'Latin "auster" for warm wind'],
       answer: 'Latin "aurum" for gold',
       clue1: 'Several ancient metals keep symbols from their classical Latin names — like Fe (ferrum) for iron and Ag (argentum) for silver.',
       clue2: 'The Latin word means gold and shares an ancient root with the word for dawn (aurora).',
@@ -2154,7 +2154,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_lightspeed', level: 'extra', theme: 'science', media: 'photo', img: 'img/lightning.jpg', cap: 'Lightning flash arrives before the rumble of thunder', chip: 'Nearly a million times',
       q: 'You see a flash of lightning before you hear thunder. Roughly how much faster does light travel through air than sound?',
-      opts: ['Nearly a million times', 'About ten times faster', 'About a thousand times', 'About fifty times faster'],
+      opts: ['Nearly a million times', 'Ten times faster', 'Thousand times faster', 'Fifty times faster'],
       answer: 'Nearly a million times',
       clue1: 'Sound creeps along at roughly 343 meters per second, while light zips at nearly 300,000,000 meters per second.',
       clue2: 'Counting 5 seconds between flash and thunder means the strike was about 1 mile away — light took essentially zero time.',
@@ -2264,8 +2264,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_minarets', level: 'extra', theme: 'art', media: 'photo', img: 'img/taj_mahal.jpg', cap: 'Four outer minarets framing the central Taj Mahal dome', chip: 'Tilt outward for quakes',
       q: 'Look closely at the four tall corner towers (minarets) flanking the Taj Mahal. Why did its 17th-century architects tilt them very slightly outward?',
-      opts: ['To fall away in a quake', 'To catch cool monsoon wind', 'To cast shorter noon shadows', 'To echo calls toward Delhi'],
-      answer: 'To fall away in a quake',
+      opts: ['Fall away in a quake', 'Catch cool monsoon wind', 'Cast shorter noon shadows', 'Echo calls toward Delhi'],
+      answer: 'Fall away in a quake',
       clue1: 'It was a clever safety precaution to protect the priceless marble dome sitting right in the center.',
       clue2: 'If a strong tremor ever toppled a tower, it would collapse outward into the open grounds instead of smashing the tomb.',
       fact: 'Each of the Taj Mahal\'s four minarets leans very slightly outward — just a fraction of a degree — invisible to the eye, yet engineered so that an earthquake collapse would spare the central mausoleum.'
@@ -2338,8 +2338,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_turtle_temp', level: 'extra', theme: 'animals', media: 'photo', img: 'img/sea_turtle.jpg', cap: 'Green sea turtle swimming in warm water', chip: 'Sand temperature',
       q: 'In humans and most mammals, chromosomes decide whether a baby is male or female. In sea turtles and crocodiles, what decides whether a hatchling turns out male or female?',
-      opts: ['The sand temperature', 'The phase of the Moon', 'The saltiness of the sea', 'The size of the eggshell', 'The mother\'s swimming speed'],
-      answer: 'The sand temperature',
+      opts: ['Sand temperature', 'Phase of the Moon', 'Saltiness of the sea', 'Size of the eggshell', 'Mother\'s swimming speed'],
+      answer: 'Sand temperature',
       clue1: 'It depends on the environment surrounding the buried clutch of eggs during the middle of incubation.',
       clue2: 'Remember the phrase "hot chicks, cool dudes" — warmer nests yield females and cooler nests yield males.',
       fact: 'For many sea turtles, nests above roughly 88 degrees Fahrenheit hatch mostly females, while cooler nests below 82 degrees hatch mostly males — making warming beaches a conservation challenge.'
@@ -2365,8 +2365,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_shark_age', level: 'extra', theme: 'animals', media: 'photo', img: 'img/shark.jpg', cap: 'Sharks cruising through ocean water', chip: 'Greenland shark (~400 yrs)',
       q: 'Radiocarbon dating of eye-lens proteins in 2016 revealed the longest-lived vertebrate (animal with a backbone) ever measured — reaching nearly 400 years old. Which animal is it?',
-      opts: ['The Greenland shark', 'The Galápagos tortoise', 'The bowhead whale', 'The emperor penguin', 'The giant bluefin tuna'],
-      answer: 'The Greenland shark',
+      opts: ['Greenland shark', 'Galápagos tortoise', 'Bowhead whale', 'Emperor penguin', 'Giant bluefin tuna'],
+      answer: 'Greenland shark',
       clue1: 'It glides slowly through near-freezing Arctic waters at roughly one mile per hour, growing less than half an inch a year.',
       clue2: 'It is named after the world\'s largest island and probably does not reach adulthood until past age 100.',
       fact: 'Scientists estimated one 16-foot female Greenland shark at roughly 392 years old (plus or minus 120 years) — meaning she may have been born in the 1600s before the United States existed.'
@@ -2383,17 +2383,17 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_canyon_gap', level: 'extra', theme: 'nature', media: 'photo', img: 'img/grand_canyon.jpg', cap: 'Layered cliffs of the Grand Canyon', chip: 'Over 1 billion years',
       q: 'Inside the Grand Canyon sits a famous geological boundary called the "Great Unconformity", where two touching rock layers are separated by how much MISSING eroded time?',
-      opts: ['Over one billion years', 'About ten thousand years', 'About one million years', 'Roughly fifty million years'],
+      opts: ['Over one billion years', 'Ten thousand years', 'One million years', 'Fifty million years'],
       answer: 'Over one billion years',
       clue1: 'Ancient mountains eroded completely flat before a shallow ocean returned and laid fresh sandstone directly on top.',
       clue2: '1.7-billion-year-old basement rock touches 525-million-year-old sandstone — subtract 0.5 from 1.7 billion.',
       fact: 'You can literally place one hand across over a billion years of vanished Earth history at the Great Unconformity — roughly a quarter of the entire age of our planet.'
     },
     {
-      id: 'x_nat_circle_bow', level: 'extra', theme: 'nature', media: 'svg', svg: 'circle_rainbow', cap: 'A rainbow forms a full 360-degree circle around the antisolar point', chip: 'A complete full circle',
+      id: 'x_nat_circle_bow', level: 'extra', theme: 'nature', media: 'svg', svg: 'circle_rainbow', cap: 'A rainbow forms a full 360-degree circle around the antisolar point', chip: 'Complete full circle',
       q: 'From the ground, a rainbow always looks like a curved arch because Earth\'s horizon cuts off the bottom half. Viewed from an airplane with the Sun behind you, what shape is a rainbow actually?',
-      opts: ['A complete full circle', 'A double figure-eight', 'A sharp glowing triangle', 'A straight vertical stripe'],
-      answer: 'A complete full circle',
+      opts: ['Complete full circle', 'Double figure-eight', 'Sharp glowing triangle', 'Straight vertical stripe'],
+      answer: 'Complete full circle',
       clue1: 'Every water droplet sitting at an exact 42-degree angle from the line opposite the Sun bounces red light toward your eye.',
       clue2: 'All points at the exact same angle around a central line trace a closed round ring.',
       fact: 'Rainbows are full 360-degree circles centered on the "antisolar point" (the shadow of your airplane on the clouds below). Pilots and skydivers occasionally photograph whole circular rainbows.'
@@ -2410,7 +2410,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_glacier_fresh', level: 'extra', theme: 'nature', media: 'photo', img: 'img/glacier.jpg', cap: 'Glacial ice storing the majority of Earth\'s fresh water', chip: 'Glaciers and ice sheets',
       q: 'Only about 2.5% to 3% of all water on Earth is fresh (not salty). Where is roughly two-thirds of Earth\'s fresh water locked up?',
-      opts: ['Glaciers and ice sheets', 'Deep underground aquifers', 'The Great Lakes of North America', 'The Amazon and Nile rivers', 'Rain clouds and atmosphere'],
+      opts: ['Glaciers and ice sheets', 'Deep underground aquifers', 'Great Lakes of North America', 'Amazon and Nile rivers', 'Rain clouds and atmosphere'],
       answer: 'Glaciers and ice sheets',
       clue1: 'All the world\'s lakes and rivers put together hold less than 1% of Earth\'s total fresh water.',
       clue2: 'Antarctica and Greenland alone hold vast frozen sheets miles thick.',
@@ -2419,7 +2419,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_jwst_l2', level: 'extra', theme: 'science', media: 'photo', img: 'img/jwst.jpg', cap: 'James Webb Space Telescope orbiting the Sun-Earth L2 point', darkFit: true, chip: 'Lagrange point L2',
       q: 'Unlike the Hubble telescope (which orbits 330 miles above Earth), the James Webb Space Telescope stays parked roughly one million miles away at a special gravity-balanced spot called what?',
-      opts: ['Lagrange point L2', 'Low Earth orbit', 'The Kuiper Belt', 'The Van Allen ring', 'The Roche limit'],
+      opts: ['Lagrange point L2', 'Low Earth orbit', 'Kuiper Belt', 'Van Allen ring', 'Roche limit'],
       answer: 'Lagrange point L2',
       clue1: 'Here, the Sun, Earth, and Moon all stay lined up on the exact same side of the telescope so its giant sunshield blocks their heat at once.',
       clue2: 'Named after French-Italian mathematician Joseph-Louis Lagrange, it is the second of five balance points.',
@@ -2428,7 +2428,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_blindspot', level: 'extra', theme: 'science', media: 'photo', img: 'img/human_eye.jpg', cap: 'Human eye with optic nerve leaving the retina behind it', chip: 'Where the optic nerve exits',
       q: 'Every human eye actually has a tiny permanent "blind spot" where it cannot detect any light at all. Why does that gap exist?',
-      opts: ['Where the optic nerve exits', 'A tiny dust speck on the lens', 'Because eyelashes block the view', 'Where teardrops gather at night'],
+      opts: ['Where the optic nerve exits', 'Dust speck on the lens', 'Because eyelashes block the view', 'Where teardrops gather at night'],
       answer: 'Where the optic nerve exits',
       clue1: 'To send visual signals to your brain, a bundle of nerve wires must punch straight through the back wall of the eye (the retina).',
       clue2: 'In that exact spot there is no room left for light-sensing rod or cone cells — your brain seamlessly fills in the gap.',
@@ -2438,8 +2438,8 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_brain_energy', level: 'extra', theme: 'science', media: 'svg', svg: 'skeleton', cap: 'Human body showing the skull protecting the energy-hungry brain', chip: 'About 20% of energy',
       q: 'An adult human brain makes up only about 2% of total body weight. Roughly what share of the body\'s total energy (calories and oxygen) does the brain burn at rest?',
-      opts: ['About 20%', 'About 2%', 'About 5%', 'About 50%', 'About 75%'],
-      answer: 'About 20%',
+      opts: ['20%', '2%', '5%', '50%', '75%'],
+      answer: '20%',
       clue1: 'Even though it is tiny compared to your legs and torso, firing billions of electrical signals nonstop is extraordinarily expensive.',
       clue2: 'Pound for pound, your brain uses roughly ten times more energy than the rest of your body — around one-fifth of the total.',
       fact: 'Your three-pound brain consumes roughly 20% of your resting calories (and even more in growing kids) — roughly the same power as a dim 20-watt light bulb.',
@@ -2530,7 +2530,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_chichen_serpent', level: 'extra', theme: 'art', media: 'photo', img: 'img/chichen_itza.jpg', cap: 'El Castillo pyramid at Chichen Itza in Yucatán, Mexico', chip: 'Spring & fall equinoxes',
       q: 'Twice every year, late-afternoon sunlight strikes the stepped corners of El Castillo at Chichen Itza to project a rippling shadow of a feathered serpent down the balustrade. On which exact days does this happen?',
-      opts: ['Spring and fall equinoxes', 'Summer and winter solstices', 'Every full moon night', 'The first day of January'],
+      opts: ['Spring and fall equinoxes', 'Summer and winter solstices', 'Every full moon night', 'First day of January'],
       answer: 'Spring and fall equinoxes',
       clue1: 'Those are the two days in March and September when daytime and nighttime are nearly equal length all over Earth.',
       clue2: 'The shadow joins a giant carved stone serpent head (Kukulcán) resting at the bottom of the northern staircase.',
@@ -2573,10 +2573,10 @@ window.WQ_DATA = (() => {
       fact: '"Facetious" (meaning joking in a clever, slightly silly way) and "abstemious" are two of the rarest common English words with A-E-I-O-U in order — and "facetiously" even puts Y at the end.'
     },
     {
-      id: 'x_wrd_oxymoron', level: 'extra', theme: 'words', media: 'svg', svg: 'oxymoron_pair', cap: 'Wordplay pairing opposite meanings together', chip: 'An oxymoron',
+      id: 'x_wrd_oxymoron', level: 'extra', theme: 'words', media: 'svg', svg: 'oxymoron_pair', cap: 'Wordplay pairing opposite meanings together', chip: 'Oxymoron',
       q: 'Phrases like "deafening silence", "jumbo shrimp", and "original copy" tuck two directly opposite words right next to each other. What is that figure of speech called?',
-      opts: ['An oxymoron', 'A hyperbole', 'An alliteration', 'A homonym', 'A palindrome'],
-      answer: 'An oxymoron',
+      opts: ['Oxymoron', 'Hyperbole', 'Alliteration', 'Homonym', 'Palindrome'],
+      answer: 'Oxymoron',
       clue1: 'The word itself is a joke in Ancient Greek: "oxys" means sharp or clever, and "moros" means dull or foolish.',
       clue2: 'Shakespeare used them constantly — like "parting is such sweet sorrow" — starting with "oxy-".',
       fact: 'Because "oxymoron" joins "sharp" and "dull", the term is literally an example of itself. Common everyday ones include "virtual reality", "open secret", and "bittersweet".'
