@@ -373,40 +373,46 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   .choices.five .choice-wrap:nth-child(n){grid-column:auto}
 }
 .choice-wrap{
-  display:flex;align-items:stretch;background:var(--card);border:3px solid var(--line);
-  border-radius:19px;box-shadow:var(--shadow);overflow:hidden;min-height:66px;
-  transition:transform .12s,border-color .18s,background .18s,opacity .2s,box-shadow .18s;
+  display:flex;align-items:stretch;gap:9px;min-height:76px;
+  transition:opacity .2s;
 }
-@media (hover:hover){.choice-wrap:not(.dim):not(.correct):hover{border-color:var(--blue)}}
 .choice-main{
-  flex:1;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;
-  padding:12px 12px 12px 14px;
+  flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;
+  padding:13px 15px;background:var(--card);border:3px solid var(--line);
+  border-radius:19px;box-shadow:var(--shadow);
   font-family:var(--f-ui);font-size:clamp(16px,2vw,19.5px);font-weight:600;line-height:1.22;
+  transition:transform .12s,border-color .18s,background .18s,box-shadow .18s;
 }
-.choice-main:active{transform:scale(.99)}
+.choice-main:active{transform:scale(.98)}
+@media (hover:hover){.choice-wrap:not(.dim):not(.correct) .choice-main:hover{border-color:var(--blue)}}
 .choice-say{
-  width:50px;flex:none;display:grid;place-items:center;color:var(--blue);
-  border-left:2px solid var(--line);background:rgba(30,102,154,.07);
-  transition:background .14s;
+  width:74px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:var(--blue-soft);color:var(--blue);
+  border:2.5px solid rgba(30,102,154,.38);border-radius:19px;box-shadow:var(--shadow);
+  font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;
+  transition:transform .12s,background .14s,border-color .14s,box-shadow .14s;
 }
-:root[data-theme="dark"] .choice-say{background:rgba(103,180,234,.12)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .choice-say{background:rgba(103,180,234,.12)}}
-.choice-say:active{background:var(--blue-soft)}
-.choice-say svg{width:21px;height:21px}
+.choices.five .choice-wrap:nth-child(n+3) .choice-say{width:66px}
+@media (max-width:680px){.choices.five .choice-wrap:nth-child(n+3) .choice-say{width:74px}}
+:root[data-theme="dark"] .choice-say{border-color:rgba(103,180,234,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .choice-say{border-color:rgba(103,180,234,.45)}}
+.choice-say:active{transform:scale(.94)}
+@media (hover:hover){.choice-wrap:not(.dim) .choice-say:hover{border-color:var(--blue)}}
+.choice-say svg{width:25px;height:25px;flex:none}
 .choice-let{
   width:31px;height:31px;border-radius:10px;flex:none;display:grid;place-items:center;
   background:var(--ground);border:1.5px solid var(--line);
   font-family:var(--f-ui);font-size:15px;font-weight:700;color:var(--ink-soft);
 }
-.choice-wrap.speaking{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
-.choice-wrap.speaking .choice-say{background:var(--blue);color:var(--btn-ink)}
-.choice-wrap.correct{border-color:var(--green);background:var(--green-soft);color:var(--ink);animation:winPulse .48s ease-out}
+.choice-wrap.speaking .choice-main{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.choice-wrap.speaking .choice-say{background:var(--blue);border-color:var(--blue);color:var(--btn-ink);box-shadow:0 0 0 4px var(--blue-soft)}
+.choice-wrap.correct .choice-main{border-color:var(--green);background:var(--green-soft);color:var(--ink);animation:winPulse .48s ease-out}
 @keyframes winPulse{0%{box-shadow:0 0 0 0 rgba(36,126,73,.55)}100%{box-shadow:0 0 0 12px rgba(36,126,73,0)}}
 .choice-wrap.correct .choice-let{background:var(--green);border-color:var(--green);color:var(--btn-ink)}
-.choice-wrap.correct .choice-say{border-left-color:var(--green);color:var(--green)}
-.choice-wrap.hint-glow{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
+.choice-wrap.correct .choice-say{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.choice-wrap.hint-glow .choice-main{border-color:var(--amber);box-shadow:0 0 0 4px var(--amber-soft)}
 .choice-wrap.dim{opacity:.32;pointer-events:none}
-.choice-wrap.wrong-mark{border-color:var(--accent);background:var(--accent-soft)}
+.choice-wrap.wrong-mark .choice-main{border-color:var(--accent);background:var(--accent-soft)}
 .choice-wrap.wrong-mark .choice-let{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
 
 /* Bottom Action Bar */
@@ -1323,7 +1329,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
               <span class="choice-let">${LETTERS[idx]}</span>
               <span>${safeOpt}</span>
             </button>
-            ${showAnswerSay ? `<button class="choice-say" type="button" aria-label="Hear choice ${LETTERS[idx]}: ${safeOpt}" title="Hear this answer">${ICONS.voiceOn}</button>` : ''}
+            ${showAnswerSay ? `<button class="choice-say" type="button" aria-label="Hear choice ${LETTERS[idx]}: ${safeOpt}" title="Hear this answer">${ICONS.voiceOn}<span>Hear</span></button>` : ''}
           </div>`;
         }).join('')}
       </div>
