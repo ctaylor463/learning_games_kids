@@ -4,11 +4,11 @@
 // Any storage failure falls back to a plain network fetch, so broken storage never blocks the site.
 // Cache names carry no version: pages refresh on every online visit, and tile, font and lib URLs never change content.
 const PAGES='lgk-pages', STATIC='lgk-static', KEEP=[PAGES,STATIC];
-const GAMES=['','reading/','dibels/','math/','map_world/','map_us/','map_europe/','thanksgiving/','spanish/'];
-const CORE=GAMES.flatMap(g=>[g+'index.html',g+'manifest.json',g+'icon-192.png',g+'apple-touch-icon.png']).concat(GAMES.slice(1).map(g=>g+'icon.svg')).concat(['spanish/data.js']);
+const GAMES=['','reading/','dibels/','math/','map_world/','map_us/','map_europe/','thanksgiving/','spanish/','trivia/'];
+const CORE=GAMES.flatMap(g=>[g+'index.html',g+'manifest.json',g+'icon-192.png',g+'apple-touch-icon.png']).concat(GAMES.slice(1).map(g=>g+'icon.svg')).concat(['spanish/data.js','trivia/data.js']);
 const LIBS=['lib/leaflet-1.9.4.min.js'];
 // Warmed in the background when the landing page asks, so a map opened offline is not blank.
-const WARM_DATA=['map_world/places.json','map_world/rivers.json','map_world/lakes.json','map_world/countries_hi.json','map_us/places.json','map_us/rivers.json','map_us/lakes.json','map_us/states_hi.json','map_europe/places.json','map_europe/rivers.json','map_europe/lakes.json','map_europe/countries_hi.json','spanish/data.js'];
+const WARM_DATA=['map_world/places.json','map_world/rivers.json','map_world/lakes.json','map_world/countries_hi.json','map_us/places.json','map_us/rivers.json','map_us/lakes.json','map_us/states_hi.json','map_europe/places.json','map_europe/rivers.json','map_europe/lakes.json','map_europe/countries_hi.json','spanish/data.js','trivia/data.js'];
 // The Europe game shares the world tiles; its starting views need zoom 4-5 over Europe as well.
 const WARM_TILES=[['map_world',0,3,[-90,-180,90,180]],['map_world',4,5,[34,-25,71,45]],['map_us',2,4,[11.25,-135,56.25,-56.25]]];
 
@@ -73,6 +73,6 @@ self.addEventListener('fetch',e=>{
   if(!req.url.startsWith(self.registration.scope)) return;
   // A folder link without its trailing slash: redirect as GitHub Pages does, so relative links keep working offline.
   if(req.mode==='navigate'&&!u.pathname.endsWith('/')&&!/\.[a-z0-9]+$/i.test(u.pathname)) return e.respondWith(Response.redirect(u.origin+u.pathname+'/'+u.search,301));
-  if(u.pathname.includes('/tiles/')||u.pathname.includes('/lib/')||u.pathname.includes('/thanksgiving/img/')||u.pathname.includes('/thanksgiving/audio/')||u.pathname.includes('/spanish/img/')||u.pathname.includes('/spanish/audio/')) return e.respondWith(cacheFirst(e,req));
+  if(u.pathname.includes('/tiles/')||u.pathname.includes('/lib/')||u.pathname.includes('/thanksgiving/img/')||u.pathname.includes('/thanksgiving/audio/')||u.pathname.includes('/spanish/img/')||u.pathname.includes('/spanish/audio/')||u.pathname.includes('/trivia/img/')||u.pathname.includes('/trivia/audio/')) return e.respondWith(cacheFirst(e,req));
   e.respondWith(networkFirst(e,req,PAGES,pageKey(u)));
 });

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#226B9E"/>
+      <stop offset="100%" stop-color="#17446B"/>
+    </linearGradient>
+  </defs>
+  <rect width="192" height="192" rx="44" fill="url(#g)"/>
+  <!-- Orbit ring & sparkle stars -->
+  <ellipse cx="96" cy="96" rx="68" ry="28" transform="rotate(-24 96 96)" fill="none" stroke="#F6C445" stroke-width="6" opacity=".88"/>
+  <circle cx="152" cy="48" r="9" fill="#F6C445"/>
+  <circle cx="42" cy="142" r="7" fill="#59C48A"/>
+  <!-- Glowing compass/question medallion -->
+  <circle cx="96" cy="96" r="46" fill="#FFFFFF"/>
+  <path d="M81 80c0-10 7-17 16-17s16 6 16 15c0 8-5 12-11 16-4 3-6 6-6 11v2" fill="none" stroke="#D4572A" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="96" cy="123" r="6.5" fill="#D4572A"/>
+</svg>
