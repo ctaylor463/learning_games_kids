@@ -311,26 +311,40 @@ button:focus-visible,a.iconbtn:focus-visible{outline:3px solid var(--blue);outli
   color:#fff;background:var(--blue);
 }
 .q-hear-mini{
-  display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;
-  background:var(--ground);border:1.5px solid var(--line);color:var(--blue);
-  font-family:var(--f-ui);font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 13px;border-radius:999px;
+  background:var(--blue-soft);border:1.5px solid rgba(30,102,154,.38);color:var(--blue);
+  font-family:var(--f-ui);font-size:13.5px;font-weight:700;
 }
+:root[data-theme="dark"] .q-hear-mini{border-color:rgba(103,180,234,.45)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .q-hear-mini{border-color:rgba(103,180,234,.45)}}
 .q-hear-mini:active{transform:scale(.95)}
-.q-hear-mini svg{width:16px;height:16px}
+.q-hear-mini svg{width:17px;height:17px}
 .q-prompt{
   font-family:var(--f-body);font-weight:700;font-size:clamp(18.5px,2.2vw,22.5px);
   line-height:1.34;margin:0;color:var(--ink);
 }
 .feedback-stack{display:flex;flex-direction:column;gap:8px}
 .clue-box{
-  padding:10px 13px;border-radius:14px;background:var(--amber-soft);border:2px solid var(--amber);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 10px 9px 13px;border-radius:14px;background:var(--amber-soft);border:2px solid var(--amber);
   font-size:clamp(14.5px,1.8vw,16px);line-height:1.36;animation:popIn .22s ease-out;
 }
 .clue-box.clue2{background:var(--accent-soft);border-color:var(--accent)}
+.clue-text{flex:1;min-width:0}
 .clue-box b{font-family:var(--f-ui);color:#874E00;margin-right:4px}
 .clue-box.clue2 b{color:var(--accent)}
-:root[data-theme="dark"] .clue-box b{color:#F6CB6C}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .clue-box b{color:#F6CB6C}}
+.clue-hear{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  min-height:36px;padding:0 11px;border-radius:11px;
+  background:var(--card);border:1.5px solid var(--amber);color:#874E00;
+  font-family:var(--f-ui);font-size:12.5px;font-weight:700;
+  transition:transform .12s;
+}
+.clue-box.clue2 .clue-hear{border-color:var(--accent);color:var(--accent)}
+.clue-hear:active{transform:scale(.95)}
+.clue-hear svg{width:16px;height:16px;flex:none}
+:root[data-theme="dark"] .clue-box:not(.clue2) b,:root[data-theme="dark"] .clue-box:not(.clue2) .clue-hear{color:#F6CB6C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .clue-box:not(.clue2) b,:root:not([data-theme="light"]) .clue-box:not(.clue2) .clue-hear{color:#F6CB6C}}
 
 .fact-box{
   padding:12px 15px;border-radius:16px;background:var(--green-soft);border:2.5px solid var(--green);
@@ -610,12 +624,6 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
       </div>
     </div>
     <div class="set-row">
-      <div class="set-lbl"><b>Auto-Read Easy Choices</b><span>On Easy, read each answer aloud after the question</span></div>
-      <div class="seg" id="seg-auto-easy">
-        <button data-val="on">On</button><button data-val="off">Off</button>
-      </div>
-    </div>
-    <div class="set-row">
       <div class="set-lbl"><b>Sound Effects</b><span>Gentle chimes for answers and clues</span></div>
       <div class="seg" id="seg-sfx">
         <button data-val="on">On</button><button data-val="off">Off</button>
@@ -694,7 +702,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     solved: {},     // id -> { stars: 0|1, tries: number, ts: number }
     bestStreak: 0,
     rounds: 0,
-    settings: { voice: true, answerAudio: true, autoReadEasy: true, sfx: true, theme: 'auto', level: 'medium' }
+    settings: { voice: true, answerAudio: true, sfx: true, theme: 'auto', level: 'medium' }
   });
   let S = defaultState();
   try {
@@ -1245,18 +1253,27 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     const card = $('q-card');
     if (card) card.classList.add('clued');
     const slot = $('q-feedback');
+    const appendClue = (num, label, text, clipId, spokenText, extraCls = '') => {
+      if (slot.querySelector(`[data-clue="${num}"]`)) return;
+      slot.insertAdjacentHTML('beforeend', `
+        <div class="clue-box ${extraCls}">
+          <div class="clue-text"><b>${label}:</b> ${escHtml(text)}</div>
+          <button class="clue-hear" type="button" data-clue="${num}" aria-label="Hear ${label.toLowerCase()}">${ICONS.voiceOn}<span>Hear</span></button>
+        </div>`);
+      slot.querySelector(`[data-clue="${num}"]`).addEventListener('click', () => {
+        playVoice(clipId, spokenText, true);
+      });
+    };
     if (R.clueLevel === 1) {
-      slot.innerHTML = `<div class="clue-box"><b>Clue 1:</b> ${escHtml(q.clue1)}</div>`;
       R.curClip = 'c1_' + q.id;
       R.curText = 'Clue: ' + q.clue1;
+      appendClue(1, 'Clue 1', q.clue1, R.curClip, R.curText);
       playVoice(R.curClip, R.curText, false);
     } else if (R.clueLevel === 2) {
-      slot.innerHTML = `
-        <div class="clue-box"><b>Clue 1:</b> ${escHtml(q.clue1)}</div>
-        <div class="clue-box clue2"><b>Bigger Clue:</b> ${escHtml(q.clue2)}</div>
-      `;
+      appendClue(1, 'Clue 1', q.clue1, 'c1_' + q.id, 'Clue: ' + q.clue1);
       R.curClip = 'c2_' + q.id;
       R.curText = 'Bigger clue: ' + q.clue2;
+      appendClue(2, 'Bigger Clue', q.clue2, R.curClip, R.curText, 'clue2');
       playVoice(R.curClip, R.curText, false);
     }
     renderBar();
@@ -1313,7 +1330,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
               <span class="q-topic-pill" style="background:${th.color}">${escHtml(th.name)}</span>
               <span class="q-lvl-pill">${escHtml(lvl.name)}</span>
             </div>
-            <button class="q-hear-mini" id="btn-mini-hear" type="button">${ICONS.voiceOn}<span>Hear</span></button>
+            <button class="q-hear-mini" id="btn-mini-hear" type="button" aria-label="Hear question">${ICONS.voiceOn}<span>Hear Question</span></button>
           </div>
           <h2 class="q-prompt">${escHtml(q.q)}</h2>
           <div class="feedback-stack" id="q-feedback"></div>
@@ -1359,7 +1376,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     }
 
     $('btn-mini-hear').addEventListener('click', () => {
-      playVoice(R.curClip, R.curText, true);
+      playVoice('q_' + q.id, q.q, true);
     });
 
     document.querySelectorAll('#q-choices .choice-wrap').forEach(wrap => {
@@ -1378,18 +1395,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     });
 
     renderBar();
-    const shouldAutoChoices = q.level === 'easy' && S.settings.voice && S.settings.autoReadEasy !== false;
-    if (shouldAutoChoices) {
-      const myQ = q.id;
-      const myRound = R.i;
-      playVoice(R.curClip, R.curText, false, () => {
-        if (!R.solved && R.i === myRound && R.items[R.i] && R.items[R.i].id === myQ && S.settings.voice) {
-          seqTimer = setTimeout(() => readChoicesSequentially(false), 320);
-        }
-      });
-    } else {
-      playVoice(R.curClip, R.curText, false);
-    }
+    playVoice(R.curClip, R.curText, false);
   }
 
   function disableChoiceWrap(wrap) {
@@ -1626,7 +1632,9 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
       return;
     }
     if (k === 'r') {
-      playVoice(R.curClip, R.curText, true);
+      const q = R.items[R.i];
+      if (q && !R.solved) playVoice('q_' + q.id, q.q, true);
+      else playVoice(R.curClip, R.curText, true);
       return;
     }
     if (!R.solved) {
@@ -1647,7 +1655,6 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
   function syncSettingsUI() {
     $('seg-voice').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.voice));
     $('seg-ans-audio').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === (S.settings.answerAudio !== false)));
-    $('seg-auto-easy').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === (S.settings.autoReadEasy !== false)));
     $('seg-sfx').querySelectorAll('button').forEach(b => b.classList.toggle('on', (b.dataset.val === 'on') === !!S.settings.sfx));
     $('seg-theme').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.val === (S.settings.theme || 'auto')));
     const curLvl = LEVEL_MAP[getActiveLevelId()];
@@ -1677,11 +1684,6 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
   $('seg-ans-audio').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     S.settings.answerAudio = b.dataset.val === 'on';
-    save(); sfxPop(); syncSettingsUI();
-  });
-  $('seg-auto-easy').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    S.settings.autoReadEasy = b.dataset.val === 'on';
     save(); sfxPop(); syncSettingsUI();
   });
   $('seg-sfx').addEventListener('click', e => {
