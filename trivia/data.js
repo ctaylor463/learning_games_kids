@@ -1,6 +1,6 @@
 // Wonder Quiz — 307 Multi-Topic Educational Trivia Questions across 4 Difficulty Levels
 // 7 Themes with extra World Maps & Geography: real verified photos, LIVE Leaflet relief maps, and custom SVG diagrams
-// Every question has 4 choices (Easy & Medium) or 4-5 choices (Hard & Extra Hard), 2 clues on miss, and a "Did You Know?" fact.
+// Every question has 4 choices, 2 clues on miss, and a "Did You Know?" fact.
 
 window.WQ_DATA = (() => {
   function svgBox(bg, inner) {
@@ -557,7 +557,7 @@ window.WQ_DATA = (() => {
     {
       id: 'nat_quartz', level: 'hard', theme: 'nature', media: 'photo', img: 'img/quartz.jpg', cap: 'Crystalline purple amethyst quartz geode', chip: 'Diamond',
       q: 'Minerals like this sparkling quartz crystal are ranked from 1 to 10 on the Mohs hardness scale. Which natural mineral scores a perfect 10 as the hardest on Earth?',
-      opts: ['Diamond', 'Quartz', 'Gold', 'Topaz', 'Iron'],
+      opts: ['Diamond', 'Quartz', 'Gold', 'Topaz'],
       answer: 'Diamond',
       clue1: 'It scores a 10 out of 10 on the Mohs scale and is made of pure carbon squeezed under immense pressure deep inside Earth.',
       clue2: 'It is famous both as a sparkling gemstone and on industrial drill bits because almost nothing can scratch it.',
@@ -575,7 +575,7 @@ window.WQ_DATA = (() => {
     {
       id: 'nat_water', level: 'hard', theme: 'nature', media: 'svg', svg: 'water_cycle', cap: 'Water evaporating, forming clouds, and falling back as rain',
       q: 'In the water cycle, what is the scientific word for invisible water vapor cooling high in the sky to form liquid cloud droplets?',
-      opts: ['Condensation', 'Evaporation', 'Erosion', 'Photosynthesis', 'Gravity'],
+      opts: ['Condensation', 'Evaporation', 'Erosion', 'Photosynthesis'],
       answer: 'Condensation',
       clue1: 'It is the exact same thing that makes tiny water drops bead up on the outside of an ice-cold glass on a humid day.',
       clue2: 'Evaporation turns liquid into gas; this word starts with "Con-" and turns gas back into tiny liquid droplets.',
@@ -587,7 +587,7 @@ window.WQ_DATA = (() => {
     {
       id: 'sci_uranus', level: 'hard', theme: 'science', media: 'photo', img: 'img/uranus.jpg', cap: 'Pale cyan ice giant Uranus photographed by Voyager 2', darkFit: true, chip: 'Uranus',
       q: 'Almost every planet spins upright like a spinning top, except one pale blue ice giant that rolls sideways on its side. Which planet is it?',
-      opts: ['Uranus', 'Neptune', 'Mars', 'Jupiter', 'Venus'],
+      opts: ['Uranus', 'Neptune', 'Mars', 'Jupiter'],
       answer: 'Uranus',
       clue1: 'It orbits far beyond Saturn and gets its pale cyan color from methane gas in its icy atmosphere.',
       clue2: 'Its tilt is an extreme 98 degrees — and its name starts with the letter U.',
@@ -891,7 +891,7 @@ window.WQ_DATA = (() => {
     {
       id: 'art_parthenon', level: 'hard', theme: 'art', media: 'photo', img: 'img/parthenon.jpg', cap: 'The Parthenon temple atop the Acropolis in Athens', chip: 'Athena',
       q: 'Built on a rocky hilltop in Athens, the ancient Parthenon honored which Greek goddess of wisdom and crafts?',
-      opts: ['Athena', 'Artemis', 'Hera', 'Aphrodite', 'Demeter'],
+      opts: ['Athena', 'Artemis', 'Hera', 'Aphrodite'],
       answer: 'Athena',
       clue1: 'In Greek myth, her sacred bird was the wise owl and she gifted the city an olive tree.',
       clue2: 'The city of Athens itself is named directly after her.',
@@ -967,7 +967,7 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_roman', level: 'hard', theme: 'words', media: 'svg', svg: 'roman_num', cap: 'Roman numerals I (1), V (5), X (10), L (50)',
       q: 'In Roman numerals, I = 1, V = 5, X = 10, and L = 50. When a smaller numeral sits BEFORE a larger one, you subtract it. What number is XLII?',
-      opts: ['42', '62', '52', '38', '44'],
+      opts: ['42', '62', '52', '38'],
       answer: '42',
       clue1: 'Break it into two chunks: XL (10 before 50) plus II (1 + 1).',
       clue2: '50 minus 10 equals 40, plus 2 more.',
@@ -976,7 +976,7 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_flamingos', level: 'hard', theme: 'words', media: 'photo', img: 'img/flamingo.jpg', cap: 'Greater flamingos wading in shallow water', chip: 'Flamboyance',
       q: 'English has wonderfully strange names for animal groups — a "pride" of lions, a "pod" of whales. What is a group of bright pink flamingos called?',
-      opts: ['Flamboyance', 'Kaleidoscope', 'Spectacle', 'Procession', 'Constellation'],
+      opts: ['Flamboyance', 'Kaleidoscope', 'Spectacle', 'Procession'],
       answer: 'Flamboyance',
       clue1: 'It comes from a word meaning showy, bold, and brightly colorful — just like bright pink feathers.',
       clue2: 'It starts with the exact same "flam-" sound as "flamingo".',
@@ -994,7 +994,7 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_fibonacci', level: 'hard', theme: 'words', media: 'svg', svg: 'fibonacci', cap: 'Famous number sequence found in sunflowers and pinecones', chip: '21 (Fibonacci)',
       q: 'In the famous Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, ...), each number is the sum of the two numbers right before it. What number comes right after 13?',
-      opts: ['21', '18', '20', '26', '19'],
+      opts: ['21', '18', '20', '26'],
       answer: '21',
       clue1: 'Look at the last two numbers in the list: 8 and 13.',
       clue2: 'Add 8 + 13 carefully.',
@@ -1030,7 +1030,7 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_chess', level: 'hard', theme: 'words', media: 'svg', svg: 'chess_grid', cap: 'Standard 8 by 8 chessboard grid',
       q: 'A standard chessboard has 8 rows and 8 columns of alternating light and dark squares. How many total squares are on a chessboard (counting individual 1x1 squares)?',
-      opts: ['64 squares', '48 squares', '56 squares', '72 squares', '100 squares'],
+      opts: ['64 squares', '48 squares', '56 squares', '72 squares'],
       answer: '64 squares',
       clue1: 'Multiply the number of rows (8) by the number of squares in each row (8).',
       clue2: 'Half are light (32) and half are dark (32) — add 32 + 32.',
@@ -1039,7 +1039,7 @@ window.WQ_DATA = (() => {
     {
       id: 'wrd_anagram', level: 'hard', theme: 'words', media: 'svg', svg: 'anagram', cap: 'Rearranging all the exact same letters to form a new word',
       q: 'If you rearrange all the letters in "LISTEN", you get "SILENT" — and "EARTH" rearranges into "HEART". What do word-puzzle fans call a pair like this?',
-      opts: ['Anagram', 'Rhyme', 'Syllable', 'Compound word', 'Simile'],
+      opts: ['Anagram', 'Rhyme', 'Syllable', 'Compound word'],
       answer: 'Anagram',
       clue1: 'Every single letter gets reused exactly once, just shuffled into a brand-new order.',
       clue2: 'Its name ends in "-gram" (letter) and starts with "ana-".',
@@ -1710,7 +1710,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_ani_shark', level: 'hard', theme: 'animals', media: 'photo', img: 'img/shark.jpg', cap: 'Reef sharks swimming over an ocean shelf', chip: 'Soft cartilage',
       q: 'Unlike humans, dogs, or tuna, a shark does not have a single true bone inside its body. What flexible tissue forms its skeleton instead?',
-      opts: ['Cartilage', 'Chitin', 'Enamel', 'Keratin', 'Cellulose'],
+      opts: ['Cartilage', 'Chitin', 'Enamel', 'Keratin'],
       answer: 'Cartilage',
       clue1: 'It is much lighter and bendier than bone, helping sharks turn sharply and save energy while swimming.',
       clue2: 'You already have the exact same bouncy tissue inside the tip of your own nose and your outer ears.',
@@ -1720,7 +1720,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_ani_turtle', level: 'hard', theme: 'animals', media: 'photo', img: 'img/sea_turtle.jpg', cap: 'Green sea turtle gliding across clear reef water', chip: 'Earth\'s magnetic field',
       q: 'After swimming thousands of miles across the open ocean for decades, female sea turtles return to lay eggs on the exact same beach where they hatched. How do they navigate?',
-      opts: ['Sensing Earth\'s magnetic field', 'Following painted ocean buoys', 'Smelling dry beach umbrellas', 'Listening to seagulls from afar', 'Tracking underwater moon shadows'],
+      opts: ['Sensing Earth\'s magnetic field', 'Following painted ocean buoys', 'Smelling dry beach umbrellas', 'Listening to seagulls from afar'],
       answer: 'Sensing Earth\'s magnetic field',
       clue1: 'Every coastline on Earth has its own unique invisible magnetic fingerprint — almost like a built-in GPS coordinate.',
       clue2: 'Migrating birds, salmon, and monarch butterflies also share this natural compass sense.',
@@ -1738,7 +1738,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_ani_sharks_trees', level: 'hard', theme: 'animals', media: 'svg', svg: 'timeline_bar', cap: 'Timeline comparing ancient sharks, trees, dinosaurs, and Saturn\'s rings', chip: 'Sharks (~400M yrs)',
       q: 'Time-travel matchup: which of these appeared on Earth FIRST, over 400 million years ago?',
-      opts: ['Sharks', 'Tall forest trees', 'Dinosaurs', 'Flowering plants', 'North Star Polaris'],
+      opts: ['Sharks', 'Tall forest trees', 'Dinosaurs', 'Flowering plants'],
       answer: 'Sharks',
       clue1: 'Early tree forests first took root around 350 to 385 million years ago — and dinosaurs arrived around 230 million years ago.',
       clue2: 'Ancient ocean predators with cartilage skeletons were already cruising the seas before land had leafy forests.',
@@ -1747,7 +1747,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_nat_vent', level: 'hard', theme: 'nature', media: 'photo', img: 'img/hydrothermal_vent.jpg', cap: 'Deep-sea hydrothermal vent releasing mineral-rich water', chip: 'Chemicals from vents',
       q: 'Miles beneath the ocean surface where ZERO sunlight ever reaches, giant tube worms and white crabs thrive around hot hydrothermal vents. What powers their food web instead of sunlight?',
-      opts: ['Chemical energy in vent water', 'Moonlight filtered by seaweed', 'Heat from swimming blue whales', 'Electricity from surface storms', 'Glowing dust from falling stars'],
+      opts: ['Chemical energy in vent water', 'Moonlight filtered by seaweed', 'Heat from swimming blue whales', 'Electricity from surface storms'],
       answer: 'Chemical energy in vent water',
       clue1: 'Plants on land run photosynthesis using sunlight; microbes here run "chemosynthesis" inside pitch darkness.',
       clue2: 'Bacteria convert superheated sulfur-rich minerals pouring from Earth\'s crust into food.',
@@ -1756,7 +1756,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_nat_tornado', level: 'hard', theme: 'nature', media: 'photo', img: 'img/tornado.jpg', cap: 'Tornado funnel descending from a supercell thunderstorm', chip: 'Enhanced Fujita scale',
       q: 'Earthquakes are measured by magnitude and hurricanes by Categories 1 to 5. What scale ranks tornado damage from EF0 up to EF5?',
-      opts: ['Enhanced Fujita scale', 'Mohs hardness scale', 'Beaufort wind scale', 'Richter shock scale', 'Kelvin heat scale'],
+      opts: ['Enhanced Fujita scale', 'Mohs hardness scale', 'Beaufort wind scale', 'Richter shock scale'],
       answer: 'Enhanced Fujita scale',
       clue1: 'It was created by Japanese-American storm scientist Ted Fujita in 1971 and updated in 2007.',
       clue2: 'Its initials "EF" stand right at the front of the name.',
@@ -1783,7 +1783,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_sci_jwst', level: 'hard', theme: 'science', media: 'photo', img: 'img/jwst.jpg', cap: 'Gold-coated hexagonal mirrors of the James Webb Space Telescope', darkFit: true, chip: 'Infrared light',
       q: 'Unlike the Hubble telescope, the James Webb Space Telescope has 18 gold-coated hexagonal mirrors designed mainly to capture what invisible kind of light?',
-      opts: ['Infrared light', 'Radio static', 'X-ray bursts', 'Sound waves', 'Gamma flares'],
+      opts: ['Infrared light', 'Radio static', 'X-ray bursts', 'Sound waves'],
       answer: 'Infrared light',
       clue1: 'We feel this wavelength on Earth as warmth — and it slips right through thick clouds of dusty newborn stars.',
       clue2: 'Because gold reflects this light far better than silver or aluminum, the mirrors got a razor-thin coat of pure gold.',
@@ -1792,7 +1792,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_sci_stapes', level: 'hard', theme: 'science', media: 'svg', svg: 'skeleton', cap: 'Human skeleton containing 206 bones', chip: 'Inside your ear',
       q: 'Your longest bone (the femur) is in your thigh. Where in your body do you find the tiniest bone — the stapes, no bigger than a grain of rice?',
-      opts: ['Middle ear', 'Tip of pinky finger', 'Big left toe', 'Behind the kneecap', 'Under a front tooth'],
+      opts: ['Middle ear', 'Tip of pinky finger', 'Big left toe', 'Behind the kneecap'],
       answer: 'Middle ear',
       clue1: 'It works alongside two other tiny bones — the hammer and anvil — to pass delicate vibrations inward.',
       clue2: 'Without this rice-sized bone, your brain could not pick up spoken words or music.',
@@ -1810,7 +1810,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_sci_sky', level: 'hard', theme: 'science', media: 'photo', img: 'img/hot_air_balloon.jpg', cap: 'Balloon floating against a clear daytime blue sky', chip: 'Air scatters blue light',
       q: 'Why does Earth\'s daytime sky look bright blue instead of pitch black like on the Moon?',
-      opts: ['Air scatters short blue waves', 'Blue ocean water reflects upward', 'Blue nitrogen gas glows softly', 'Oxygen turns blue in sunlight', 'Ice crystals tint the clouds'],
+      opts: ['Air scatters short blue waves', 'Blue ocean water reflects upward', 'Blue nitrogen gas glows softly', 'Oxygen turns blue in sunlight'],
       answer: 'Air scatters short blue waves',
       clue1: 'White sunlight is made of every rainbow color, each traveling as a different wave length.',
       clue2: 'Short, choppy blue waves bounce off tiny air molecules in every direction far more easily than long red waves.',
@@ -1819,7 +1819,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_geo_deadsea', level: 'hard', theme: 'geo', media: 'map', map: { lat: 31.5, lon: 35.5, zoom: 5.0, pin: [31.5, 35.5], label: 'The Dead Sea' }, chip: 'Dead Sea',
       q: 'Sitting over 1,400 feet below sea level between Jordan and Israel, this lake is nearly ten times saltier than the ocean — so swimmers bob like corks. What is it?',
-      opts: ['Dead Sea', 'Red Sea', 'Caspian Sea', 'Black Sea', 'Aral Sea'],
+      opts: ['Dead Sea', 'Red Sea', 'Caspian Sea', 'Black Sea'],
       answer: 'Dead Sea',
       clue1: 'Its water is so extraordinarily salty that almost no fish or water plants can survive inside it — giving it its dramatic name.',
       clue2: 'The Jordan River flows into it, and because it has no outlet, desert heat evaporates the water and leaves the salt behind.',
@@ -1828,7 +1828,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_geo_bering', level: 'hard', theme: 'geo', media: 'map', map: { lat: 65.5, lon: -162, zoom: 3.1, pin: [65.7, -168.5], label: 'Bering Strait' }, chip: 'Russia and Alaska',
       q: 'Only about 53 miles of icy water separate two giant continents across the Bering Strait. Which two lands nearly touch here?',
-      opts: ['Russia and Alaska', 'Canada and Greenland', 'Norway and Iceland', 'Japan and Korea', 'Chile and Antarctica'],
+      opts: ['Russia and Alaska', 'Canada and Greenland', 'Norway and Iceland', 'Japan and Korea'],
       answer: 'Russia and Alaska',
       clue1: 'During the last Ice Age, lower sea levels turned this shallow strait into a grassy land bridge crossed by mammoths and early humans.',
       clue2: 'Two tiny islands in the middle — Big and Little Diomede — sit barely 2.4 miles apart across the International Date Line.',
@@ -1846,7 +1846,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_his_curie', level: 'hard', theme: 'history', media: 'photo', img: 'img/dna.jpg', cap: 'Scientific laboratory microscope', chip: 'Marie Curie',
       q: 'Who became the very first person in history to win TWO Nobel Prizes — and remains the only person ever to win in two different sciences (Physics and Chemistry)?',
-      opts: ['Marie Curie', 'Albert Einstein', 'Isaac Newton', 'Rosalind Franklin', 'Charles Darwin'],
+      opts: ['Marie Curie', 'Albert Einstein', 'Isaac Newton', 'Rosalind Franklin'],
       answer: 'Marie Curie',
       clue1: 'Born in Poland, she moved to Paris and discovered two radioactive elements: polonium (named after Poland) and radium.',
       clue2: 'She also invented mobile X-ray vans during World War I to help doctors treat injured soldiers.',
@@ -1873,7 +1873,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_art_piano', level: 'hard', theme: 'art', media: 'photo', img: 'img/piano_keys.jpg', cap: 'Close-up of standard piano keys', chip: '88 keys',
       q: 'A standard modern grand or upright piano spans just over seven full octaves. How many total keys (white and black combined) does it have?',
-      opts: ['88 keys', '64 keys', '72 keys', '100 keys', '52 keys'],
+      opts: ['88 keys', '64 keys', '72 keys', '100 keys'],
       answer: '88 keys',
       clue1: 'There are 52 white keys and 36 raised black keys.',
       clue2: 'Add 52 plus 36 together to get a number with two matching digits.',
@@ -1882,7 +1882,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_art_chichen', level: 'hard', theme: 'art', media: 'photo', img: 'img/chichen_itza.jpg', cap: 'Stepped stone pyramid of El Castillo at Chichen Itza', chip: 'Zero',
       q: 'Alongside carving grand pyramids like Chichen Itza, ancient Maya mathematicians independently invented a crucial number symbol shaped like an empty shell. Which number?',
-      opts: ['Zero', 'One million', 'Negative ten', 'Pi (3.14)', 'Infinity'],
+      opts: ['Zero', 'One million', 'Negative ten', 'Pi (3.14)'],
       answer: 'Zero',
       clue1: 'Without this placeholder, it is hard to tell the difference between 15, 105, and 1,050.',
       clue2: 'Roman numerals never had a symbol for it — representing "nothing".',
@@ -1919,7 +1919,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_wrd_odd_fruit', level: 'hard', theme: 'words', media: 'svg', svg: 'odd_fruit', cap: 'Botanical fruit vs. root vegetable comparison', chip: 'Carrot (root)',
       q: 'Botanical odd one out: scientists define a "fruit" as the seed-carrying part that grows from a flower. Which of these is NOT a fruit to a botanist?',
-      opts: ['Carrot', 'Tomato', 'Cucumber', 'Pumpkin', 'Bell pepper'],
+      opts: ['Carrot', 'Tomato', 'Cucumber', 'Pumpkin'],
       answer: 'Carrot',
       clue1: 'Slice each one open in your kitchen and check which ones hold seeds tucked inside.',
       clue2: 'The odd one out is a crunchy orange taproot that grows underground.',
@@ -1928,7 +1928,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_wrd_arch', level: 'hard', theme: 'words', media: 'photo', img: 'img/archaeopteryx.jpg', cap: 'Fossil showing both feathers and dinosaur tail/teeth', chip: 'Dinosaurs and birds',
       q: 'Discovered in 1861, Archaeopteryx ("ancient wing") had sharp teeth and a bony tail like a dinosaur, yet detailed feathered wings. It helped show the evolutionary link between what two groups?',
-      opts: ['Dinosaurs and birds', 'Fish and amphibians', 'Whales and dolphins', 'Turtles and lizards', 'Sharks and reptiles'],
+      opts: ['Dinosaurs and birds', 'Fish and amphibians', 'Whales and dolphins', 'Turtles and lizards'],
       answer: 'Dinosaurs and birds',
       clue1: 'Look at the feathered wing impressions preserved in fine limestone alongside its clawed fingers.',
       clue2: 'Today biologists classify all living robins, eagles, and chickens as surviving theropod dinosaurs.',
@@ -1967,7 +1967,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_nat_monarch', level: 'hard', theme: 'nature', media: 'photo', img: 'img/butterfly.jpg', cap: 'Monarch butterfly resting on wildflowers', chip: 'Central Mexico',
       q: 'Every autumn, millions of eastern North American monarch butterflies migrate up to 3,000 miles south to spend winter in cool mountain fir forests in which country?',
-      opts: ['Mexico', 'Brazil', 'Argentina', 'Colombia', 'Peru'],
+      opts: ['Mexico', 'Brazil', 'Argentina', 'Colombia'],
       answer: 'Mexico',
       clue1: 'Even though none of the migrating butterflies have ever made the trip before, they cluster on the same oyamel fir trees every year.',
       clue2: 'They fly across Texas and keep heading south into the mountain highlands of the country directly below it.',
@@ -1994,7 +1994,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_geo_madagascar', level: 'hard', theme: 'geo', media: 'map', map: { lat: -19, lon: 45, zoom: 2.8, pin: [-18.9, 46.8], label: 'Madagascar' }, chip: 'Madagascar',
       q: 'This huge island off the southeastern coast of Africa is the ONLY place on Earth where wild lemurs live. What is its name?',
-      opts: ['Madagascar', 'Sri Lanka', 'Tasmania', 'Borneo', 'Cuba'],
+      opts: ['Madagascar', 'Sri Lanka', 'Tasmania', 'Borneo'],
       answer: 'Madagascar',
       clue1: 'It split away from Africa and India tens of millions of years ago, so most of its wildlife evolved nowhere else.',
       clue2: 'It is the world\'s fourth-largest island — sitting in the Indian Ocean across from Mozambique.',
@@ -2030,7 +2030,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_art_angkor', level: 'hard', theme: 'art', media: 'photo', img: 'img/angkor_wat.jpg', cap: 'Lotus-shaped stone towers of Angkor Wat in Cambodia', chip: 'Cambodia',
       q: 'Covering over 400 acres, Angkor Wat is the largest religious monument on Earth — and even appears on its country\'s national flag. Which country is it in?',
-      opts: ['Cambodia', 'Thailand', 'Vietnam', 'Indonesia', 'Nepal'],
+      opts: ['Cambodia', 'Thailand', 'Vietnam', 'Indonesia'],
       answer: 'Cambodia',
       clue1: 'Built in the 1100s by the Khmer Empire, its five central towers are shaped like unopened lotus buds.',
       clue2: 'It sits in Southeast Asia between Thailand and Vietnam, and its country name starts with C.',
@@ -2048,7 +2048,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_wrd_prime', level: 'hard', theme: 'words', media: 'svg', svg: 'prime_seq', cap: 'Sequence of prime numbers: 2, 3, 5, 7, 11, 13, 17', chip: '17 (prime)',
       q: 'A prime number can only be divided evenly by 1 and itself. In the sequence 2, 3, 5, 7, 11, 13, what is the very next prime number?',
-      opts: ['17', '15', '16', '19', '14'],
+      opts: ['17', '15', '16', '19'],
       answer: '17',
       clue1: 'Check each number right after 13: can 14, 15, or 16 be split into smaller equal groups?',
       clue2: '15 equals 3 times 5, so skip 15 and 16 to test the next odd number.',
@@ -2077,7 +2077,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_polar', level: 'extra', theme: 'animals', media: 'photo', img: 'img/polar_bear.jpg', cap: 'Polar bear with hollow translucent fur over black skin', chip: 'Black skin',
       q: 'A polar bear looks snow-white from afar, yet its fur is actually clear and hollow. What color is the polar bear\'s skin underneath?',
-      opts: ['Jet black', 'Pale pink', 'Snow white', 'Soft gray', 'Dark blue'],
+      opts: ['Jet black', 'Pale pink', 'Snow white', 'Soft gray'],
       answer: 'Jet black',
       clue1: 'Think about what color T-shirt feels warmest when you stand outside in bright sunlight.',
       clue2: 'The dark skin absorbs solar heat efficiently while thick blubber traps it inside.',
@@ -2131,7 +2131,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_maunakea', level: 'extra', theme: 'nature', media: 'photo', img: 'img/mauna_kea.jpg', cap: 'Snow-capped Mauna Kea rising from the sea on Hawaii Island', chip: 'Mauna Kea',
       q: 'Mount Everest is highest above sea level. Measured from its true base on the ocean floor to its summit (about 33,500 feet), which Hawaiian volcano is actually taller?',
-      opts: ['Mauna Kea', 'Mauna Loa', 'Kilauea', 'Haleakala', 'Diamond Head'],
+      opts: ['Mauna Kea', 'Mauna Loa', 'Kilauea', 'Haleakala'],
       answer: 'Mauna Kea',
       clue1: 'More than half of this dormant shield volcano lies completely hidden underwater on the Pacific Ocean floor.',
       clue2: 'Its Hawaiian name means "White Mountain" because snow often caps its summit on the Big Island.',
@@ -2158,7 +2158,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_galaxy', level: 'extra', theme: 'science', media: 'photo', img: 'img/galaxy.jpg', cap: 'The Andromeda spiral galaxy about 2.5 million light-years away', darkFit: true, chip: 'Andromeda Galaxy',
       q: 'Lying about 2.5 million light-years away and packed with roughly a trillion stars, which spiral galaxy is the closest major neighbor to our Milky Way?',
-      opts: ['Andromeda', 'Centaurus A', 'Sombrero', 'Whirlpool', 'Orion'],
+      opts: ['Andromeda', 'Centaurus A', 'Sombrero', 'Whirlpool'],
       answer: 'Andromeda',
       clue1: 'Under very dark skies, it is the farthest object most humans can spot with the naked eye — appearing as a faint fuzzy smudge.',
       clue2: 'It is named after a princess in Greek mythology, starting with the letter A.',
@@ -2196,7 +2196,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_nz', level: 'extra', theme: 'geo', media: 'map', map: { lat: -41, lon: 168, zoom: 3.1, pin: [-41.29, 174.78], label: 'Wellington, NZ' }, chip: 'Wellington',
       q: 'Sitting at 41 degrees south latitude across the Cook Strait, which city is the southernmost capital of a sovereign nation?',
-      opts: ['Wellington', 'Auckland', 'Canberra', 'Buenos Aires', 'Cape Town'],
+      opts: ['Wellington', 'Auckland', 'Canberra', 'Buenos Aires'],
       answer: 'Wellington',
       clue1: 'It is the capital of New Zealand — not its largest city — and sits at the windy southern tip of the North Island.',
       clue2: 'Canberra (Australia) and Buenos Aires (Argentina) both sit closer to the Equator near 35 degrees south.',
@@ -2205,7 +2205,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_istanbul', level: 'extra', theme: 'geo', media: 'map', map: { lat: 41, lon: 29, zoom: 4.1, pin: [41.01, 28.98], label: 'Istanbul, Turkey' }, chip: 'Istanbul',
       q: 'Divided by the narrow Bosphorus Strait, which historic city of over 15 million people sits partly in Europe and partly in Asia?',
-      opts: ['Istanbul', 'Ankara', 'Athens', 'Cairo', 'Bucharest'],
+      opts: ['Istanbul', 'Ankara', 'Athens', 'Cairo'],
       answer: 'Istanbul',
       clue1: 'Known centuries ago as Byzantium and then Constantinople, it is Turkey\'s largest city (though not its capital).',
       clue2: 'Commuters ride ferries and trains across the Bosphorus from one continent to the other every morning.',
@@ -2232,7 +2232,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_atacama', level: 'extra', theme: 'geo', media: 'map', map: { lat: -23.5, lon: -69, zoom: 3.0, pin: [-24.5, -69.25], label: 'Atacama Desert, Chile' }, chip: 'Atacama Desert',
       q: 'Pinched between the high Andes Mountains and the cold Pacific coast of Chile, what is the driest non-polar desert on Earth — used by NASA to test Mars rovers?',
-      opts: ['Atacama Desert', 'Mojave Desert', 'Namib Desert', 'Kalahari Desert', 'Gobi Desert'],
+      opts: ['Atacama Desert', 'Mojave Desert', 'Namib Desert', 'Kalahari Desert'],
       answer: 'Atacama Desert',
       clue1: 'The Andes block moist Atlantic air while the cold Humboldt Current keeps Pacific clouds from dropping rain.',
       clue2: 'Some weather stations in northern Chile have gone decades without a single drop — starting with A.',
@@ -2250,7 +2250,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_his_bisheng', level: 'extra', theme: 'history', media: 'photo', img: 'img/clay_movable_type.jpg', cap: 'Exhibit of Bi Sheng\'s revolving movable-type table at the China Printing Museum', chip: 'Baked clay type',
       q: 'Roughly 400 years before Gutenberg\'s press in Germany, Chinese inventor Bi Sheng crafted the world\'s earliest known movable-type printing blocks. What material did he make them from?',
-      opts: ['Baked clay', 'Cast bronze', 'Carved ivory', 'Lead-tin metal', 'Pressed bamboo'],
+      opts: ['Baked clay', 'Cast bronze', 'Carved ivory', 'Lead-tin metal'],
       answer: 'Baked clay',
       clue1: 'He shaped individual characters out of a soft, earthy material and hardened them in a fire around 1040 CE.',
       clue2: 'It was cheaper and faster to carve than wood or metal — the same ceramic stuff used for pottery bowls.',
@@ -2268,7 +2268,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_his_quarantine', level: 'extra', theme: 'history', media: 'photo', img: 'img/venice.jpg', cap: 'Historic Venetian lagoon and port canals', chip: 'Quarantine (40 days)',
       q: 'In the 1400s, Venice required arriving ships to wait isolated at anchor for 40 days to stop plague outbreaks. What English word comes from that 40-day rule?',
-      opts: ['Quarantine', 'Quartermaster', 'Archipelago', 'Sanctuary', 'Garrison'],
+      opts: ['Quarantine', 'Quartermaster', 'Archipelago', 'Sanctuary'],
       answer: 'Quarantine',
       clue1: 'It means staying safely separated from others for a set time so an illness cannot spread.',
       clue2: 'It comes from the Venetian word "quarantena", built from "quaranta" (forty), starting with "quar-".',
@@ -2295,7 +2295,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_venus', level: 'extra', theme: 'art', media: 'photo', img: 'img/starry_night.jpg', cap: 'Bright morning planet painted near the cypress tree', chip: 'Planet Venus',
       q: 'In "The Starry Night", painted from Saint-Rémy in June 1889, astronomers checked historical sky charts and confirmed the brightest "star" just right of the dark cypress tree is actually which planet?',
-      opts: ['Venus', 'Mars', 'Saturn', 'Mercury', 'Neptune'],
+      opts: ['Venus', 'Mars', 'Saturn', 'Mercury'],
       answer: 'Venus',
       clue1: 'Van Gogh wrote to his brother Theo about gazing at the brilliant "morning star" shining right before dawn.',
       clue2: 'Shrouded in reflective clouds, it is always the brightest planet visible from Earth.',
@@ -2304,7 +2304,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_a440', level: 'extra', theme: 'art', media: 'svg', svg: 'a440_wave', cap: 'Sound wave representing standard concert pitch A4', chip: '440 hertz',
       q: 'Before a concert begins, an orchestra tunes to the A above middle C (A4). Under the modern international standard, how many times per second (hertz) does that note vibrate?',
-      opts: ['440 hertz', '100 hertz', '256 hertz', '512 hertz', '880 hertz'],
+      opts: ['440 hertz', '100 hertz', '256 hertz', '512 hertz'],
       answer: '440 hertz',
       clue1: 'The oboe usually plays this pure note first so strings, brass, and woodwinds all match.',
       clue2: 'It is exactly half of 880 hertz, the A one octave higher.',
@@ -2313,7 +2313,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_binary', level: 'extra', theme: 'words', media: 'svg', svg: 'binary_bits', cap: 'Four-bit binary number 1011 equals 8 + 0 + 2 + 1', chip: '11 in binary',
       q: 'Computers store numbers in binary using only 1s and 0s. With place values 8, 4, 2, and 1 from left to right, what everyday number is 1011?',
-      opts: ['11', '9', '13', '7', '15'],
+      opts: ['11', '9', '13', '7'],
       answer: '11',
       clue1: 'Keep every place value marked with a 1, and skip any place value marked with a 0.',
       clue2: 'Add 8 + 0 + 2 + 1 together carefully.',
@@ -2322,7 +2322,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_mcmxcix', level: 'extra', theme: 'words', media: 'svg', svg: 'roman_year', cap: 'Roman numerals decode M=1000, C=100, X=10, I=1', chip: '1999 (MCMXCIX)',
       q: 'In Roman numerals, M = 1,000, C = 100, X = 10, and I = 1. Remember that a smaller numeral before a larger one subtracts. What year is MCMXCIX?',
-      opts: ['1999', '1989', '1899', '1949', '2009'],
+      opts: ['1999', '1989', '1899', '1949'],
       answer: '1999',
       clue1: 'Split it into four chunks: M (1,000) + CM (900) + XC (90) + IX (9).',
       clue2: 'It was the very last year right before the year 2000.',
@@ -2351,7 +2351,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_dolphin_sleep', level: 'extra', theme: 'animals', media: 'photo', img: 'img/dolphin.jpg', cap: 'Bottlenose dolphin surfacing for a breath', chip: 'Half-brain sleep',
       q: 'Dolphins must consciously remember to rise to the surface to breathe every few minutes. How do they manage to sleep without drowning?',
-      opts: ['Shut down one brain half', 'Anchor under coral reefs', 'Store oxygen in their tail', 'Sleep only in winter months', 'Stop breathing for two days'],
+      opts: ['Shut down one brain half', 'Anchor under coral reefs', 'Store oxygen in their tail', 'Sleep only in winter months'],
       answer: 'Shut down one brain half',
       clue1: 'Scientists call this "unihemispheric slow-wave sleep" — keeping one eye open while the opposite side rests.',
       clue2: 'After a couple of hours, the awake and asleep halves swap jobs so the whole brain gets rest.',
@@ -2360,7 +2360,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_turtle_temp', level: 'extra', theme: 'animals', media: 'photo', img: 'img/sea_turtle.jpg', cap: 'Green sea turtle swimming in warm water', chip: 'Sand temperature',
       q: 'In humans and most mammals, chromosomes decide whether a baby is male or female. In sea turtles and crocodiles, what decides whether a hatchling turns out male or female?',
-      opts: ['Sand temperature', 'Phase of the Moon', 'Saltiness of the sea', 'Size of the eggshell', 'Mother\'s swimming speed'],
+      opts: ['Sand temperature', 'Phase of the Moon', 'Saltiness of the sea', 'Size of the eggshell'],
       answer: 'Sand temperature',
       clue1: 'It depends on the environment surrounding the buried clutch of eggs during the middle of incubation.',
       clue2: 'Remember the phrase "hot chicks, cool dudes" — warmer nests yield females and cooler nests yield males.',
@@ -2369,7 +2369,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_koala_print', level: 'extra', theme: 'animals', media: 'photo', img: 'img/fingerprint.jpg', cap: 'Swirling friction ridges on a human fingertip', chip: 'Koalas',
       q: 'Outside of primates like humans and chimpanzees, which surprising non-primate mammal independently evolved fingerprints so similar to ours they can fool an electron microscope?',
-      opts: ['Koalas', 'Dolphins', 'Elephants', 'Raccoons', 'Kangaroos'],
+      opts: ['Koalas', 'Dolphins', 'Elephants', 'Raccoons'],
       answer: 'Koalas',
       clue1: 'Our last shared ancestor lived over 100 million years ago — this is a textbook case of convergent evolution.',
       clue2: 'This sleepy Australian marsupial needs sensitive, grippy fingers to climb smooth eucalyptus trunks and pick leaves.',
@@ -2387,7 +2387,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_ani_shark_age', level: 'extra', theme: 'animals', media: 'photo', img: 'img/shark.jpg', cap: 'Sharks cruising through ocean water', chip: 'Greenland shark (~400 yrs)',
       q: 'Radiocarbon dating of eye-lens proteins in 2016 revealed the longest-lived vertebrate (animal with a backbone) ever measured — reaching nearly 400 years old. Which animal is it?',
-      opts: ['Greenland shark', 'Galápagos tortoise', 'Bowhead whale', 'Emperor penguin', 'Giant bluefin tuna'],
+      opts: ['Greenland shark', 'Galápagos tortoise', 'Bowhead whale', 'Emperor penguin'],
       answer: 'Greenland shark',
       clue1: 'It glides slowly through near-freezing Arctic waters at roughly one mile per hour, growing less than half an inch a year.',
       clue2: 'It is named after the world\'s largest island and probably does not reach adulthood until past age 100.',
@@ -2396,7 +2396,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_chemo', level: 'extra', theme: 'nature', media: 'photo', img: 'img/hydrothermal_vent.jpg', cap: 'Superheated black smoker vent on the deep ocean floor', chip: 'Crushing water pressure',
       q: 'Water pouring out of deep-sea hydrothermal vents reaches over 700 degrees Fahrenheit (hot enough to melt lead), yet it NEVER boils into steam bubbles. Why?',
-      opts: ['Immense ocean pressure', 'High levels of dissolved salt', 'Freezing currents inside the vent', 'Thick blankets of sulfur algae', 'Zero oxygen on the seafloor'],
+      opts: ['Immense ocean pressure', 'High levels of dissolved salt', 'Freezing currents inside the vent', 'Thick blankets of sulfur algae'],
       answer: 'Immense ocean pressure',
       clue1: 'Water boils at 212 degrees Fahrenheit only at sea-level air pressure; on high mountains it boils at a lower temperature.',
       clue2: 'More than a mile of seawater pressing straight down squeezes the water molecules together so tightly they cannot escape as gas.',
@@ -2423,7 +2423,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_pangea', level: 'extra', theme: 'nature', media: 'photo', img: 'img/ammonite.jpg', cap: 'Ancient marine fossil from the time of shifting continents', chip: 'Alfred Wegener',
       q: 'In 1912, a German meteorologist noticed that South America and Africa fit like puzzle pieces with matching fossils and proposed they once formed a supercontinent called Pangaea. Who was he?',
-      opts: ['Alfred Wegener', 'Charles Lyell', 'Edwin Hubble', 'Gregor Mendel', 'Carl Sagan'],
+      opts: ['Alfred Wegener', 'Charles Lyell', 'Edwin Hubble', 'Gregor Mendel'],
       answer: 'Alfred Wegener',
       clue1: 'Most geologists laughed at his "continental drift" idea for decades because he could not yet explain what pushed the continents.',
       clue2: 'Only in the 1960s, when seafloor spreading proved plate tectonics, was his theory vindicated — his last name starts with W.',
@@ -2432,7 +2432,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_nat_glacier_fresh', level: 'extra', theme: 'nature', media: 'photo', img: 'img/glacier.jpg', cap: 'Glacial ice storing the majority of Earth\'s fresh water', chip: 'Glaciers and ice sheets',
       q: 'Only about 2.5% to 3% of all water on Earth is fresh (not salty). Where is roughly two-thirds of Earth\'s fresh water locked up?',
-      opts: ['Glaciers and ice sheets', 'Deep underground aquifers', 'Great Lakes of North America', 'Amazon and Nile rivers', 'Rain clouds and atmosphere'],
+      opts: ['Glaciers and ice sheets', 'Deep underground aquifers', 'Great Lakes of North America', 'Amazon and Nile rivers'],
       answer: 'Glaciers and ice sheets',
       clue1: 'All the world\'s lakes and rivers put together hold less than 1% of Earth\'s total fresh water.',
       clue2: 'Antarctica and Greenland alone hold vast frozen sheets miles thick.',
@@ -2441,7 +2441,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_jwst_l2', level: 'extra', theme: 'science', media: 'photo', img: 'img/jwst.jpg', cap: 'James Webb Space Telescope orbiting the Sun-Earth L2 point', darkFit: true, chip: 'Lagrange point L2',
       q: 'Unlike the Hubble telescope (which orbits 330 miles above Earth), the James Webb Space Telescope stays parked roughly one million miles away at a special gravity-balanced spot called what?',
-      opts: ['Lagrange point L2', 'Low Earth orbit', 'Kuiper Belt', 'Van Allen ring', 'Roche limit'],
+      opts: ['Lagrange point L2', 'Low Earth orbit', 'Kuiper Belt', 'Van Allen ring'],
       answer: 'Lagrange point L2',
       clue1: 'Here, the Sun, Earth, and Moon all stay lined up on the exact same side of the telescope so its giant sunshield blocks their heat at once.',
       clue2: 'Named after French-Italian mathematician Joseph-Louis Lagrange, it is the second of five balance points.',
@@ -2460,7 +2460,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_sci_brain_energy', level: 'extra', theme: 'science', media: 'svg', svg: 'skeleton', cap: 'Human body showing the skull protecting the energy-hungry brain', chip: 'About 20% of energy',
       q: 'An adult human brain makes up only about 2% of total body weight. Roughly what share of the body\'s total energy (calories and oxygen) does the brain burn at rest?',
-      opts: ['20%', '2%', '5%', '50%', '75%'],
+      opts: ['20%', '2%', '5%', '50%'],
       answer: '20%',
       clue1: 'Even though it is tiny compared to your legs and torso, firing billions of electrical signals nonstop is extraordinarily expensive.',
       clue2: 'Pound for pound, your brain uses roughly ten times more energy than the rest of your body — around one-fifth of the total.',
@@ -2479,7 +2479,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_nemo', level: 'extra', theme: 'geo', media: 'map', map: { lat: -48.9, lon: -123.4, zoom: 1.5, pin: [-48.9, -123.4], label: 'Point Nemo' }, chip: 'Point Nemo',
       q: 'Over 1,670 miles from the nearest tiny island in the South Pacific, this is the remotest spot in any ocean — so the closest humans are often astronauts on the Space Station overhead. What is it called?',
-      opts: ['Point Nemo', 'Cape Horn', 'Bikini Atoll', 'Sargasso Core', 'Tristan Point'],
+      opts: ['Point Nemo', 'Cape Horn', 'Bikini Atoll', 'Sargasso Core'],
       answer: 'Point Nemo',
       clue1: 'It is named after the fictional submarine captain in Jules Verne\'s "Twenty Thousand Leagues Under the Seas" — whose name means "no one" in Latin.',
       clue2: 'Space agencies safely guide retired satellites to splash down in this vast empty zone.',
@@ -2488,7 +2488,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_galapagos', level: 'extra', theme: 'geo', media: 'map', map: { lat: -1, lon: -86, zoom: 3.1, pin: [-0.7, -90.5], label: 'Galápagos Islands' }, chip: 'Ecuador',
       q: 'Straddling the Equator about 600 miles off the west coast of South America, the volcanic Galápagos Islands belong to which country?',
-      opts: ['Ecuador', 'Peru', 'Chile', 'Colombia', 'Costa Rica'],
+      opts: ['Ecuador', 'Peru', 'Chile', 'Colombia'],
       answer: 'Ecuador',
       clue1: 'That country\'s own name is literally the Spanish word for "Equator".',
       clue2: 'Its capital, Quito, sits high in the Andes right next to the Equator line.',
@@ -2497,7 +2497,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_malacca', level: 'extra', theme: 'geo', media: 'map', map: { lat: 3.5, lon: 101.5, zoom: 4.1, pin: [2.5, 101.2], label: 'Strait of Malacca' }, chip: 'Strait of Malacca',
       q: 'Tucked between the Malay Peninsula and the Indonesian island of Sumatra, roughly a quarter of all the world\'s traded goods sail through which busy narrow waterway?',
-      opts: ['Strait of Malacca', 'Strait of Hormuz', 'Bosphorus Strait', 'Bering Strait', 'Strait of Dover'],
+      opts: ['Strait of Malacca', 'Strait of Hormuz', 'Bosphorus Strait', 'Bering Strait'],
       answer: 'Strait of Malacca',
       clue1: 'It is the shortest sea lane linking the Indian Ocean to the South China Sea and the Pacific, passing right beside Singapore.',
       clue2: 'At its tightest point near Singapore it is less than two miles wide — starting with M.',
@@ -2515,7 +2515,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_his_ada', level: 'extra', theme: 'history', media: 'svg', svg: 'ada_engine', cap: 'Punched cards inspired the 1843 Analytical Engine algorithm', chip: 'Ada Lovelace (1843)',
       q: 'In 1843 — a full century before electronic computers existed — who published the first step-by-step algorithm intended for Charles Babbage\'s mechanical Analytical Engine?',
-      opts: ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Katherine Johnson', 'Hedy Lamarr'],
+      opts: ['Ada Lovelace', 'Grace Hopper', 'Alan Turing', 'Katherine Johnson'],
       answer: 'Ada Lovelace',
       clue1: 'She was the daughter of English poet Lord Byron and predicted machines could one day compose music and manipulate symbols, not just crunch numbers.',
       clue2: 'A famous computer programming language created in 1980 was named after her three-letter first name.',
@@ -2524,7 +2524,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_his_concrete', level: 'extra', theme: 'history', media: 'photo', img: 'img/roman_aqueduct.jpg', cap: 'Ancient Roman stone and concrete engineering at Pont du Gard', chip: 'Volcanic ash & quicklime',
       q: 'Modern steel-reinforced concrete often crumbles after 50 to 100 years in seawater, yet 2,000-year-old Roman harbor piers and the Pantheon dome still stand strong. What key ingredient helped them self-heal cracks?',
-      opts: ['Volcanic ash and quicklime', 'Crushed seashells and honey', 'Melted glass and pine sap', 'Powdered iron and whale oil', 'Seaweed paste and charcoal'],
+      opts: ['Volcanic ash and quicklime', 'Crushed seashells and honey', 'Melted glass and pine sap', 'Powdered iron and whale oil'],
       answer: 'Volcanic ash and quicklime',
       clue1: 'Romans quarried powdery "pozzolana" near Mount Vesuvius and mixed it with hot quicklime clasts.',
       clue2: 'When rainwater sneaks into a tiny crack, the trapped lime dissolves and crystallizes right back into solid stone.',
@@ -2533,7 +2533,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_his_katherine', level: 'extra', theme: 'history', media: 'photo', img: 'img/apollo.jpg', cap: 'Apollo 11 Moon landing supported by NASA orbital calculations', darkFit: true, chip: 'Katherine Johnson',
       q: 'Before John Glenn launched into orbit in 1962, he famously asked NASA to have a specific human mathematician double-check the brand-new IBM computer\'s trajectory numbers by hand. Who was she?',
-      opts: ['Katherine Johnson', 'Sally Ride', 'Mae Jemison', 'Dorothy Vaughan', 'Mary Jackson'],
+      opts: ['Katherine Johnson', 'Sally Ride', 'Mae Jemison', 'Dorothy Vaughan'],
       answer: 'Katherine Johnson',
       clue1: 'Known as a "human computer" at Langley Research Center, she also calculated flight paths for Alan Shepard and Apollo 11.',
       clue2: 'She received the Presidential Medal of Freedom in 2015 and was featured in the book and film "Hidden Figures".',
@@ -2542,7 +2542,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_pianoforte', level: 'extra', theme: 'art', media: 'photo', img: 'img/piano_keys.jpg', cap: 'Piano keyboard invented around 1700 in Florence, Italy', chip: 'Soft-loud (pianoforte)',
       q: 'Around 1700, Italian maker Bartolomeo Cristofori invented the piano, giving it the full name "pianoforte" (which later got shortened). What does "pianoforte" literally mean in Italian?',
-      opts: ['Soft-loud', 'Black-white', 'Fast-slow', 'High-low', 'Sweet-strong'],
+      opts: ['Soft-loud', 'Black-white', 'Fast-slow', 'High-low'],
       answer: 'Soft-loud',
       clue1: 'Older harpsichords plucked strings at the exact same volume no matter how hard you pressed a key.',
       clue2: 'In sheet music, "p" (piano) means play softly and "f" (forte) means play loudly.',
@@ -2561,7 +2561,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_stradivari', level: 'extra', theme: 'art', media: 'photo', img: 'img/cello.jpg', cap: 'Wooden bowed string instrument crafted from spruce and maple', chip: 'Antonio Stradivari',
       q: 'Crafted in Cremona, Italy in the late 1600s and early 1700s, the world\'s most famous and valuable violins and cellos carry the name of which master luthier?',
-      opts: ['Antonio Stradivari', 'Wolfgang Mozart', 'Antonio Vivaldi', 'Niccolò Paganini', 'Giuseppe Verdi'],
+      opts: ['Antonio Stradivari', 'Wolfgang Mozart', 'Antonio Vivaldi', 'Niccolò Paganini'],
       answer: 'Antonio Stradivari',
       clue1: 'Out of roughly 1,100 instruments his workshop built, about 650 survive today — some selling for over 15 million dollars.',
       clue2: 'Musicians shorten his Latinized name to a "Stradivarius".',
@@ -2570,7 +2570,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_art_hokusai_blue', level: 'extra', theme: 'art', media: 'photo', img: 'img/great_wave.jpg', cap: 'The Great Wave off Kanagawa (c. 1831), using vivid Prussian blue', chip: 'Prussian blue',
       q: 'Hokusai\'s 1831 print "The Great Wave" dazzled buyers because of a brand-new, fade-resistant synthetic pigment imported from Europe that never faded like traditional indigo. What was that color called?',
-      opts: ['Prussian blue', 'Ultramarine gold', 'Tyrian purple', 'Cobalt vermilion', 'Cerulean ash'],
+      opts: ['Prussian blue', 'Ultramarine gold', 'Tyrian purple', 'Cobalt vermilion'],
       answer: 'Prussian blue',
       clue1: 'Discovered by accident in Berlin around 1706, it was the very first modern synthetic pigment and was far cheaper than crushed lapis lazuli.',
       clue2: 'It is named after the historic northern European kingdom around Berlin, starting with P.',
@@ -2579,7 +2579,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_braille64', level: 'extra', theme: 'words', media: 'photo', img: 'img/braille.jpg', cap: 'Six-dot Braille cell (2 columns by 3 rows)', chip: '64 combinations',
       q: 'A standard Braille cell has 6 dot positions (2 wide by 3 tall), and each dot can either be raised (1) or flat (0). Counting the blank space too, how many total dot patterns are possible?',
-      opts: ['64 patterns', '12 patterns', '32 patterns', '36 patterns', '128 patterns'],
+      opts: ['64 patterns', '12 patterns', '32 patterns', '36 patterns'],
       answer: '64 patterns',
       clue1: 'Just like binary bits, each dot doubles the number of choices: compute 2 × 2 × 2 × 2 × 2 × 2 (2 to the 6th power).',
       clue2: 'Start from 2, 4, 8, 16, 32, and double one last time.',
@@ -2588,7 +2588,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_vowel_order', level: 'extra', theme: 'words', media: 'svg', svg: 'vowels_aeiou', cap: 'Alphabetical vowel puzzle across A, E, I, O, U', chip: 'Facetious',
       q: 'Which of these English words contains all five standard vowels (A, E, I, O, U) — each used exactly once and appearing in exact alphabetical order?',
-      opts: ['Facetious', 'Education', 'Sequoia', 'Equation', 'Dialogue'],
+      opts: ['Facetious', 'Education', 'Sequoia', 'Equation'],
       answer: 'Facetious',
       clue1: 'Test the letters in order: A must come before E, then I, then O, then U.',
       clue2: 'Check the word starting with F and trace its five vowels from left to right.',
@@ -2597,7 +2597,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_oxymoron', level: 'extra', theme: 'words', media: 'svg', svg: 'oxymoron_pair', cap: 'Wordplay pairing opposite meanings together', chip: 'Oxymoron',
       q: 'Phrases like "deafening silence", "jumbo shrimp", and "original copy" tuck two directly opposite words right next to each other. What is that figure of speech called?',
-      opts: ['Oxymoron', 'Hyperbole', 'Alliteration', 'Homonym', 'Palindrome'],
+      opts: ['Oxymoron', 'Hyperbole', 'Alliteration', 'Homonym'],
       answer: 'Oxymoron',
       clue1: 'The word itself is a joke in Ancient Greek: "oxys" means sharp or clever, and "moros" means dull or foolish.',
       clue2: 'Shakespeare used them constantly — like "parting is such sweet sorrow" — starting with "oxy-".',
@@ -2606,7 +2606,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_cacao_money', level: 'extra', theme: 'words', media: 'photo', img: 'img/cacao.jpg', cap: 'Cacao pods whose beans once served as Aztec currency', chip: 'Currency (money)',
       q: 'In the 1500s Aztec Empire, Spanish chroniclers recorded that 100 cacao beans could buy a whole turkey and 3 beans could buy a fresh egg — and clever crooks even made fake beans out of clay. What were cacao beans used as?',
-      opts: ['Everyday money', 'Medical weights', 'Voting ballots', 'Weather dice', 'Postal stamps'],
+      opts: ['Everyday money', 'Medical weights', 'Voting ballots', 'Weather dice'],
       answer: 'Everyday money',
       clue1: 'Because cacao trees only grew in warm tropical lowlands far from the highland capital of Tenochtitlan, the beans were rare, portable, and easy to count.',
       clue2: 'Literally, in Aztec marketplaces, money grew on trees.',
@@ -2615,7 +2615,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_wrd_scale_light', level: 'extra', theme: 'words', media: 'svg', svg: 'lightyear_ruler', cap: 'Measuring astronomical distances in light-years', chip: 'Distance (~6 trillion mi)',
       q: 'Astronomers say the nearest star beyond our Sun (Proxima Centauri) is about 4.24 "light-years" away. What does a light-year actually measure?',
-      opts: ['Distance light travels in a year', 'Time a spaceship needs to arrive', 'Brightness of a giant blue star', 'Age of an expanding galaxy', 'Speed of an orbiting comet'],
+      opts: ['Distance light travels in a year', 'Time a spaceship needs to arrive', 'Brightness of a giant blue star', 'Age of an expanding galaxy'],
       answer: 'Distance light travels in a year',
       clue1: 'Even though the word "year" appears inside it, think of saying "the park is a 10-minute walk away".',
       clue2: 'Light travels 186,000 miles every second — multiply that across a whole year to get nearly 6 trillion miles.',
@@ -3039,7 +3039,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_geo_australia_cap', level: 'hard', theme: 'geo', media: 'map', map: { lat: -27.0, lon: 135.0, zoom: 3.1, pin: [-35.28, 149.13], label: 'Canberra, Australia' }, chip: 'Canberra',
       q: 'Sydney and Melbourne are Australia\'s two biggest cities, yet neither one is its capital. What is the actual capital of Australia?',
-      opts: ['Canberra', 'Sydney', 'Melbourne', 'Perth', 'Brisbane'],
+      opts: ['Canberra', 'Sydney', 'Melbourne', 'Perth'],
       answer: 'Canberra',
       clue1: 'Sydney and Melbourne argued so fiercely over which should be capital that Australia built a brand-new planned city right between them.',
       clue2: 'Located inland in southeastern Australia, its name starts with C.',
@@ -3075,7 +3075,7 @@ window.WQ_DATA = (() => {
     {
       id: 'h_geo_danube', level: 'hard', theme: 'geo', media: 'map', map: { lat: 46.8, lon: 18.0, zoom: 4.0, pin: [47.5, 19.04], route: [[48.0, 8.2], [48.2, 16.4], [47.5, 19.0], [44.8, 20.5], [44.0, 26.0], [45.2, 29.6]], label: 'Danube River (10 countries)' }, chip: 'Danube River',
       q: 'Flowing through or bordering 10 different European countries — more countries than any other river on Earth — which famous river is traced here?',
-      opts: ['Danube River', 'Rhine River', 'Thames River', 'Seine River', 'Volga River'],
+      opts: ['Danube River', 'Rhine River', 'Thames River', 'Seine River'],
       answer: 'Danube River',
       clue1: 'It flows eastward through four national capitals: Vienna, Bratislava, Budapest, and Belgrade before reaching the Black Sea.',
       clue2: 'Composer Johann Strauss wrote a famous waltz about this "Blue" river — starting with D.',
@@ -3131,7 +3131,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_lesotho', level: 'extra', theme: 'geo', media: 'map', map: { lat: -29.5, lon: 26.0, zoom: 4.3, pin: [-29.6, 28.2], label: 'Lesotho' }, chip: 'Lesotho',
       q: 'Completely surrounded on every single side by South Africa, this mountainous kingdom is one of only three enclaved countries on Earth. What is it called?',
-      opts: ['Lesotho', 'Botswana', 'Namibia', 'Zimbabwe', 'Zambia'],
+      opts: ['Lesotho', 'Botswana', 'Namibia', 'Zimbabwe'],
       answer: 'Lesotho',
       clue1: 'Nicknamed the "Kingdom in the Sky", its entire territory sits over 4,500 feet above sea level — the highest lowest-point of any country.',
       clue2: 'Alongside Vatican City and San Marino in Italy, it is the only nation completely inside another country — starting with L.',
@@ -3140,7 +3140,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_caspian', level: 'extra', theme: 'geo', media: 'map', map: { lat: 42.0, lon: 51.0, zoom: 4.0, pin: [41.5, 50.8], label: 'Caspian Sea' }, chip: 'Caspian Sea',
       q: 'Despite its name, this vast saltwater body bordered by five countries between Europe and Asia is actually the largest enclosed lake on Earth by surface area. What is it called?',
-      opts: ['Caspian Sea', 'Black Sea', 'Aral Sea', 'Red Sea', 'Mediterranean Sea'],
+      opts: ['Caspian Sea', 'Black Sea', 'Aral Sea', 'Red Sea'],
       answer: 'Caspian Sea',
       clue1: 'Russia, Kazakhstan, Turkmenistan, Iran, and Azerbaijan all share its coastline, and Europe\'s longest river (the Volga) empties into it.',
       clue2: 'Its water is about one-third as salty as the ocean, and its name starts with C.',
@@ -3149,7 +3149,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_titicaca', level: 'extra', theme: 'geo', media: 'map', map: { lat: -16.0, lon: -69.5, zoom: 4.8, pin: [-15.8, -69.4], label: 'Lake Titicaca' }, chip: 'Lake Titicaca',
       q: 'Perched at 12,500 feet high in the Andes between Peru and Bolivia, what is the world\'s highest large navigable lake?',
-      opts: ['Lake Titicaca', 'Lake Victoria', 'Lake Superior', 'Lake Geneva', 'Lake Como'],
+      opts: ['Lake Titicaca', 'Lake Victoria', 'Lake Superior', 'Lake Geneva'],
       answer: 'Lake Titicaca',
       clue1: 'The indigenous Uros people famously build entire floating islands, homes, and boats on its waters using bundled totora reeds.',
       clue2: 'In the Inca creation story, the sun god Inti emerged from its sparkling waters — starting with T.',
@@ -3158,7 +3158,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_svalbard', level: 'extra', theme: 'geo', media: 'map', map: { lat: 77.0, lon: 16.0, zoom: 3.5, pin: [78.22, 15.63], label: 'Svalbard, Norway' }, chip: 'Svalbard',
       q: 'High above the Arctic Circle inside a frozen mountain, the Global Seed Vault backs up over a million crop seed samples on which Norwegian archipelago?',
-      opts: ['Svalbard', 'Faroe Islands', 'Greenland', 'Azores', 'Aleutian Islands'],
+      opts: ['Svalbard', 'Faroe Islands', 'Greenland', 'Azores'],
       answer: 'Svalbard',
       clue1: 'Polar bears live alongside its tiny town of Longyearbyen, where the Sun never rises for nearly four months of winter.',
       clue2: 'Deep permafrost keeps the vault naturally chilled even if power fails — starting with S.',
@@ -3167,7 +3167,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_horn', level: 'extra', theme: 'geo', media: 'map', map: { lat: -53.0, lon: -69.0, zoom: 3.9, pin: [-55.98, -67.27], route: [[-52.0, -76.5], [-56.4, -67.3], [-52.5, -62.0]], label: 'Cape Horn, Chile' }, chip: 'Cape Horn',
       q: 'Before the Panama Canal opened, sailing ships braved fierce Southern Ocean winds and giant waves rounding this rocky headland at the tip of South America. What is it called?',
-      opts: ['Cape Horn', 'Cape of Good Hope', 'Cape Cod', 'Cape Canaveral', 'Cape Verde'],
+      opts: ['Cape Horn', 'Cape of Good Hope', 'Cape Cod', 'Cape Canaveral'],
       answer: 'Cape Horn',
       clue1: 'Dutch explorers named it in 1616 after their hometown of Hoorn in the Netherlands.',
       clue2: 'It sits on a rocky Chilean island just north of the Drake Passage toward Antarctica.',
@@ -3176,7 +3176,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_hormuz', level: 'extra', theme: 'geo', media: 'map', map: { lat: 26.5, lon: 55.5, zoom: 4.8, pin: [26.6, 56.3], label: 'Strait of Hormuz' }, chip: 'Strait of Hormuz',
       q: 'Narrowing to just 21 miles wide between Iran and Oman, roughly one-fifth of the world\'s seaborne oil passes through which strategic waterway?',
-      opts: ['Strait of Hormuz', 'Strait of Gibraltar', 'Bering Strait', 'Strait of Magellan', 'Dover Strait'],
+      opts: ['Strait of Hormuz', 'Strait of Gibraltar', 'Bering Strait', 'Strait of Magellan'],
       answer: 'Strait of Hormuz',
       clue1: 'It is the only sea passage connecting the Persian Gulf out to the Gulf of Oman and the Arabian Sea.',
       clue2: 'Its name starts with the letter H.',
@@ -3185,7 +3185,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_kiribati', level: 'extra', theme: 'geo', media: 'map', map: { lat: 1.5, lon: -157.4, zoom: 2.3, pin: [1.87, -157.4], route: [[0.0, -179.0], [0.0, -120.0]], label: 'Kiribati' }, chip: 'Kiribati',
       q: 'Spread across millions of square miles of the central Pacific, which coral-atoll nation is the ONLY country on Earth located in all four hemispheres (North, South, East, and West)?',
-      opts: ['Kiribati', 'Fiji', 'Samoa', 'Tonga', 'Maldives'],
+      opts: ['Kiribati', 'Fiji', 'Samoa', 'Tonga'],
       answer: 'Kiribati',
       clue1: 'Its 33 low-lying atolls straddle both the Equator and the 180-degree longitude line.',
       clue2: 'Pronounced "Kee-ree-bass", its name comes from the local spelling of the Gilbert Islands — starting with K.',
@@ -3194,7 +3194,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_bhutan', level: 'extra', theme: 'geo', media: 'map', map: { lat: 27.5, lon: 90.0, zoom: 4.9, pin: [27.5, 90.4], label: 'Bhutan' }, chip: 'Bhutan',
       q: 'Tucked high in the eastern Himalayas between India and China, which landlocked kingdom famously measures "Gross National Happiness" alongside economic output?',
-      opts: ['Bhutan', 'Nepal', 'Laos', 'Mongolia', 'Kyrgyzstan'],
+      opts: ['Bhutan', 'Nepal', 'Laos', 'Mongolia'],
       answer: 'Bhutan',
       clue1: 'Its constitution requires at least 60% of the country to remain covered by forest forever, making it carbon-negative.',
       clue2: 'Locals call it "Druk Yul" (Land of the Thunder Dragon), and its English name starts with B.',
@@ -3203,7 +3203,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_reykjavik', level: 'extra', theme: 'geo', media: 'map', map: { lat: 64.5, lon: -19.0, zoom: 4.4, pin: [64.15, -21.94], label: 'Reykjavík, Iceland' }, chip: 'Reykjavík',
       q: 'Sitting at 64 degrees north latitude near the Arctic Circle, what is the northernmost capital of any sovereign country on Earth?',
-      opts: ['Reykjavík', 'Oslo', 'Helsinki', 'Ottawa', 'Stockholm'],
+      opts: ['Reykjavík', 'Oslo', 'Helsinki', 'Ottawa'],
       answer: 'Reykjavík',
       clue1: 'Its name means "Smoky Bay" in Old Norse — named by Viking settlers who saw steam rising from coastal hot springs.',
       clue2: 'It is the capital of Iceland, starting with R.',
@@ -3212,7 +3212,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_chimborazo', level: 'extra', theme: 'geo', media: 'map', map: { lat: -1.5, lon: -78.5, zoom: 4.9, pin: [-1.47, -78.82], label: 'Mount Chimborazo, Ecuador' }, chip: 'Mount Chimborazo',
       q: 'Because spinning Earth bulges outward at the Equator, the summit of which Ecuadorian volcano is actually farther from Earth\'s center than the top of Mount Everest?',
-      opts: ['Mount Chimborazo', 'Mount Kilimanjaro', 'Mount Fuji', 'Mount Rainier', 'Mont Blanc'],
+      opts: ['Mount Chimborazo', 'Mount Kilimanjaro', 'Mount Fuji', 'Mount Rainier'],
       answer: 'Mount Chimborazo',
       clue1: 'Even though Everest stands higher above sea level, Earth\'s radius at the Equator is about 13 miles wider than at the poles.',
       clue2: 'Sitting just one degree south of the Equator in Ecuador\'s Andes, its name starts with Ch-.',
@@ -3221,7 +3221,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_uzbekistan', level: 'extra', theme: 'geo', media: 'map', map: { lat: 41.0, lon: 64.0, zoom: 4.0, pin: [41.3, 64.6], label: 'Uzbekistan' }, chip: 'Uzbekistan',
       q: 'Along with tiny Liechtenstein in Europe, which Central Asian country is "doubly landlocked" — meaning you must cross at least TWO national borders to reach an open ocean?',
-      opts: ['Uzbekistan', 'Kazakhstan', 'Mongolia', 'Bolivia', 'Afghanistan'],
+      opts: ['Uzbekistan', 'Kazakhstan', 'Mongolia', 'Bolivia'],
       answer: 'Uzbekistan',
       clue1: 'Its Silk Road oasis cities of Samarkand and Bukhara sit in the heart of Central Asia, surrounded by five other landlocked nations.',
       clue2: 'Its name starts with the letter U.',
@@ -3230,7 +3230,7 @@ window.WQ_DATA = (() => {
     {
       id: 'x_geo_victoria_falls', level: 'extra', theme: 'geo', media: 'map', map: { lat: -17.5, lon: 26.0, zoom: 4.6, pin: [-17.92, 25.86], label: 'Victoria Falls (Mosi-oa-Tunya)' }, chip: 'Victoria Falls',
       q: 'Known locally as "Mosi-oa-Tunya" ("The Smoke That Thunders"), this mile-wide curtain of water plunges into a narrow gorge on the Zambezi River between Zambia and Zimbabwe. What is it called?',
-      opts: ['Victoria Falls', 'Niagara Falls', 'Angel Falls', 'Iguazu Falls', 'Yosemite Falls'],
+      opts: ['Victoria Falls', 'Niagara Falls', 'Angel Falls', 'Iguazu Falls'],
       answer: 'Victoria Falls',
       clue1: 'During peak flood season, its rising mist column can be seen from over 12 miles away and feeds a tiny rainforest right across the gorge.',
       clue2: 'Scottish explorer David Livingstone named it in 1855 after a British queen.',
