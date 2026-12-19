@@ -1,6 +1,6 @@
-// Wonder Quiz — 240 Multi-Topic Educational Trivia Questions across 4 Difficulty Levels (60 per tier)
-// 7 Themes x 10 Questions: real verified photographs, LIVE Leaflet relief maps, and bespoke SVG diagrams
-// Every question has 4 or 5 choices, 2 progressive deduction clues on miss, and a surprising "Did You Know?" fact.
+// Wonder Quiz — 307 Multi-Topic Educational Trivia Questions across 4 Difficulty Levels
+// 7 Themes with extra World Maps & Geography: real verified photos, LIVE Leaflet relief maps, and custom SVG diagrams
+// Every question has 4 choices (Easy & Medium) or 4-5 choices (Hard & Extra Hard), 2 clues on miss, and a "Did You Know?" fact.
 
 window.WQ_DATA = (() => {
   function svgBox(bg, inner) {
@@ -352,14 +352,36 @@ window.WQ_DATA = (() => {
       <circle cx="88" cy="108" r="28" fill="#DC2626"/><path d="M88 80v-12" stroke="#247E49" stroke-width="5" stroke-linecap="round"/>
       <ellipse cx="180" cy="112" rx="34" ry="22" fill="#2A8C53"/>
       <polygon points="272,78 292,152 252,152" fill="#EA580C"/><path d="M272 78l-10-14m10 14 10-14" stroke="#247E49" stroke-width="4.5" stroke-linecap="round"/>
-      <text x="180" y="192" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#1E5B32">Which one is NOT a fruit?</text>`)
+      <text x="180" y="192" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="17" fill="#1E5B32">Which one is NOT a fruit?</text>`),
+    odd_compound: svgBox('#FDF4E7', `
+      <rect x="26" y="54" width="118" height="62" rx="16" fill="#FFFFFF" stroke="#D45428" stroke-width="4"/>
+      <text x="85" y="94" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#D45428">SUN</text>
+      <text x="164" y="95" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#1E293B">+</text>
+      <rect x="184" y="54" width="150" height="62" rx="16" fill="#FFFFFF" stroke="#247E49" stroke-width="4"/>
+      <text x="259" y="94" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#247E49">FLOWER</text>
+      <rect x="76" y="138" width="208" height="52" rx="16" fill="#1E669A"/>
+      <text x="180" y="172" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="24" fill="#FFFFFF">=  SUNFLOWER</text>`),
+    homophone_pair: svgBox('#EBF4FC', `
+      <rect x="28" y="56" width="136" height="84" rx="18" fill="#FFFFFF" stroke="#1E669A" stroke-width="4"/>
+      <text x="96" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#1E669A">SUN</text>
+      <text x="180" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="26" fill="#D45428">=</text>
+      <rect x="196" y="56" width="136" height="84" rx="18" fill="#FFFFFF" stroke="#247E49" stroke-width="4"/>
+      <text x="264" y="108" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#247E49">SON</text>
+      <text x="180" y="182" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="16" fill="#586678">Same sound, different meaning</text>`),
+    prefix_un: svgBox('#F3EEFA', `
+      <rect x="28" y="64" width="96" height="74" rx="16" fill="#6E3A99"/>
+      <text x="76" y="112" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="34" fill="#FFFFFF">UN-</text>
+      <text x="148" y="112" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="32" fill="#1E293B">+</text>
+      <rect x="172" y="64" width="160" height="74" rx="16" fill="#FFFFFF" stroke="#1E669A" stroke-width="4"/>
+      <text x="252" y="112" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="30" fill="#1E669A">HAPPY</text>
+      <text x="180" y="180" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" font-size="16" fill="#586678">unhappy · unlock · untie</text>`)
   };
 
   const LEVELS = [
-    { id: 'easy', name: 'Easy', age: 'Ages 4–6', desc: 'Short, playful questions for curious young explorers. Tap the speaker beside any answer to hear it read aloud.' },
-    { id: 'medium', name: 'Medium', age: 'Ages 7–8', desc: 'All topics shuffled together: animals, nature, space, live maps, history, art, and word puzzles.' },
-    { id: 'hard', name: 'Hard', age: 'Ages 9–11', desc: 'Deeper science, geography, history, art, and logic with trickier choices and two helpful clues.' },
-    { id: 'extra', name: 'Extra Hard', age: 'Ages 11+', desc: 'A tough challenge packed with surprising facts and tricky questions that stump plenty of grown-ups.' }
+    { id: 'easy', name: 'Easy', age: 'Ages 4–6', desc: 'Short, playful questions with animals, maps, and everyday wonders. Tap Hear beside any answer to listen.' },
+    { id: 'medium', name: 'Medium', age: 'Ages 6–8', desc: 'Fun 4-choice questions packed with live world maps, animals, space, nature, history, and word puzzles.' },
+    { id: 'hard', name: 'Hard', age: 'Ages 9–11', desc: 'Deeper science, world geography, history, art, and logic with trickier choices and two helpful clues.' },
+    { id: 'extra', name: 'Extra Hard', age: 'Ages 11+', desc: 'A tough challenge packed with surprising world geography and tricky facts that stump plenty of grown-ups.' }
   ];
 
   const THEMES = [
@@ -376,10 +398,10 @@ window.WQ_DATA = (() => {
     // ==================== 1. ANIMALS & WILDLIFE (10) ====================
     {
       id: 'ani_octopus', level: 'medium', theme: 'animals', media: 'photo', img: 'img/octopus.jpg', cap: 'Common octopus on the ocean floor', chip: 'Three hearts',
-      q: 'An octopus has blue blood and an unusual body plan. How many hearts beat inside a single octopus?',
-      opts: ['Three hearts', 'One giant heart', 'Two hearts', 'Eight hearts', 'Zero hearts'],
+      q: 'An octopus has blue blood and an unusual body. How many hearts beat inside one octopus?',
+      opts: ['Three hearts', 'One heart', 'Two hearts', 'Eight hearts'],
       answer: 'Three hearts',
-      clue1: 'It needs extra pumping power because its copper-based blue blood carries less oxygen than red blood.',
+      clue1: 'It needs extra pumping power because its blue blood carries less oxygen than red blood.',
       clue2: 'Two hearts pump blood to its gills, and one more pumps blood to the rest of its body.',
       fact: 'An octopus has three hearts and copper-based blue blood. Even stranger, the heart that pumps blood to its body stops beating while it swims, which is why octopuses prefer crawling.'
     },
@@ -394,10 +416,10 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'ani_hummingbird', level: 'medium', theme: 'animals', media: 'photo', img: 'img/hummingbird.jpg', cap: 'Ruby-throated hummingbird hovering in midair', chip: 'Hover & fly backward',
-      q: 'Hummingbirds beat their wings over 50 times every second. What flight trick can they do that almost no other bird can?',
-      opts: ['Hover in place and fly straight backward', 'Glide nonstop across the Pacific Ocean', 'Dive 500 feet deep underwater for fish', 'Sleep while soaring high above the clouds'],
-      answer: 'Hover in place and fly straight backward',
-      clue1: 'Their shoulder joints swivel like a tiny helicopter rotor so their wings push air on both the forward and back strokes.',
+      q: 'Hummingbirds flap their wings over 50 times every second. What flying trick can they do that almost no other bird can?',
+      opts: ['Hover and fly backward', 'Dive deep underwater', 'Glide across oceans', 'Sleep while flying'],
+      answer: 'Hover and fly backward',
+      clue1: 'Their shoulder joints swivel like tiny helicopter blades so their wings push air forward and back.',
       clue2: 'Think about how they pull their long beak neatly back out of a narrow flower.',
       fact: 'Hummingbirds rotate their wings in a figure-eight pattern, giving them lift on every stroke so they can hover motionless, fly sideways, and even zoom backward.'
     },
@@ -429,10 +451,10 @@ window.WQ_DATA = (() => {
       fact: 'Pangolins are the only mammals completely covered in scales. Their scales are made of keratin — the same protein found in human fingernails — and make up about 20% of their weight.'
     },
     {
-      id: 'ani_cheetah', level: 'medium', theme: 'animals', media: 'photo', img: 'img/cheetah.jpg', cap: 'Cheetah scanning the African savanna', chip: 'Absorb sun glare',
-      q: 'Cheetahs are the fastest land animals on Earth. Why do they have dark black tear-stripe marks running down from their eyes?',
-      opts: ['Absorb bright sunlight glare while hunting', 'Warn hungry lions that they are venomous', 'Trap rainwater to drink in the dry desert', 'Help other cheetahs spot them in the dark'],
-      answer: 'Absorb bright sunlight glare while hunting',
+      id: 'ani_cheetah', level: 'medium', theme: 'animals', media: 'photo', img: 'img/cheetah.jpg', cap: 'Cheetah scanning the African savanna', chip: 'Block sun glare',
+      q: 'Cheetahs are the fastest land animals on Earth. Why do they have dark black tear-lines running down from their eyes?',
+      opts: ['Block bright sun glare', 'Scare away hungry lions', 'Catch desert rainwater', 'See in pitch darkness'],
+      answer: 'Block bright sun glare',
       clue1: 'Baseball and football players sometimes paint dark black strips right under their eyes for the exact same reason.',
       clue2: 'Unlike most big cats, cheetahs hunt in bright daytime sun and need clear vision.',
       fact: 'Those black tear marks soak up harsh daytime glare from the sun, working like natural anti-glare eye black so cheetahs can focus while sprinting up to 60 miles per hour.',
@@ -440,10 +462,10 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'ani_honeybee', level: 'medium', theme: 'animals', media: 'photo', img: 'img/honeybee.jpg', cap: 'Honeybee collecting golden pollen from a flower', chip: 'Waggle dance',
-      q: 'When a scout honeybee finds a patch of great flowers, how does it tell the rest of the hive the exact direction and distance?',
-      opts: ['Performing a figure-eight "waggle dance"', 'Buzzing in rapid Morse-code wing clicks', 'Painting arrows on wax with yellow pollen', 'Flying back and tapping each bee\'s wings', 'Leaving glowing scent trails in the air'],
-      answer: 'Performing a figure-eight "waggle dance"',
-      clue1: 'The scout moves across the vertical honeycomb inside the dark hive, angling its body relative to the sun.',
+      q: 'When a honeybee finds great flowers, how does it tell the rest of the hive where to fly?',
+      opts: ['Waggle dance', 'Loud wing clicks', 'Pollen arrows', 'Tapping each bee'],
+      answer: 'Waggle dance',
+      clue1: 'The scout bee moves in a little figure-eight across the honeycomb inside the dark hive.',
       clue2: 'Scientists named this famous bee signal after the shaking dance step it does in the middle.',
       fact: 'The angle of a bee\'s waggle dance shows the direction to the flowers compared to the sun, and the length of the waggle tells hive-mates how far away the flowers are.',
       tryThis: 'Try walking a tiny figure-eight across the rug and wiggling only in the straight middle — just like a scout bee pointing toward flowers.'
@@ -471,15 +493,15 @@ window.WQ_DATA = (() => {
     // ==================== 2. EARTH & NATURE (10) ====================
     {
       id: 'nat_volcano', level: 'medium', theme: 'nature', media: 'photo', img: 'img/volcano.jpg', cap: 'Glowing molten lava erupting from a volcano', chip: 'Magma vs. lava',
-      q: 'Geologists use two different words for melted rock: magma and lava. What is the difference between them?',
-      opts: ['Magma is underground; lava has reached the surface', 'Lava is hotter and blue; magma is cooler and grey', 'Magma comes from oceans; lava comes from mountains', 'Lava is solid grey ash; magma is melted rock'],
-      answer: 'Magma is underground; lava has reached the surface',
-      clue1: 'Both are the exact same molten rock — the name simply changes based on where the rock is located.',
-      clue2: 'Think of the moment it breaks out of a volcano into the open air.',
-      fact: 'Deep inside Earth\'s crust, molten rock is called magma. The instant it erupts onto Earth\'s surface or ocean floor, scientists call it lava.'
+      q: 'Scientists use two words for melted rock: magma and lava. What is the difference?',
+      opts: ['Magma is underground; lava is on top', 'Lava is blue; magma is gray', 'Magma is cold; lava is hot', 'Lava is solid ash; magma is water'],
+      answer: 'Magma is underground; lava is on top',
+      clue1: 'Both are the exact same hot melted rock — only the location changes the name.',
+      clue2: 'Think of the moment it bursts out of a volcano into the open air.',
+      fact: 'Deep inside Earth\'s crust, melted rock is called magma. The instant it erupts onto Earth\'s surface or ocean floor, scientists call it lava.'
     },
     {
-      id: 'nat_aurora', level: 'medium', theme: 'nature', media: 'photo', img: 'img/aurora.jpg', cap: 'Green and violet aurora ribbons glowing across a night sky', chip: 'Solar particles',
+      id: 'nat_aurora', level: 'hard', theme: 'nature', media: 'photo', img: 'img/aurora.jpg', cap: 'Green and violet aurora ribbons glowing across a night sky', chip: 'Solar particles',
       q: 'What causes the shimmering green and purple curtains of the Northern Lights (aurora borealis) near the poles?',
       opts: ['Solar particles hitting gases in Earth\'s atmosphere', 'Moonlight reflecting off giant floating sea icebergs', 'High-altitude lightning shining through icy clouds', 'Volcanic gases glowing in the cold polar night air'],
       answer: 'Solar particles hitting gases in Earth\'s atmosphere',
@@ -489,11 +511,11 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'nat_sequoia', level: 'medium', theme: 'nature', media: 'photo', img: 'img/sequoia.jpg', cap: 'Giant sequoia trees in California\'s Sierra Nevada', chip: 'Forest fires',
-      q: 'Giant sequoia trees in California can live over 3,000 years. Surprisingly, what natural event helps their cones open and release seeds?',
-      opts: ['Forest fires that heat their woody cones open', 'Heavy summer hailstorms that crack their cones', 'Strong earthquakes that shake their seeds loose', 'Hungry mountain bears that chew open each cone'],
-      answer: 'Forest fires that heat their woody cones open',
-      clue1: 'Their spongy bark is over two feet thick and flame-resistant, protecting the adult tree while clearing away shady brush.',
-      clue2: 'The heat dries and pops open the woody cones so seeds can drop into fresh sunny ash.',
+      q: 'Giant sequoia trees in California can live over 3,000 years. What surprising event helps their cones pop open and drop seeds?',
+      opts: ['Forest fires', 'Heavy hailstorms', 'Big earthquakes', 'Hungry mountain bears'],
+      answer: 'Forest fires',
+      clue1: 'Their spongy bark is over two feet thick so low flames do not hurt the grown-up tree.',
+      clue2: 'Rising heat dries and pops open the woody cones so seeds rain down onto fresh sunny ash.',
       fact: 'Thick fire-resistant bark protects giant sequoias during low forest fires. The rising heat dries out their cones so seeds rain down onto sunlit, nutrient-rich ash.'
     },
     {
@@ -507,11 +529,11 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'nat_coral', level: 'medium', theme: 'nature', media: 'photo', img: 'img/coral_reef.jpg', cap: 'Colorful coral colonies at Flynn Reef on the Great Barrier Reef', chip: 'Tiny living animals',
-      q: 'Coral reefs look like colorful underwater rocks and plants, but what are corals actually?',
-      opts: ['Colonies of thousands of tiny living animals', 'Hardened ocean mushrooms and sea fungi', 'Painted volcanic stones shaped by tides', 'Underwater cactus trees with rocky bark'],
-      answer: 'Colonies of thousands of tiny living animals',
-      clue1: 'Each tiny polyp has a ring of stinging tentacles — making corals close cousins of jellyfish and sea anemones.',
-      clue2: 'They build hard limestone skeletons around their soft animal bodies over centuries.',
+      q: 'Coral reefs look like colorful underwater rocks and plants. What are corals actually?',
+      opts: ['Tiny living animals', 'Ocean mushrooms', 'Painted volcano rocks', 'Underwater cactus trees'],
+      answer: 'Tiny living animals',
+      clue1: 'Each tiny polyp has little stinging tentacles — making corals cousins of jellyfish.',
+      clue2: 'Thousands of them live together and build hard rocky skeletons around their soft bodies.',
       fact: 'Reef-building corals are colonies of tiny animals called polyps. Microscopic algae live right inside their tissues, giving corals bright colors and making food from sunlight.'
     },
     {
@@ -524,12 +546,12 @@ window.WQ_DATA = (() => {
       fact: 'Earth\'s continents slowly drift on tectonic plates. When plates collide, ancient seafloors full of marine fossils crumple and rise thousands of feet into the sky.'
     },
     {
-      id: 'nat_geyser', level: 'medium', theme: 'nature', media: 'photo', img: 'img/geyser.jpg', cap: 'Old Faithful geyser erupting in Yellowstone National Park', chip: 'Volcanic steam',
-      q: 'What shoots boiling water over 100 feet into the air at Yellowstone\'s Old Faithful geyser?',
-      opts: ['Underground water heated by volcanic rock into steam', 'High-pressure ocean tides flowing beneath Wyoming', 'Hidden water pipes pumped by park rangers underground', 'Melting glacier rivers rushing through narrow caves'],
-      answer: 'Underground water heated by volcanic rock into steam',
-      clue1: 'Yellowstone sits right on top of a huge hot volcanic chamber deep beneath the ground.',
-      clue2: 'When trapped water boils into expanding steam inside narrow rocky pipes, it blasts out like a shaken soda bottle.',
+      id: 'nat_geyser', level: 'medium', theme: 'nature', media: 'photo', img: 'img/geyser.jpg', cap: 'Old Faithful geyser erupting in Yellowstone National Park', chip: 'Underground steam',
+      q: 'What blasts hot water over 100 feet into the sky at Yellowstone\'s Old Faithful geyser?',
+      opts: ['Underground volcanic steam', 'High ocean tides', 'Hidden park water pipes', 'Melting snow tunnels'],
+      answer: 'Underground volcanic steam',
+      clue1: 'Yellowstone sits right on top of super-hot volcanic rock deep beneath the ground.',
+      clue2: 'When trapped water boils into steam inside narrow rock pipes, it shoots up like a shaken soda bottle.',
       fact: 'Rain and snow seep down cracks in Yellowstone\'s rock, heat up above volcanic magma, and flash into steam that blasts boiling water skyward roughly every 90 minutes.'
     },
     {
@@ -551,7 +573,7 @@ window.WQ_DATA = (() => {
       fact: 'The Pacific Ring of Fire traces the edges where the giant Pacific tectonic plate grinds and dives beneath neighboring plates, triggering most of Earth\'s volcanoes and earthquakes.'
     },
     {
-      id: 'nat_water', level: 'medium', theme: 'nature', media: 'svg', svg: 'water_cycle', cap: 'Water evaporating, forming clouds, and falling back as rain',
+      id: 'nat_water', level: 'hard', theme: 'nature', media: 'svg', svg: 'water_cycle', cap: 'Water evaporating, forming clouds, and falling back as rain',
       q: 'In the water cycle, what is the scientific word for invisible water vapor cooling high in the sky to form liquid cloud droplets?',
       opts: ['Condensation', 'Evaporation', 'Erosion', 'Photosynthesis', 'Gravity'],
       answer: 'Condensation',
@@ -572,34 +594,34 @@ window.WQ_DATA = (() => {
       fact: 'Uranus is tilted almost completely sideways, probably from a colossal collision billions of years ago. As a result, each pole gets 42 straight years of sunlight followed by 42 years of darkness.'
     },
     {
-      id: 'sci_saturn', level: 'medium', theme: 'science', media: 'photo', img: 'img/saturn.jpg', cap: 'Saturn and its gleaming rings seen by the Cassini spacecraft', darkFit: true, chip: 'Ice & rock rings',
-      q: 'Saturn\'s famous gleaming rings stretch nearly three-quarters of the way from Earth to the Moon. What are they mostly made of?',
-      opts: ['Billions of chunks of water ice and rock', 'Solid hoops of shiny gold metal', 'Swirling bands of glowing orange fire', 'Thick clouds of swirling yellow dust'],
-      answer: 'Billions of chunks of water ice and rock',
-      clue1: 'Because they reflect sunlight so brightly, astronomers realized they must be mostly frozen and shiny rather than dark soot.',
-      clue2: 'The pieces range from tiny frost grains up to house-sized ice boulders orbiting together.',
+      id: 'sci_saturn', level: 'medium', theme: 'science', media: 'photo', img: 'img/saturn.jpg', cap: 'Saturn and its gleaming rings seen by the Cassini spacecraft', darkFit: true, chip: 'Ice and rock',
+      q: 'Saturn\'s famous shiny rings stretch across space for thousands of miles. What are they mostly made of?',
+      opts: ['Chunks of ice and rock', 'Solid hoops of gold', 'Bands of glowing fire', 'Thick yellow clouds'],
+      answer: 'Chunks of ice and rock',
+      clue1: 'Because they reflect sunlight so brightly, scientists realized they must be mostly frozen and shiny.',
+      clue2: 'The pieces range from tiny frost specks up to house-sized ice boulders orbiting together.',
       fact: 'Saturn\'s rings are over 90% water ice mixed with rocky dust. Even though they span 175,000 miles across, in most places they are thinner than a three-story house.'
     },
     {
-      id: 'sci_mars', level: 'medium', theme: 'science', media: 'photo', img: 'img/mars.jpg', cap: 'Rusty red deserts and canyons of Mars', darkFit: true, chip: 'Iron oxide rust',
-      q: 'Why does Mars glow rusty red-orange in our night sky?',
-      opts: ['Its surface dust is full of iron oxide (rust)', 'Its entire surface is covered in hot lava', 'Thick orange dust storms hide blue oceans', 'Red mineral clouds trap sunlight above it'],
-      answer: 'Its surface dust is full of iron oxide (rust)',
-      clue1: 'Leave a steel bicycle chain out in the rain and oxygen turns the iron into this exact same reddish compound.',
-      clue2: 'Mars is cold and dry today, coated in fine rusty iron dust.',
+      id: 'sci_mars', level: 'medium', theme: 'science', media: 'photo', img: 'img/mars.jpg', cap: 'Rusty red deserts and canyons of Mars', darkFit: true, chip: 'Rusty iron dust',
+      q: 'Why does the planet Mars glow rusty red-orange in our night sky?',
+      opts: ['Rusty red iron dust', 'Hot flowing lava', 'Orange ocean water', 'Red storm clouds'],
+      answer: 'Rusty red iron dust',
+      clue1: 'Leave a steel bike chain out in the rain and air turns the iron into this exact reddish color.',
+      clue2: 'Mars is cold and dry today, coated in fine reddish dust full of iron rust.',
       fact: 'Martian rocks contain lots of iron that reacted with oxygen billions of years ago, coating the planet in fine iron-oxide dust — literally rust. Mars is also home to Olympus Mons, a volcano nearly three times taller than Mount Everest.'
     },
     {
-      id: 'sci_jupiter', level: 'medium', theme: 'science', media: 'photo', img: 'img/jupiter.jpg', cap: 'Swirling clouds and Great Red Spot on Jupiter', darkFit: true, chip: 'Great Red Spot storm',
-      q: 'What is the famous Great Red Spot on Jupiter, which is wide enough to swallow the entire planet Earth?',
-      opts: ['Giant hurricane-like storm', 'Towering erupting volcano', 'Deep red asteroid crater', 'Frozen sea of red methane'],
-      answer: 'Giant hurricane-like storm',
-      clue1: 'Jupiter is a gas giant with no solid rocky surface at all — only deep swirling layers of gas and clouds.',
-      clue2: 'Astronomers with telescopes have watched this towering whirlwind spin for nearly 200 years.',
+      id: 'sci_jupiter', level: 'medium', theme: 'science', media: 'photo', img: 'img/jupiter.jpg', cap: 'Swirling clouds and Great Red Spot on Jupiter', darkFit: true, chip: 'Giant swirling storm',
+      q: 'Jupiter has a famous Great Red Spot wide enough to swallow the whole Earth. What is it?',
+      opts: ['Giant swirling storm', 'Towering red volcano', 'Deep asteroid crater', 'Frozen red ocean'],
+      answer: 'Giant swirling storm',
+      clue1: 'Jupiter is a gas giant with no solid rocky ground at all — only deep swirling layers of clouds.',
+      clue2: 'Astronomers with telescopes have watched this giant hurricane spin for nearly 200 years.',
       fact: 'Jupiter\'s Great Red Spot is a colossal high-pressure storm with winds over 250 miles per hour. Because Jupiter has no solid land to slow storms down, it has raged for centuries.'
     },
     {
-      id: 'sci_iss', level: 'medium', theme: 'science', media: 'photo', img: 'img/iss.jpg', cap: 'The International Space Station orbiting high above Earth', darkFit: true, chip: '16 sunrises/day',
+      id: 'sci_iss', level: 'hard', theme: 'science', media: 'photo', img: 'img/iss.jpg', cap: 'The International Space Station orbiting high above Earth', darkFit: true, chip: '16 sunrises/day',
       q: 'Astronauts aboard the International Space Station orbit Earth at 17,500 miles per hour. Roughly how many sunrises do they see every 24 hours?',
       opts: ['16 sunrises every day', '1 sunrise, just like on Earth', '2 sunrises every day', '100 sunrises every day'],
       answer: '16 sunrises every day',
@@ -609,8 +631,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'sci_eclipse', level: 'medium', theme: 'science', media: 'photo', img: 'img/eclipse.jpg', cap: 'Total solar eclipse showing the Sun\'s glowing corona', darkFit: true, chip: 'Moon',
-      q: 'What lines up directly between the Earth and the Sun to cause a total solar eclipse?',
-      opts: ['Moon', 'Venus', 'Mars', 'Halley\'s Comet', 'Giant storm cloud'],
+      q: 'What moves directly between Earth and the Sun to cause a total solar eclipse?',
+      opts: ['Moon', 'Venus', 'Mars', 'Giant storm cloud'],
       answer: 'Moon',
       clue1: 'Even though the Sun is 400 times wider, this nearby neighbor happens to be about 400 times closer to Earth.',
       clue2: 'Its shadow sweeps across Earth in daylight, turning noon into twilight for a few minutes.',
@@ -646,8 +668,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'sci_microscope', level: 'medium', theme: 'science', media: 'photo', img: 'img/dna.jpg', cap: 'Optical laboratory microscope', chip: 'Living cells',
-      q: 'Under a microscope like this one, scientists can see the tiny living building blocks that make up every plant, animal, and person. What are they called?',
-      opts: ['Cells', 'Crystals', 'Spores', 'Fibers', 'Pollen'],
+      q: 'Under a microscope, scientists can see the tiny living building blocks that make up every plant, animal, and person. What are they called?',
+      opts: ['Cells', 'Crystals', 'Seeds', 'Pollen'],
       answer: 'Cells',
       clue1: 'Scientist Robert Hooke named them in 1665 after looking at thin cork under a microscope and thinking the tiny boxes looked like monks\' rooms.',
       clue2: 'Your own body is built out of roughly 30 trillion of these microscopic units.',
@@ -657,8 +679,8 @@ window.WQ_DATA = (() => {
     // ==================== 4. WORLD GEOGRAPHY (10 — 6 LIVE LEAFLET MAPS + 4 LANDMARK PHOTOS) ====================
     {
       id: 'geo_amazon', level: 'medium', theme: 'geo', media: 'map', map: { lat: -10, lon: -60, zoom: 1.9, pin: [-3.1, -60.0], label: 'Amazon River, South America' },
-      q: 'Look at this South American map pin. Which mighty river here carries more fresh water to the ocean than any other river on Earth?',
-      opts: ['Amazon River', 'Nile River', 'Mississippi River', 'Danube River', 'Yangtze River'],
+      q: 'Look at this pin in South America. Which huge river here carries more fresh water to the ocean than any other river on Earth?',
+      opts: ['Amazon River', 'Nile River', 'Mississippi River', 'Yangtze River'],
       answer: 'Amazon River',
       clue1: 'It winds eastward from the Andes Mountains right through the world\'s largest tropical rainforest in Brazil.',
       clue2: 'It shares its name with a giant rainforest — and starts with the first letter of the alphabet.',
@@ -675,8 +697,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'geo_greenland', level: 'medium', theme: 'geo', media: 'map', map: { lat: 64, lon: -42, zoom: 1.9, pin: [70.0, -40.0], label: 'Greenland' },
-      q: 'This massive icy land in the far North Atlantic is the largest island on Earth. What is it called?',
-      opts: ['Greenland', 'Iceland', 'Madagascar', 'New Guinea', 'Borneo'],
+      q: 'This massive icy land in the North Atlantic is the largest island on Earth. What is it called?',
+      opts: ['Greenland', 'Iceland', 'Madagascar', 'Hawaii'],
       answer: 'Greenland',
       clue1: 'Despite its colorful name, about 80% of this island is covered by a mile-thick sheet of white ice.',
       clue2: 'Viking explorer Erik the Red gave it an inviting leafy-sounding name to attract settlers.',
@@ -694,7 +716,7 @@ window.WQ_DATA = (() => {
     {
       id: 'geo_australia', level: 'medium', theme: 'geo', media: 'map', map: { lat: -25, lon: 134, zoom: 2.2, pin: [-25.3, 131.0], label: 'Australia' },
       q: 'Which place shown on this map is BOTH a single country AND its own continent?',
-      opts: ['Australia', 'Antarctica', 'Brazil', 'India', 'New Zealand'],
+      opts: ['Australia', 'Antarctica', 'Brazil', 'India'],
       answer: 'Australia',
       clue1: 'It sits in the Southern Hemisphere and is home to kangaroos, koalas, platypuses, and the Great Barrier Reef.',
       clue2: 'It is the smallest of the seven continents — and one entire nation covers it.',
@@ -711,15 +733,15 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'geo_everest', level: 'medium', theme: 'geo', media: 'photo', img: 'img/everest.jpg', cap: 'Mount Everest rising above the Himalayas',
-      q: 'Mount Everest rises 29,032 feet above sea level, making it the tallest mountain above sea level on Earth. Which Asian mountain range is it part of?',
-      opts: ['Himalayas', 'Alps', 'Andes', 'Rocky Mountains', 'Appalachians'],
+      q: 'Mount Everest is the tallest mountain above sea level on Earth. Which Asian mountain range is it part of?',
+      opts: ['Himalayas', 'Alps', 'Andes', 'Rocky Mountains'],
       answer: 'Himalayas',
       clue1: 'This giant mountain wall stretches along the border between Nepal, Tibet, and India.',
       clue2: 'Its name comes from ancient Sanskrit words meaning "Home of Snow" — starting with H.',
       fact: 'Mount Everest sits in the Himalayas on the border of Nepal and Tibet. In Nepali it is called Sagarmatha, and in Tibetan it is called Chomolungma ("Goddess Mother of the World").'
     },
     {
-      id: 'geo_machu', level: 'medium', theme: 'geo', media: 'photo', img: 'img/machu_picchu.jpg', cap: 'Stone terraces of Machu Picchu high in Peru\'s Andes Mountains', chip: 'Inca',
+      id: 'geo_machu', level: 'hard', theme: 'geo', media: 'photo', img: 'img/machu_picchu.jpg', cap: 'Stone terraces of Machu Picchu high in Peru\'s Andes Mountains', chip: 'Inca',
       q: 'High in the misty Andes Mountains of Peru, which ancient civilization built this famous stone city of Machu Picchu?',
       opts: ['Inca', 'Maya', 'Aztec', 'Ancient Egyptians'],
       answer: 'Inca',
@@ -738,8 +760,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'geo_venice', level: 'medium', theme: 'geo', media: 'photo', img: 'img/venice.jpg', cap: 'Boats gliding down the Grand Canal in Venice, Italy',
-      q: 'This famous Italian city is built across over 100 small islands where boats and water buses replace cars along winding canals. Which city is it?',
-      opts: ['Venice', 'Rome', 'Florence', 'Milan', 'Naples'],
+      q: 'Which famous city in Italy uses boats and winding water canals instead of regular car roads?',
+      opts: ['Venice', 'Rome', 'Paris', 'London'],
       answer: 'Venice',
       clue1: 'Over 400 footbridges link its islands together, and sleek black rowing boats called gondolas glide past its palaces.',
       clue2: 'It sits in a sheltered lagoon in northeastern Italy and starts with the letter V.',
@@ -766,7 +788,7 @@ window.WQ_DATA = (() => {
       fact: 'The Rosetta Stone carries the same royal decree in three scripts: Egyptian hieroglyphs, everyday Demotic, and Ancient Greek. Using royal names in ovals called cartouches, scholar Jean-François Champollion cracked the code in 1822.'
     },
     {
-      id: 'his_gutenberg', level: 'medium', theme: 'history', media: 'photo', img: 'img/printing_press.jpg', cap: 'Historic wooden printing press with movable metal type', chip: 'Copied by hand',
+      id: 'his_gutenberg', level: 'hard', theme: 'history', media: 'photo', img: 'img/printing_press.jpg', cap: 'Historic wooden printing press with movable metal type', chip: 'Copied by hand',
       q: 'In the 1440s, Johannes Gutenberg changed world history by building a mechanical printing press with movable metal letters. Before that, how were books in Europe made?',
       opts: ['Copied one page at a time by hand', 'Typed on early brass typewriters', 'Printed with giant rubber stamps', 'Photographed onto glass plates'],
       answer: 'Copied one page at a time by hand',
@@ -776,17 +798,17 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'his_wright', level: 'medium', theme: 'history', media: 'photo', img: 'img/wright_flyer.jpg', cap: 'The Wright Flyer lifting off at Kitty Hawk, North Carolina, 1903',
-      q: 'In December 1903, Orville and Wilbur Wright made the first powered airplane flight at Kitty Hawk, North Carolina. What did they build and repair for a living before airplanes?',
-      opts: ['Bicycles', 'Steam locomotives', 'Sailing ships', 'Grand pianos', 'Pocket watches'],
+      q: 'Before inventing the first powered airplane in 1903, what did the Wright brothers build and fix in their shop?',
+      opts: ['Bicycles', 'Steam trains', 'Sailing ships', 'Grand pianos'],
       answer: 'Bicycles',
-      clue1: 'Their shop in Dayton, Ohio taught them how to build super-light frames, chains, and how leaning helps steer a balancing machine.',
+      clue1: 'Their shop in Dayton, Ohio taught them how to build light frames, chains, and steering machines.',
       clue2: 'Think of a two-wheeled human-powered vehicle.',
       fact: 'The Wright brothers ran a bicycle shop in Dayton, Ohio. Their first flight lasted just 12 seconds and covered 120 feet — shorter than the wingspan of a modern jumbo jet.'
     },
     {
       id: 'his_apollo', level: 'medium', theme: 'history', media: 'photo', img: 'img/apollo.jpg', cap: 'Buzz Aldrin on the Moon during Apollo 11, July 1969 (with Neil Armstrong reflected in his visor)', darkFit: true, chip: 'Neil Armstrong',
-      q: 'In July 1969, who became the first human being to step onto the surface of the Moon during Apollo 11?',
-      opts: ['Neil Armstrong', 'Yuri Gagarin', 'Sally Ride', 'Galileo Galilei', 'John Glenn'],
+      q: 'In July 1969, who became the very first person to walk on the Moon?',
+      opts: ['Neil Armstrong', 'Sally Ride', 'John Glenn', 'Galileo Galilei'],
       answer: 'Neil Armstrong',
       clue1: 'As his boot touched the dusty lunar soil, he spoke the famous words: "That\'s one small step for a man, one giant leap for mankind."',
       clue2: 'He landed the Eagle module alongside Buzz Aldrin, and his last name means "strong arm".',
@@ -802,7 +824,7 @@ window.WQ_DATA = (() => {
       fact: 'The Terracotta Army includes over 8,000 clay soldiers, 130 chariots, and 670 horses made for Emperor Qin Shi Huang — the ruler who unified China and linked early sections of the Great Wall.'
     },
     {
-      id: 'his_colosseum', level: 'medium', theme: 'history', media: 'photo', img: 'img/colosseum.jpg', cap: 'The Colosseum amphitheater in Rome, Italy', chip: 'Sunshade awning',
+      id: 'his_colosseum', level: 'hard', theme: 'history', media: 'photo', img: 'img/colosseum.jpg', cap: 'The Colosseum amphitheater in Rome, Italy', chip: 'Sunshade awning',
       q: 'Finished in 80 CE, the Roman Colosseum could seat over 50,000 spectators — and it even had a giant retractable canvas awning overhead. What was the awning for?',
       opts: ['Shade the crowd from the hot Italian sun', 'Catch rainwater for indoor swimming races', 'Launch hot-air balloons above the stadium', 'Bounce echoes so speakers sounded louder'],
       answer: 'Shade the crowd from the hot Italian sun',
@@ -820,7 +842,7 @@ window.WQ_DATA = (() => {
       fact: 'Tyrannosaurus rex lived near the very end of the Cretaceous Period, about 68 to 66 million years ago. That means T. rex is closer in time to you today than it was to Stegosaurus.'
     },
     {
-      id: 'his_silkroad', level: 'medium', theme: 'history', media: 'map', map: { lat: 36, lon: 68, zoom: 1.4, pin: [39.65, 66.96], route: [[34.26, 108.94], [40.14, 94.66], [39.47, 75.99], [39.65, 66.96], [35.69, 51.39], [41.01, 28.98]], label: 'The Silk Road' }, chip: 'Silk Road',
+      id: 'his_silkroad', level: 'hard', theme: 'history', media: 'map', map: { lat: 36, lon: 68, zoom: 1.4, pin: [39.65, 66.96], route: [[34.26, 108.94], [40.14, 94.66], [39.47, 75.99], [39.65, 66.96], [35.69, 51.39], [41.01, 28.98]], label: 'The Silk Road' }, chip: 'Silk Road',
       q: 'For over 1,500 years, camel caravans carried silk, spices, paper, and ideas across Asia between China and the Mediterranean. What were these famous trade routes called?',
       opts: ['Silk Road', 'Oregon Trail', 'Pony Express', 'Spice Highway'],
       answer: 'Silk Road',
@@ -830,8 +852,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'his_olympics', level: 'medium', theme: 'history', media: 'map', map: { lat: 38.5, lon: 22.0, zoom: 3.4, pin: [37.64, 21.63], label: 'Olympia, Greece' },
-      q: 'The very first Olympic Games were held nearly 2,800 years ago at this site shown on the map — where winners received a wreath of olive leaves. Which country is it?',
-      opts: ['Greece', 'Egypt', 'Spain', 'Turkey', 'Sweden'],
+      q: 'The very first Olympic Games were held long ago at this spot on the map, where winners wore olive leaf crowns. Which country is it?',
+      opts: ['Greece', 'Egypt', 'Spain', 'Sweden'],
       answer: 'Greece',
       clue1: 'The festival took place in a sanctuary called Olympia every four years in honor of Zeus.',
       clue2: 'Look at the sunny Mediterranean peninsula south of the Balkans.',
@@ -841,8 +863,8 @@ window.WQ_DATA = (() => {
     // ==================== 6. ART, MUSIC & MYTH (10) ====================
     {
       id: 'art_starry', level: 'medium', theme: 'art', media: 'photo', img: 'img/starry_night.jpg', cap: 'The Starry Night (1889), oil on canvas',
-      q: 'Who painted this swirling night sky masterpiece, "The Starry Night", in 1889?',
-      opts: ['Vincent van Gogh', 'Pablo Picasso', 'Claude Monet', 'Frida Kahlo', 'Michelangelo'],
+      q: 'Who painted this famous swirling night sky picture, "The Starry Night"?',
+      opts: ['Vincent van Gogh', 'Leonardo da Vinci', 'Pablo Picasso', 'Claude Monet'],
       answer: 'Vincent van Gogh',
       clue1: 'This Dutch artist loved thick, energetic brushstrokes of bright yellow and deep cobalt blue — and also painted famous sunflowers.',
       clue2: 'His last name starts with "van" and is pronounced "van Go" in English.',
@@ -858,7 +880,7 @@ window.WQ_DATA = (() => {
       fact: 'Katsushika Hokusai carved "The Great Wave" as part of a series called "Thirty-Six Views of Mount Fuji". Because woodblocks could be inked and stamped repeatedly, thousands of prints were sold for the price of a bowl of noodles.'
     },
     {
-      id: 'art_mona', level: 'medium', theme: 'art', media: 'photo', img: 'img/mona_lisa.jpg', cap: 'Mona Lisa (c. 1503–1519) by Leonardo da Vinci',
+      id: 'art_mona', level: 'hard', theme: 'art', media: 'photo', img: 'img/mona_lisa.jpg', cap: 'Mona Lisa (c. 1503–1519) by Leonardo da Vinci',
       q: 'Leonardo da Vinci painted the mysterious smile of the "Mona Lisa" over 500 years ago. Which world-famous museum in Paris displays it today?',
       opts: ['Louvre', 'Smithsonian', 'British Museum', 'Prado'],
       answer: 'Louvre',
@@ -867,7 +889,7 @@ window.WQ_DATA = (() => {
       fact: 'Leonardo da Vinci kept the Mona Lisa with him for years, adding ultra-thin layers of paint to blend soft shadows around her eyes and smile. Today millions of visitors see it behind bulletproof glass at the Louvre in Paris.'
     },
     {
-      id: 'art_parthenon', level: 'medium', theme: 'art', media: 'photo', img: 'img/parthenon.jpg', cap: 'The Parthenon temple atop the Acropolis in Athens', chip: 'Athena',
+      id: 'art_parthenon', level: 'hard', theme: 'art', media: 'photo', img: 'img/parthenon.jpg', cap: 'The Parthenon temple atop the Acropolis in Athens', chip: 'Athena',
       q: 'Built on a rocky hilltop in Athens, the ancient Parthenon honored which Greek goddess of wisdom and crafts?',
       opts: ['Athena', 'Artemis', 'Hera', 'Aphrodite', 'Demeter'],
       answer: 'Athena',
@@ -914,8 +936,8 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'art_notes', level: 'medium', theme: 'art', media: 'svg', svg: 'music_staff', cap: 'The seven letter names of the Western musical alphabet', chip: 'Note A',
-      q: 'In Western music, the musical alphabet uses seven letter names from A to G. What note comes immediately after G?',
-      opts: ['Note A', 'Note H', 'Note M', 'Note Z', 'Silent beat'],
+      q: 'The musical alphabet uses only seven letters, from A to G. What note comes right after G?',
+      opts: ['Note A', 'Note H', 'Note M', 'Note Z'],
       answer: 'Note A',
       clue1: 'Look at a piano keyboard — the exact same pattern of white and black keys repeats over and over from left to right.',
       clue2: 'When you reach G, the cycle loops right back to the very first letter.',
@@ -934,16 +956,16 @@ window.WQ_DATA = (() => {
     // ==================== 7. WORDS, LOGIC & ODD FACTS (10 — ALL CRISP CUSTOM SVG PUZZLES) ====================
     {
       id: 'wrd_palindrome', level: 'medium', theme: 'words', media: 'svg', svg: 'palindrome', cap: 'Words that read identically forward and backward',
-      q: 'Words like "racecar", "level", and "kayak" spell the exact same thing forward and backward. What is the special name for a word like that?',
-      opts: ['Palindrome', 'Synonym', 'Acronym', 'Metaphor', 'Tongue-twister'],
+      q: 'Words like "racecar", "level", and "kayak" spell the exact same thing forward and backward. What is a word like that called?',
+      opts: ['Palindrome', 'Rhyme', 'Synonym', 'Nickname'],
       answer: 'Palindrome',
       clue1: 'Its name comes from ancient Greek words meaning "running back again".',
-      clue2: 'Numbers like 12321 and whole sentences like "Taco cat" can be one too — and the word starts with P.',
+      clue2: 'Numbers like 12321 and phrases like "Taco cat" can be one too — and the word starts with P.',
       fact: 'Palindromes work with words, dates, and even whole phrases like "Never odd or even" and "Was it a car or a cat I saw?".',
       tryThis: 'Check if "taco cat" spells the exact same letters backward when you ignore the space.'
     },
     {
-      id: 'wrd_roman', level: 'medium', theme: 'words', media: 'svg', svg: 'roman_num', cap: 'Roman numerals I (1), V (5), X (10), L (50)',
+      id: 'wrd_roman', level: 'hard', theme: 'words', media: 'svg', svg: 'roman_num', cap: 'Roman numerals I (1), V (5), X (10), L (50)',
       q: 'In Roman numerals, I = 1, V = 5, X = 10, and L = 50. When a smaller numeral sits BEFORE a larger one, you subtract it. What number is XLII?',
       opts: ['42', '62', '52', '38', '44'],
       answer: '42',
@@ -952,7 +974,7 @@ window.WQ_DATA = (() => {
       fact: 'Roman numerals are still used on clock faces, Super Bowl titles, book chapters, and movie sequels. Putting X before L subtracts 10 from 50 to make 40.'
     },
     {
-      id: 'wrd_flamingos', level: 'medium', theme: 'words', media: 'photo', img: 'img/flamingo.jpg', cap: 'Greater flamingos wading in shallow water', chip: 'Flamboyance',
+      id: 'wrd_flamingos', level: 'hard', theme: 'words', media: 'photo', img: 'img/flamingo.jpg', cap: 'Greater flamingos wading in shallow water', chip: 'Flamboyance',
       q: 'English has wonderfully strange names for animal groups — a "pride" of lions, a "pod" of whales. What is a group of bright pink flamingos called?',
       opts: ['Flamboyance', 'Kaleidoscope', 'Spectacle', 'Procession', 'Constellation'],
       answer: 'Flamboyance',
@@ -970,7 +992,7 @@ window.WQ_DATA = (() => {
       fact: 'Font designers and keyboard testers love pangrams because one short sentence shows off every single letter A through Z. Another fun one is "Sphinx of black quartz, judge my vow."'
     },
     {
-      id: 'wrd_fibonacci', level: 'medium', theme: 'words', media: 'svg', svg: 'fibonacci', cap: 'Famous number sequence found in sunflowers and pinecones', chip: '21 (Fibonacci)',
+      id: 'wrd_fibonacci', level: 'hard', theme: 'words', media: 'svg', svg: 'fibonacci', cap: 'Famous number sequence found in sunflowers and pinecones', chip: '21 (Fibonacci)',
       q: 'In the famous Fibonacci sequence (1, 1, 2, 3, 5, 8, 13, ...), each number is the sum of the two numbers right before it. What number comes right after 13?',
       opts: ['21', '18', '20', '26', '19'],
       answer: '21',
@@ -980,15 +1002,15 @@ window.WQ_DATA = (() => {
     },
     {
       id: 'wrd_dino', level: 'medium', theme: 'words', media: 'svg', svg: 'etymology_dino', cap: 'Greek word roots deinos + sauros', chip: 'Terrible lizard',
-      q: 'In 1842, scientist Richard Owen invented the word "dinosaur" from two Greek words: "deinos" and "sauros". What does "dinosaur" literally translate to?',
+      q: 'The word "dinosaur" comes from two ancient Greek words: "deinos" and "sauros". What does "dinosaur" mean?',
       opts: ['Terrible lizard', 'Thunder lizard', 'Giant dragon', 'Ancient monster'],
       answer: 'Terrible lizard',
-      clue1: '"Sauros" means "lizard" (you can spot it at the end of Tyrannosaurus and Stegosaurus).',
+      clue1: '"Sauros" means "lizard" — you can spot it at the end of Tyrannosaurus and Stegosaurus.',
       clue2: '"Deinos" meant "fearfully great" or "terrible" in Ancient Greek.',
       fact: 'Even though "dinosaur" means "terrible lizard", dinosaurs were not actually lizards — their legs stood straight underneath their bodies rather than sprawling out to the sides, and birds are living dinosaurs today.'
     },
     {
-      id: 'wrd_silent', level: 'medium', theme: 'words', media: 'svg', svg: 'silent_letters', cap: 'English words with silent opening letters', chip: 'Silent letters',
+      id: 'wrd_silent', level: 'hard', theme: 'words', media: 'svg', svg: 'silent_letters', cap: 'English words with silent opening letters', chip: 'Silent letters',
       q: 'Why do English words like "knight", "knee", and "know" start with a silent letter K that nobody pronounces today?',
       opts: ['People actually pronounced the K centuries ago', 'Early printers added K by mistake to use ink', 'A medieval king added K to all brave words', 'It was borrowed from silent letters in Spanish'],
       answer: 'People actually pronounced the K centuries ago',
@@ -1006,7 +1028,7 @@ window.WQ_DATA = (() => {
       fact: 'In "Through the Looking-Glass", Humpty Dumpty explains that "slithy" packs "lithe" and "slimy" together like a two-sided portmanteau suitcase. Today we use portmanteaus all the time, like "podcast" and "motel".'
     },
     {
-      id: 'wrd_chess', level: 'medium', theme: 'words', media: 'svg', svg: 'chess_grid', cap: 'Standard 8 by 8 chessboard grid',
+      id: 'wrd_chess', level: 'hard', theme: 'words', media: 'svg', svg: 'chess_grid', cap: 'Standard 8 by 8 chessboard grid',
       q: 'A standard chessboard has 8 rows and 8 columns of alternating light and dark squares. How many total squares are on a chessboard (counting individual 1x1 squares)?',
       opts: ['64 squares', '48 squares', '56 squares', '72 squares', '100 squares'],
       answer: '64 squares',
@@ -1015,7 +1037,7 @@ window.WQ_DATA = (() => {
       fact: 'There are 64 single squares on a chessboard (8 x 8). And if you count all the bigger 2x2, 3x3, up to 8x8 squares hidden inside the grid too, there are actually 204 squares in total.'
     },
     {
-      id: 'wrd_anagram', level: 'medium', theme: 'words', media: 'svg', svg: 'anagram', cap: 'Rearranging all the exact same letters to form a new word',
+      id: 'wrd_anagram', level: 'hard', theme: 'words', media: 'svg', svg: 'anagram', cap: 'Rearranging all the exact same letters to form a new word',
       q: 'If you rearrange all the letters in "LISTEN", you get "SILENT" — and "EARTH" rearranges into "HEART". What do word-puzzle fans call a pair like this?',
       opts: ['Anagram', 'Rhyme', 'Syllable', 'Compound word', 'Simile'],
       answer: 'Anagram',
@@ -1648,13 +1670,13 @@ window.WQ_DATA = (() => {
       tryThis: 'Curl your fingers to peek at just the left orange circle, then just the right one, hiding the gray dots around them.'
     },
     {
-      id: 'm_geo_chichen', level: 'medium', theme: 'geo', media: 'photo', img: 'img/chichen_itza.jpg', cap: 'El Castillo stepped pyramid at Chichen Itza in Mexico', chip: '365 (days in a year)',
-      q: 'The Maya pyramid of El Castillo in Mexico has four staircases of 91 steps each, plus one top platform. What famous calendar number do they add up to?',
-      opts: ['365', '100', '200', '360', '500'],
-      answer: '365',
-      clue1: 'Multiply 91 steps times 4 sides to get 364, then add the single top platform.',
-      clue2: 'It matches the exact number of days in one solar year.',
-      fact: 'The Maya were brilliant astronomers. On the spring and autumn equinoxes, sunlight casts a triangle shadow along El Castillo\'s staircase that looks like a giant feathered serpent slithering down.'
+      id: 'm_geo_chichen', level: 'medium', theme: 'geo', media: 'photo', img: 'img/chichen_itza.jpg', cap: 'El Castillo stepped pyramid at Chichen Itza in Mexico', chip: 'Mexico',
+      q: 'This giant stepped stone pyramid called Chichen Itza was built by the ancient Maya people. Which country is it in?',
+      opts: ['Mexico', 'Egypt', 'Italy', 'Japan'],
+      answer: 'Mexico',
+      clue1: 'Unlike Egypt\'s smooth-sided pyramids, this flat-topped pyramid sits in North America just south of the United States.',
+      clue2: 'It sits on the sunny Yucatán Peninsula in a country starting with M.',
+      fact: 'The Maya built Chichen Itza over 1,000 years ago in Mexico. Its four staircases of 91 steps plus the top platform add up to 365 — one for every day of the year.'
     },
     {
       id: 'm_his_braille', level: 'medium', theme: 'history', media: 'photo', img: 'img/braille.jpg', cap: 'Raised Braille dot cells read by fingertips', chip: '15-year-old boy',
@@ -2598,6 +2620,621 @@ window.WQ_DATA = (() => {
       clue1: 'Even though the word "year" appears inside it, think of saying "the park is a 10-minute walk away".',
       clue2: 'Light travels 186,000 miles every second — multiply that across a whole year to get nearly 6 trillion miles.',
       fact: 'A light-year is strictly a unit of distance — about 5.88 trillion miles (9.46 trillion kilometers). Because Proxima Centauri is 4.24 light-years away, we always see it as it looked over four years ago.'
+    },
+
+    // ==================== GEOGRAPHY & LIVE MAP EXPANSION + MEDIUM CALIBRATION (+67 -> 307 TOTAL) ====================
+    // --- Easy: +15 Geography & Live Map Questions (Ages 4–6, 4 choices) ---
+    {
+      id: 'e_geo_italy', level: 'easy', theme: 'geo', media: 'map', map: { lat: 42.0, lon: 13.0, zoom: 4.3, pin: [42.5, 12.6], label: 'Italy' }, chip: 'Italy',
+      q: 'Look at the silly shape of this country in Europe — it looks just like a tall boot kicking a little island. Which country is it?',
+      opts: ['Italy', 'Spain', 'Canada', 'Egypt'],
+      answer: 'Italy',
+      clue1: 'Pizza, spaghetti, and gelato all come from this sunny country shaped like a boot.',
+      clue2: 'Its name starts with the letter I.',
+      fact: 'Italy sticks down into the warm Mediterranean Sea like a giant boot, with the island of Sicily sitting right at its toe.'
+    },
+    {
+      id: 'e_geo_egypt', level: 'easy', theme: 'geo', media: 'map', map: { lat: 26.5, lon: 30.5, zoom: 4.1, pin: [26.8, 30.8], route: [[22.0, 31.3], [24.1, 32.9], [26.2, 32.7], [30.0, 31.2], [31.5, 31.0]], label: 'Egypt & Nile River' }, chip: 'Egypt',
+      q: 'This sunny desert country in North Africa is famous for giant stone pyramids and the long Nile River. Which country is it?',
+      opts: ['Egypt', 'Brazil', 'Norway', 'Japan'],
+      answer: 'Egypt',
+      clue1: 'Long ago, pharaohs ruled here and built huge triangular stone tombs beside the river.',
+      clue2: 'Its name starts with the letter E.',
+      fact: 'Almost everyone in Egypt lives close to the green banks of the Nile River, while golden desert sands stretch out on both sides.'
+    },
+    {
+      id: 'e_geo_usa', level: 'easy', theme: 'geo', media: 'map', map: { lat: 39.0, lon: -98.0, zoom: 2.7, pin: [39.5, -98.5], label: 'United States' }, chip: 'United States',
+      q: 'Look at this big country stretching from the Atlantic Ocean on the right to the Pacific Ocean on the left. Which country is it?',
+      opts: ['United States', 'Australia', 'Italy', 'India'],
+      answer: 'United States',
+      clue1: 'It has 50 states, including New York, Texas, California, and Hawaii.',
+      clue2: 'Its flag has red and white stripes with 50 white stars on a blue corner.',
+      fact: 'The United States spans six time zones from the snowy coast of Maine all the way across to Hawaii and Alaska.'
+    },
+    {
+      id: 'e_geo_canada', level: 'easy', theme: 'geo', media: 'map', map: { lat: 57.0, lon: -102.0, zoom: 2.4, pin: [56.5, -106.0], label: 'Canada' }, chip: 'Canada',
+      q: 'Which giant snowy country sits right ABOVE the United States on the map?',
+      opts: ['Canada', 'Mexico', 'Brazil', 'China'],
+      answer: 'Canada',
+      clue1: 'Its red and white flag has a bright maple leaf right in the middle.',
+      clue2: 'Polar bears, moose, and beavers live in its huge forests — starting with C.',
+      fact: 'Canada is the second-largest country on Earth and has more freshwater lakes than the rest of the entire world put together.'
+    },
+    {
+      id: 'e_geo_mexico', level: 'easy', theme: 'geo', media: 'map', map: { lat: 23.5, lon: -101.5, zoom: 3.5, pin: [23.6, -102.5], label: 'Mexico' }, chip: 'Mexico',
+      q: 'Which warm sunny country sits right BELOW the United States on the map?',
+      opts: ['Mexico', 'Canada', 'France', 'Russia'],
+      answer: 'Mexico',
+      clue1: 'Tacos, tortillas, and colorful monarch butterflies spending winter in mountain forests are famous here.',
+      clue2: 'It shares North America with the United States and Canada, starting with M.',
+      fact: 'Mexico is home to snowy volcanoes, desert cactuses, sunny beaches, and ancient Maya and Aztec stone pyramids.'
+    },
+    {
+      id: 'e_geo_brazil', level: 'easy', theme: 'geo', media: 'map', map: { lat: -14.0, lon: -55.0, zoom: 2.8, pin: [-10.0, -53.0], label: 'Brazil' }, chip: 'Brazil',
+      q: 'This huge country in South America is home to the giant Amazon rainforest and colorful toucans. Which country is it?',
+      opts: ['Brazil', 'Canada', 'Egypt', 'Japan'],
+      answer: 'Brazil',
+      clue1: 'People here love soccer and speak Portuguese.',
+      clue2: 'It is the biggest country in South America, starting with B.',
+      fact: 'More than half of the giant Amazon rainforest grows inside Brazil, sheltering sloths, jaguars, pink river dolphins, and thousands of bird species.'
+    },
+    {
+      id: 'e_geo_china', level: 'easy', theme: 'geo', media: 'map', map: { lat: 35.0, lon: 104.0, zoom: 3.0, pin: [35.8, 104.2], label: 'China' }, chip: 'China',
+      q: 'Wild giant pandas munch bamboo in the misty mountains of this huge Asian country. Which country is it?',
+      opts: ['China', 'Italy', 'Mexico', 'Brazil'],
+      answer: 'China',
+      clue1: 'The Great Wall winds across its northern mountains, and people here invented paper and kites.',
+      clue2: 'Its name starts with "Ch-".',
+      fact: 'China stretches from the snowy Himalayas in the west all the way to the Pacific Ocean in the east and is home to over a billion people.'
+    },
+    {
+      id: 'e_geo_india', level: 'easy', theme: 'geo', media: 'map', map: { lat: 21.0, lon: 79.0, zoom: 3.5, pin: [21.5, 79.0], label: 'India' }, chip: 'India',
+      q: 'Look at this big triangle-shaped country pointing down into warm ocean water, where Bengal tigers and elephants live. Which country is it?',
+      opts: ['India', 'Canada', 'France', 'Peru'],
+      answer: 'India',
+      clue1: 'The snowy Himalayas rise along its northern edge, and the white marble Taj Mahal stands here.',
+      clue2: 'The huge Indian Ocean right beneath it is named after this country.',
+      fact: 'India is the only country on Earth where both wild tigers and wild lions live in nature, alongside Asian elephants and peacocks.'
+    },
+    {
+      id: 'e_geo_hawaii', level: 'easy', theme: 'geo', media: 'map', map: { lat: 20.8, lon: -157.5, zoom: 5.0, pin: [20.5, -156.5], pins: [[22.1, -159.5], [21.4, -158.0], [20.8, -156.3], [19.6, -155.5]], label: 'Hawaii' }, chip: 'Hawaii',
+      q: 'Look at this sunny chain of volcano islands floating right in the middle of the giant Pacific Ocean. Which American state is it?',
+      opts: ['Hawaii', 'Texas', 'Alaska', 'Florida'],
+      answer: 'Hawaii',
+      clue1: 'People welcome visitors with flower necklaces called leis and say "Aloha!"',
+      clue2: 'It is the only US state made entirely of tropical islands, starting with H.',
+      fact: 'The Hawaiian Islands were built from the ocean floor up by underwater volcanoes over millions of years — and one volcano on the Big Island still erupts today.'
+    },
+    {
+      id: 'e_geo_alaska', level: 'easy', theme: 'geo', media: 'map', map: { lat: 63.0, lon: -151.0, zoom: 3.2, pin: [64.2, -150.0], label: 'Alaska' }, chip: 'Alaska',
+      q: 'Look way up north near the icy Arctic. Which giant snowy place is the BIGGEST state in the United States?',
+      opts: ['Alaska', 'Florida', 'Hawaii', 'New York'],
+      answer: 'Alaska',
+      clue1: 'Grizzly bears catch salmon in its icy rivers, and bright Northern Lights dance in its winter sky.',
+      clue2: 'It sits next to Canada in the far northwest and starts with A.',
+      fact: 'Alaska is more than twice as big as Texas and has over 100,000 glaciers — more than half of all the glaciers in the United States.'
+    },
+    {
+      id: 'e_geo_florida', level: 'easy', theme: 'geo', media: 'map', map: { lat: 28.0, lon: -82.0, zoom: 4.4, pin: [27.8, -81.7], label: 'Florida' }, chip: 'Florida',
+      q: 'Look at this long sunny finger of land sticking down into warm ocean water, where alligators live. Which US state is it?',
+      opts: ['Florida', 'Alaska', 'Colorado', 'Maine'],
+      answer: 'Florida',
+      clue1: 'Oranges grow in its sunny groves, and space rockets blast off from its eastern beach.',
+      clue2: 'It is nicknamed the Sunshine State and starts with F.',
+      fact: 'Florida is a peninsula — land surrounded by water on three sides — and its Everglades wetlands are the only place on Earth where both alligators and crocodiles live in the wild.'
+    },
+    {
+      id: 'e_geo_uk', level: 'easy', theme: 'geo', media: 'map', map: { lat: 54.5, lon: -2.5, zoom: 4.5, pin: [54.5, -2.5], label: 'United Kingdom' }, chip: 'United Kingdom',
+      q: 'This green island country in Europe is home to red double-decker buses, castles, and the city of London. Which country is it?',
+      opts: ['United Kingdom', 'Egypt', 'Mexico', 'India'],
+      answer: 'United Kingdom',
+      clue1: 'England, Scotland, Wales, and Northern Ireland all belong to this island nation.',
+      clue2: 'King Charles and the famous clock tower Big Ben are found here.',
+      fact: 'The United Kingdom sits across a narrow strip of sea from France — and today high-speed trains zoom right underneath the ocean in the Channel Tunnel.'
+    },
+    {
+      id: 'e_geo_south_america', level: 'easy', theme: 'geo', media: 'map', map: { lat: -20.0, lon: -60.0, zoom: 2.0, pin: [-15.0, -60.0], label: 'South America' }, chip: 'South America',
+      q: 'Look at this big continent below North America, where llamas climb tall mountains and monkeys swing in rainforests. Which continent is it?',
+      opts: ['South America', 'Europe', 'Asia', 'Antarctica'],
+      answer: 'South America',
+      clue1: 'Look at its name clue: it sits directly SOUTH of North America.',
+      clue2: 'Brazil, Peru, and Argentina are all countries on this continent.',
+      fact: 'South America holds the world\'s biggest rainforest (the Amazon), the longest mountain chain on land (the Andes), and the world\'s tallest waterfall (Angel Falls).'
+    },
+    {
+      id: 'e_geo_pacific', level: 'easy', theme: 'geo', media: 'map', map: { lat: 6.0, lon: -140.0, zoom: 1.8, pin: [5.0, -145.0], label: 'Pacific Ocean' }, chip: 'Pacific Ocean',
+      q: 'Look at this enormous stretch of blue water west of America. It is the BIGGEST ocean on Earth. What is it called?',
+      opts: ['Pacific Ocean', 'Atlantic Ocean', 'Arctic Ocean', 'Indian Ocean'],
+      answer: 'Pacific Ocean',
+      clue1: 'Hawaii sits right in the middle of it, and California\'s beaches face it.',
+      clue2: 'Its name means "peaceful" and starts with the letter P.',
+      fact: 'The Pacific Ocean is so huge that all seven continents on Earth could easily fit inside it with water left over.'
+    },
+    {
+      id: 'e_geo_equator', level: 'easy', theme: 'geo', media: 'map', map: { lat: 0.0, lon: 15.0, zoom: 1.6, pin: [0.0, 18.0], route: [[0.0, -175.0], [0.0, 175.0]], label: 'The Equator' }, chip: 'Warm all year',
+      q: 'Look at the golden line wrapping right around the middle of Earth, called the Equator. What is the weather like there?',
+      opts: ['Warm all year', 'Frozen with snow', 'Always pitch dark', 'No rain ever'],
+      answer: 'Warm all year',
+      clue1: 'The bright Sun shines almost straight down on the middle of Earth every single month.',
+      clue2: 'Steamy green rainforests and sunny beaches stretch along this warm middle belt.',
+      fact: 'Along the Equator, day and night are almost equal — about 12 hours of sunshine and 12 hours of night every single day of the year.'
+    },
+
+    // --- Medium: +16 Geography & Live Map Questions (Ages 6–8, 4 choices) ---
+    {
+      id: 'm_geo_continents', level: 'medium', theme: 'geo', media: 'map', map: { lat: 18.0, lon: 10.0, zoom: 1.3, pin: [15.0, 20.0], pins: [[44, -100], [-15, -60], [50, 15], [10, 20], [40, 95], [-25, 134], [-78, 20]], label: '7 Continents' }, chip: 'Seven continents',
+      q: 'Look across this whole map of Earth with pins on every big landmass. How many continents are there in the world?',
+      opts: ['Seven', 'Five', 'Nine', 'Twelve'],
+      answer: 'Seven',
+      clue1: 'Count them on your fingers: North America, South America, Europe, Africa, Asia, Australia, and Antarctica.',
+      clue2: 'There is one for every day of the week.',
+      fact: 'Asia is the biggest continent (with more than half of all people on Earth), while Australia is the smallest and Antarctica is the coldest.'
+    },
+    {
+      id: 'm_geo_atlantic', level: 'medium', theme: 'geo', media: 'map', map: { lat: 28.0, lon: -42.0, zoom: 2.0, pin: [34.0, -40.0], route: [[40.7, -74.0], [46.0, -40.0], [51.5, -0.1]], label: 'Atlantic Ocean' }, chip: 'Atlantic Ocean',
+      q: 'Look at the flight path between New York and London. Which big ocean lies between North America and Europe?',
+      opts: ['Atlantic Ocean', 'Pacific Ocean', 'Indian Ocean', 'Arctic Ocean'],
+      answer: 'Atlantic Ocean',
+      clue1: 'Early sailing ships like the Mayflower crossed this ocean to reach America.',
+      clue2: 'It is Earth\'s second-biggest ocean, starting with A.',
+      fact: 'Because Earth\'s crust spreads apart down the middle of the seafloor, the Atlantic Ocean actually grows about an inch wider every year — roughly as fast as your fingernails grow.'
+    },
+    {
+      id: 'm_geo_nile', level: 'medium', theme: 'geo', media: 'map', map: { lat: 17.0, lon: 31.0, zoom: 3.0, pin: [24.0, 32.9], route: [[-1.0, 33.0], [4.9, 31.6], [15.6, 32.5], [24.1, 32.9], [30.0, 31.2], [31.5, 31.0]], label: 'Nile River, Africa' }, chip: 'Nile River',
+      q: 'Look at the golden line snaking north through Africa\'s desert all the way to the sea in Egypt. Which famous river is it?',
+      opts: ['Nile River', 'Amazon River', 'Mississippi River', 'Colorado River'],
+      answer: 'Nile River',
+      clue1: 'Ancient Egyptian pyramids and temples were built right along its fertile banks.',
+      clue2: 'It is the longest river in Africa, starting with N.',
+      fact: 'Unlike most rivers people picture, the Nile flows from south to north for over 4,100 miles across 11 African countries before emptying into the Mediterranean Sea.'
+    },
+    {
+      id: 'm_geo_mississippi', level: 'medium', theme: 'geo', media: 'map', map: { lat: 37.5, lon: -91.0, zoom: 3.5, pin: [35.1, -90.0], route: [[47.2, -95.2], [44.9, -93.2], [38.6, -90.2], [35.1, -90.0], [29.9, -90.1], [29.1, -89.2]], label: 'Mississippi River' }, chip: 'Mississippi River',
+      q: 'This famous American river winds south down the middle of the United States into the Gulf of Mexico. What is it called?',
+      opts: ['Mississippi River', 'Amazon River', 'Nile River', 'Thames River'],
+      answer: 'Mississippi River',
+      clue1: 'Paddlewheel steamboats once carried cargo up and down this river from Minnesota to New Orleans.',
+      clue2: 'Its name is famous for being fun to spell: M-I-S-S-I-S-S-I-P-P-I.',
+      fact: 'A single raindrop falling at the start of the Mississippi River in northern Minnesota takes about 90 days to travel over 2,300 miles down to the ocean.'
+    },
+    {
+      id: 'm_geo_greatlakes', level: 'medium', theme: 'geo', media: 'map', map: { lat: 45.0, lon: -84.0, zoom: 4.3, pin: [45.5, -84.5], pins: [[47.7, -87.5], [44.0, -87.0], [44.8, -82.4], [42.2, -81.2], [43.7, -77.9]], label: 'The Great Lakes' }, chip: 'Great Lakes',
+      q: 'Look at these five giant freshwater lakes sitting along the border between the United States and Canada. What are they called?',
+      opts: ['Great Lakes', 'Salt Lakes', 'Crystal Lakes', 'Finger Lakes'],
+      answer: 'Great Lakes',
+      clue1: 'People remember their five names with the word HOMES: Huron, Ontario, Michigan, Erie, and Superior.',
+      clue2: 'Together they are so huge they look like inland oceans from space.',
+      fact: 'The five Great Lakes hold about one-fifth of all the liquid fresh surface water on Earth — and Lake Superior alone is big enough to cover all of South Carolina.'
+    },
+    {
+      id: 'm_geo_rockies', level: 'medium', theme: 'geo', media: 'map', map: { lat: 43.0, lon: -108.0, zoom: 3.1, pin: [40.4, -105.7], route: [[54.0, -120.0], [48.5, -114.0], [44.0, -110.5], [40.4, -105.7], [36.0, -105.5]], label: 'Rocky Mountains' }, chip: 'Rocky Mountains',
+      q: 'This giant chain of snowy peaks stretches for 3,000 miles down the western side of North America. Which mountain range is it?',
+      opts: ['Rocky Mountains', 'Himalayas', 'Alps', 'Andes'],
+      answer: 'Rocky Mountains',
+      clue1: 'They run through Canada, Montana, Wyoming, and Colorado, where bighorn sheep and elk live.',
+      clue2: 'Their name describes what mountains are made of — starting with R.',
+      fact: 'The Rocky Mountains act as North America\'s Continental Divide: rain falling on the western slopes flows toward the Pacific Ocean, while rain on the eastern side flows toward the Atlantic.'
+    },
+    {
+      id: 'm_geo_andes', level: 'medium', theme: 'geo', media: 'map', map: { lat: -22.0, lon: -69.0, zoom: 2.6, pin: [-16.0, -69.5], route: [[6.0, -75.5], [-1.5, -78.5], [-13.5, -72.0], [-24.0, -68.0], [-36.0, -70.5], [-51.0, -73.0]], label: 'Andes Mountains' }, chip: 'Andes',
+      q: 'Running like a giant rocky spine down the western edge of South America is the LONGEST mountain range on land. What is it called?',
+      opts: ['Andes', 'Alps', 'Himalayas', 'Rocky Mountains'],
+      answer: 'Andes',
+      clue1: 'Llamas, alpacas, and giant soaring condors live high up on its ridges in Peru and Chile.',
+      clue2: 'It stretches over 4,300 miles from Colombia down to the icy tip of South America — starting with A.',
+      fact: 'The Andes are the longest mountain range on land and the highest outside of Asia. Potatoes and tomatoes were both first farmed in the Andes thousands of years ago.'
+    },
+    {
+      id: 'm_geo_alps', level: 'medium', theme: 'geo', media: 'map', map: { lat: 46.5, lon: 9.5, zoom: 4.6, pin: [46.5, 8.5], route: [[45.5, 6.2], [46.5, 8.0], [47.0, 10.5], [47.2, 13.5], [46.4, 14.8]], label: 'The Alps, Europe' }, chip: 'Alps',
+      q: 'Snowy peaks for skiing, mountain trains, and dairy cows curve across Switzerland, France, Italy, and Austria. Which famous mountain range is this?',
+      opts: ['Alps', 'Andes', 'Himalayas', 'Rocky Mountains'],
+      answer: 'Alps',
+      clue1: 'Famous pointed peaks like the Matterhorn and Mont Blanc rise right here in central Europe.',
+      clue2: 'Its short four-letter name starts with A.',
+      fact: 'The Alps formed tens of millions of years ago when the African tectonic plate pushed north into Europe, crumpling ancient seabed rock into towering snowy peaks.'
+    },
+    {
+      id: 'm_geo_japan_cap', level: 'medium', theme: 'geo', media: 'map', map: { lat: 36.0, lon: 138.0, zoom: 4.4, pin: [35.68, 139.69], label: 'Tokyo, Japan' }, chip: 'Tokyo',
+      q: 'This glowing pin marks one of the biggest, brightest cities on Earth on Japan\'s main island. What is the capital of Japan?',
+      opts: ['Tokyo', 'Beijing', 'Seoul', 'Bangkok'],
+      answer: 'Tokyo',
+      clue1: 'Bullet trains zip out of its stations at nearly 200 miles per hour past snowy Mount Fuji.',
+      clue2: 'Its five-letter name starts with the letter T.',
+      fact: 'Greater Tokyo is the largest city area on Earth, home to over 37 million people — and its famous Shibuya crosswalk lets up to 3,000 walkers cross in one green light.'
+    },
+    {
+      id: 'm_geo_france_cap', level: 'medium', theme: 'geo', media: 'photo', img: 'img/eiffel_tower.jpg', cap: 'Eiffel Tower rising over Paris, France', chip: 'Paris',
+      q: 'The sparkling iron Eiffel Tower rises high above the capital city of France. Which city is it?',
+      opts: ['Paris', 'London', 'Rome', 'Madrid'],
+      answer: 'Paris',
+      clue1: 'The River Seine winds right through this city, which is also famous for bakeries and croissants.',
+      clue2: 'It is nicknamed the City of Light and starts with P.',
+      fact: 'Built for the 1889 World\'s Fair in Paris, the Eiffel Tower was originally meant to stand for only 20 years — until engineers discovered it made a wonderful radio antenna.'
+    },
+    {
+      id: 'm_geo_uk_cap', level: 'medium', theme: 'geo', media: 'map', map: { lat: 53.0, lon: -2.0, zoom: 4.7, pin: [51.51, -0.12], label: 'London, UK' }, chip: 'London',
+      q: 'Big Ben, red double-decker buses, and Buckingham Palace sit along the River Thames at this pin. Which capital city is it?',
+      opts: ['London', 'Paris', 'Dublin', 'Berlin'],
+      answer: 'London',
+      clue1: 'It is the capital city of England and the United Kingdom.',
+      clue2: 'Think of the bridge in the famous nursery song — starting with L.',
+      fact: 'London was founded by the Romans nearly 2,000 years ago as "Londinium". Its Underground subway system, opened in 1863, is the oldest in the world.'
+    },
+    {
+      id: 'm_geo_italy_cap', level: 'medium', theme: 'geo', media: 'map', map: { lat: 42.2, lon: 12.8, zoom: 4.6, pin: [41.9, 12.5], label: 'Rome, Italy' }, chip: 'Rome',
+      q: 'Inside this boot-shaped country stands the ancient Colosseum and the capital city of Italy. Which city is it?',
+      opts: ['Rome', 'Venice', 'Athens', 'Madrid'],
+      answer: 'Rome',
+      clue1: 'It was once the capital of the mighty Roman Empire.',
+      clue2: 'Its short four-letter name starts with R.',
+      fact: 'Rome is nicknamed the Eternal City because people have lived there for nearly 3,000 years. It even contains the world\'s smallest independent country — Vatican City — right inside its streets.'
+    },
+    {
+      id: 'm_geo_us_cap', level: 'medium', theme: 'geo', media: 'map', map: { lat: 39.0, lon: -77.0, zoom: 4.9, pin: [38.9, -77.04], label: 'Washington, D.C.' }, chip: 'Washington, D.C.',
+      q: 'This pin on the East Coast marks the capital city of the United States, where the President lives in the White House. Which city is it?',
+      opts: ['Washington, D.C.', 'New York City', 'Boston', 'Chicago'],
+      answer: 'Washington, D.C.',
+      clue1: 'It is NOT part of any of the 50 states — it sits in its own special district along the Potomac River.',
+      clue2: 'It is named after America\'s very first president.',
+      fact: 'Washington, D.C. is home to the White House, the US Capitol, and the Smithsonian museums — which are all free for families to visit.'
+    },
+    {
+      id: 'm_geo_taj', level: 'medium', theme: 'geo', media: 'photo', img: 'img/taj_mahal.jpg', cap: 'White marble Taj Mahal and reflecting pool in Agra, India', chip: 'India',
+      q: 'This famous gleaming white marble palace-tomb with a giant dome is the Taj Mahal. Which country is it in?',
+      opts: ['India', 'Egypt', 'China', 'Greece'],
+      answer: 'India',
+      clue1: 'It sits in the city of Agra in South Asia, south of the Himalayas.',
+      clue2: 'Its country shares its name with the warm Indian Ocean.',
+      fact: 'The Taj Mahal\'s white marble looks pink in the soft morning light, bright white at noon, and golden under the moonlight.'
+    },
+    {
+      id: 'm_geo_texas', level: 'medium', theme: 'geo', media: 'map', map: { lat: 31.5, lon: -99.0, zoom: 4.0, pin: [31.5, -99.5], label: 'Texas' }, chip: 'Texas',
+      q: 'Look at this huge southern state bordering Mexico. It is the second-biggest state in the United States, right after Alaska. Which state is it?',
+      opts: ['Texas', 'California', 'Florida', 'Montana'],
+      answer: 'Texas',
+      clue1: 'It is famous for cowboys, NASA\'s Mission Control in Houston, and a single lone star on its flag.',
+      clue2: 'Its five-letter name starts with T.',
+      fact: 'Texas is bigger than the entire country of France. NASA astronauts talking to Earth from the Moon famously started with the word "Houston" — Texas\'s largest city.'
+    },
+    {
+      id: 'm_geo_med', level: 'medium', theme: 'geo', media: 'map', map: { lat: 36.0, lon: 17.0, zoom: 3.3, pin: [35.5, 18.0], route: [[36.0, -5.5], [37.5, 11.0], [34.5, 22.0], [31.5, 32.3]], label: 'Mediterranean Sea' }, chip: 'Mediterranean Sea',
+      q: 'Look at this warm blue sea tucked right between Europe on top and Africa underneath. What is it called?',
+      opts: ['Mediterranean Sea', 'Caribbean Sea', 'Red Sea', 'Arctic Ocean'],
+      answer: 'Mediterranean Sea',
+      clue1: 'Italy, Greece, Spain, and Egypt all have sunny beaches along this enclosed sea.',
+      clue2: 'Its name means "in the middle of the land" and starts with M.',
+      fact: 'Almost completely surrounded by Europe, Africa, and Asia, the Mediterranean Sea connects to the Atlantic Ocean only through a narrow nine-mile gap near Spain.'
+    },
+
+    // --- Medium: +14 Accessible Cross-Topic Questions (Ages 6–8, 4 choices, zero image reuse in Medium) ---
+    {
+      id: 'm_ani_giraffe_tongue', level: 'medium', theme: 'animals', media: 'photo', img: 'img/giraffe.jpg', cap: 'Giraffe feeding on thorny acacia tree leaves', chip: 'Purple-black tongue',
+      q: 'A giraffe\'s tongue is nearly as long as your arm so it can pull leaves off thorny branches. What surprising color is it?',
+      opts: ['Purple-black', 'Bright pink', 'Sunny yellow', 'Snow white'],
+      answer: 'Purple-black',
+      clue1: 'Its tongue sticks out in the blazing African sunshine for hours every day while it eats.',
+      clue2: 'Dark skin pigment acts like built-in sunscreen so the tip of its tongue does not get sunburned.',
+      fact: 'A giraffe\'s 18-inch tongue is dark purple-black near the tip to protect it from sunburn — and it is tough enough to wrap around sharp acacia thorns without getting poked.'
+    },
+    {
+      id: 'm_ani_elephant_ears', level: 'medium', theme: 'animals', media: 'photo', img: 'img/elephant.jpg', cap: 'African elephant flapping its wide ears', chip: 'Cool down body',
+      q: 'African elephants have giant floppy ears bigger than kitchen tables. Besides helping them hear, what else do their ears do on hot days?',
+      opts: ['Cool down their body', 'Help them swim faster', 'Store extra water', 'Shade their eyes only'],
+      answer: 'Cool down their body',
+      clue1: 'Elephants cannot sweat like humans do when the African sun gets scorching hot.',
+      clue2: 'Flapping their thin ears works just like giant hand fans cooling warm blood flowing through them.',
+      fact: 'An African elephant\'s ears are packed with tiny blood vessels close to the skin. Flapping them can cool the blood inside by over 10 degrees before it flows back into the body.'
+    },
+    {
+      id: 'm_nat_lightning', level: 'medium', theme: 'nature', media: 'photo', img: 'img/lightning.jpg', cap: 'Bright lightning bolts flashing across a storm sky', chip: 'Light is faster',
+      q: 'Lightning and thunder happen at the exact same instant during a storm. Why do we always SEE the lightning BEFORE we hear the thunder?',
+      opts: ['Light travels faster than sound', 'Thunder starts later in clouds', 'Wind slows the flash down', 'Rain muffles light waves'],
+      answer: 'Light travels faster than sound',
+      clue1: 'Flashlight beams reach across a whole field almost instantly, while a distant shout takes a moment to reach your ears.',
+      clue2: 'Light zooms nearly a million times faster than sound waves through air.',
+      fact: 'You can estimate how far away a lightning strike was: count the seconds between the flash and the boom, then divide by five to get the rough distance in miles.',
+      tryThis: 'During the next safe indoor thunderstorm, count "one-Mississippi, two-Mississippi" after a flash. Every five seconds means the storm is about one mile away.'
+    },
+    {
+      id: 'm_nat_rainbow_top', level: 'medium', theme: 'nature', media: 'photo', img: 'img/rainbow.jpg', cap: 'Primary rainbow arching across a valley sky', chip: 'Red on top',
+      q: 'Look closely at the colored bands of a rainbow arching across the sky. Which color is ALWAYS on the very TOP outside edge?',
+      opts: ['Red', 'Blue', 'Yellow', 'Purple'],
+      answer: 'Red',
+      clue1: 'Remember the classic rainbow name ROY G. BIV — starting with the first letter R.',
+      clue2: 'Red sits on top, followed by orange, yellow, green, blue, and violet on the bottom inside edge.',
+      fact: 'In a single rainbow, red always bends the least inside raindrops so it forms the outer top arch. In a rare double rainbow, the faint second arch flips upside down with red on the bottom.'
+    },
+    {
+      id: 'm_sci_fossil', level: 'medium', theme: 'science', media: 'photo', img: 'img/ammonite.jpg', cap: 'Spiral ammonite shell preserved in stone', chip: 'Fossil',
+      q: 'Millions of years ago, this spiral shell belonged to a swimming sea animal before slowly turning into stone. What do scientists call hardened ancient remains like this?',
+      opts: ['Fossil', 'Crystal', 'Meteor', 'Magnet'],
+      answer: 'Fossil',
+      clue1: 'Dinosaur bones, ancient footprints, and pressed leaves found inside rock are all examples of these.',
+      clue2: 'The word comes from Latin meaning "dug up" and starts with F.',
+      fact: 'Fossils form when mud or sand buries a plant or animal quickly, and over millions of years minerals slowly replace the shell or bone to turn it into rock.'
+    },
+    {
+      id: 'm_sci_finger_twins', level: 'medium', theme: 'science', media: 'photo', img: 'img/fingerprint.jpg', cap: 'Swirling friction ridges on a human fingertip', chip: 'Different fingerprints',
+      q: 'Look closely at the tiny swirly ridges on a fingertip. Even identical twins who look the exact same have what kind of fingerprints?',
+      opts: ['Different fingerprints', 'Exact same fingerprints', 'Smooth blank fingertips', 'Double-wide fingerprints'],
+      answer: 'Different fingerprints',
+      clue1: 'Fingerprints form before birth from tiny random bumps and movements inside the womb, not just from DNA.',
+      clue2: 'Not even two identical twins share the same swirls and loops.',
+      fact: 'Every finger on your hands has its own unique pattern of loops, whorls, or arches — and those ridges also help your fingers grip smooth objects without slipping.'
+    },
+    {
+      id: 'm_his_liberty_gift', level: 'medium', theme: 'history', media: 'photo', img: 'img/statue_liberty.jpg', cap: 'Statue of Liberty standing in New York Harbor', chip: 'Gift from France',
+      q: 'The Statue of Liberty arrived in New York Harbor packed inside 214 wooden crates in 1885. Which country gave her to the United States as a friendship gift?',
+      opts: ['France', 'England', 'Spain', 'Italy'],
+      answer: 'France',
+      clue1: 'The same engineer who later built the Eiffel Tower helped design her strong inner iron skeleton.',
+      clue2: 'She was built in Paris before being shipped across the Atlantic Ocean — from a country starting with F.',
+      fact: 'French sculptor Frédéric Auguste Bartholdi designed the Statue of Liberty and Gustave Eiffel built her iron frame. American schoolchildren even donated pennies to help pay for her stone pedestal.'
+    },
+    {
+      id: 'm_his_greatwall', level: 'medium', theme: 'history', media: 'photo', img: 'img/great_wall.jpg', cap: 'Great Wall of China winding across mountain ridges', chip: 'Keep out invaders',
+      q: 'The Great Wall of China stretches thousands of miles across steep mountains and deserts. Why did ancient emperors build it?',
+      opts: ['Keep out invaders', 'Stop ocean floods', 'Guide lost sailors', 'Carry river water'],
+      answer: 'Keep out invaders',
+      clue1: 'Watchtowers along the top let guards spot riders approaching from far away and send smoke signals.',
+      clue2: 'Think of why castles also have tall, thick stone walls all around them.',
+      fact: 'Different Chinese dynasties built and linked sections of the Great Wall over more than 2,000 years. Soldiers atop the watchtowers sent fast warning messages using smoke by day and firelight by night.'
+    },
+    {
+      id: 'm_his_mammoth_fur', level: 'medium', theme: 'history', media: 'photo', img: 'img/woolly_mammoth.jpg', cap: 'Life-size model of a shaggy woolly mammoth', chip: 'Stay warm in Ice Age',
+      q: 'Thousands of years ago, giant woolly mammoths roamed Earth. Unlike modern elephants, why were mammoths covered in long shaggy fur?',
+      opts: ['Stay warm in the Ice Age', 'Float easily across oceans', 'Hide in green jungles', 'Block bright desert heat'],
+      answer: 'Stay warm in the Ice Age',
+      clue1: 'Mammoths lived across snowy, windy plains in northern Europe, Asia, and North America.',
+      clue2: 'Their fur coat grew up to three feet long over a thick layer of fat — just like a heavy winter parka.',
+      fact: 'Woolly mammoths also had much smaller ears than African elephants so they would not lose precious body heat in freezing winds.'
+    },
+    {
+      id: 'm_art_piano_pitch', level: 'medium', theme: 'art', media: 'photo', img: 'img/piano_keys.jpg', cap: 'White and black keys along a piano keyboard', chip: 'Low to high',
+      q: 'When you press piano keys moving from the LEFT side all the way toward the RIGHT side, how do the musical notes change?',
+      opts: ['From low to high', 'From high to low', 'From loud to soft', 'From fast to slow'],
+      answer: 'From low to high',
+      clue1: 'Think about the booming thunder notes on one end and tiny twinkling bell notes on the other.',
+      clue2: 'Inside the piano, the longest thick strings sit on the left and the shortest thin strings sit on the right.',
+      fact: 'Long, heavy strings on the left side of a piano vibrate slowly to make deep bass notes, while short, tight strings on the right vibrate fast to make sparkling high notes.'
+    },
+    {
+      id: 'm_art_sagrada', level: 'medium', theme: 'art', media: 'photo', img: 'img/sagrada.jpg', cap: 'Towering stone spires of the Sagrada Familia in Barcelona', chip: 'Spain',
+      q: 'This colorful, fairytale-like church in Barcelona has been under construction for over 140 years. Which European country is it in?',
+      opts: ['Spain', 'Germany', 'Norway', 'Brazil'],
+      answer: 'Spain',
+      clue1: 'Barcelona is a sunny coastal city on the Mediterranean Sea where people speak Spanish and Catalan.',
+      clue2: 'Its country shares a border with France and Portugal, starting with S.',
+      fact: 'Architect Antoni Gaudí started building the Sagrada Família in Barcelona, Spain in 1882, designing its tall stone pillars to branch out like giant trees inside a sunny forest.'
+    },
+    {
+      id: 'm_wrd_compound', level: 'medium', theme: 'words', media: 'svg', svg: 'odd_compound', cap: 'Combining sun + flower to build the compound word sunflower', chip: 'Elephant',
+      q: 'Compound words glue two real smaller words together, like "sunflower" (sun + flower). Which word below is NOT a compound word?',
+      opts: ['Elephant', 'Rainbow', 'Starfish', 'Popcorn'],
+      answer: 'Elephant',
+      clue1: 'Try slicing each word into two real words you already know: rain + bow, star + fish, pop + corn.',
+      clue2: 'One animal name cannot be split into two smaller English words.',
+      fact: 'English is packed with fun compound words like butterfly, backpack, treehouse, and waterfall — knowing the two smaller parts often gives away what the big word means.'
+    },
+    {
+      id: 'm_wrd_homophone', level: 'medium', theme: 'words', media: 'svg', svg: 'homophone_pair', cap: 'Homophones sound identical aloud but have different meanings', chip: 'Sea and see',
+      q: 'Words like "sun" and "son" sound the exact same out loud even though they mean different things. Which pair below sounds the exact same?',
+      opts: ['Sea and see', 'Cat and hat', 'Tree and three', 'Ship and sheep'],
+      answer: 'Sea and see',
+      clue1: 'Tap the Hear button beside each pair and listen closely to whether both words sound identical.',
+      clue2: 'One word means the salty blue ocean, and the other means looking with your eyes.',
+      fact: 'Words that sound the exact same but have different spellings and meanings are called homophones — like sea/see, blue/blew, and flower/flour.'
+    },
+    {
+      id: 'm_wrd_prefix_un', level: 'medium', theme: 'words', media: 'svg', svg: 'prefix_un', cap: 'Adding the prefix un- to change a word\'s meaning', chip: 'Means the opposite',
+      q: 'Think about the words "unhappy", "unlock", and "untie". What does putting "un-" at the start of a word usually do?',
+      opts: ['Means the opposite', 'Makes it plural', 'Makes it past tense', 'Makes it bigger'],
+      answer: 'Means the opposite',
+      clue1: 'Compare "happy" with "unhappy", and "tie your shoes" with "untie your shoes".',
+      clue2: 'Adding "un-" flips the word to mean "not" or undoing the action.',
+      fact: 'Little word starters like "un-", "re-" (again), and "pre-" (before) are called prefixes. Knowing just a few prefixes helps unlock hundreds of bigger words.'
+    },
+
+    // --- Hard: +10 Geography & Live Map Questions (Ages 9–11) ---
+    {
+      id: 'h_geo_australia_cap', level: 'hard', theme: 'geo', media: 'map', map: { lat: -27.0, lon: 135.0, zoom: 3.1, pin: [-35.28, 149.13], label: 'Canberra, Australia' }, chip: 'Canberra',
+      q: 'Sydney and Melbourne are Australia\'s two biggest cities, yet neither one is its capital. What is the actual capital of Australia?',
+      opts: ['Canberra', 'Sydney', 'Melbourne', 'Perth', 'Brisbane'],
+      answer: 'Canberra',
+      clue1: 'Sydney and Melbourne argued so fiercely over which should be capital that Australia built a brand-new planned city right between them.',
+      clue2: 'Located inland in southeastern Australia, its name starts with C.',
+      fact: 'Chosen as a compromise in 1908, Canberra was designed from scratch around a man-made lake and wide tree-lined avenues — earning it the nickname "the Bush Capital".'
+    },
+    {
+      id: 'h_geo_brazil_cap', level: 'hard', theme: 'geo', media: 'map', map: { lat: -15.0, lon: -53.0, zoom: 3.1, pin: [-15.79, -47.88], label: 'Brasília, Brazil' }, chip: 'Brasília',
+      q: 'Built from scratch in the 1950s in the shape of a giant airplane seen from above, what is the capital city of Brazil?',
+      opts: ['Brasília', 'Rio de Janeiro', 'São Paulo', 'Buenos Aires'],
+      answer: 'Brasília',
+      clue1: 'Rio de Janeiro used to be Brazil\'s capital, until leaders built a new central capital far inland from the coast.',
+      clue2: 'Its name looks almost identical to the country name itself.',
+      fact: 'Designed by urban planner Lúcio Costa and architect Oscar Niemeyer, Brasília was built in just 41 months and opened in 1960 to encourage growth in Brazil\'s central highlands.'
+    },
+    {
+      id: 'h_geo_canada_cap', level: 'hard', theme: 'geo', media: 'map', map: { lat: 48.0, lon: -82.0, zoom: 3.7, pin: [45.42, -75.7], label: 'Ottawa, Canada' }, chip: 'Ottawa',
+      q: 'Toronto is Canada\'s largest city, but its national capital sits farther east along a river between Ontario and Quebec. What is Canada\'s capital?',
+      opts: ['Ottawa', 'Toronto', 'Vancouver', 'Montreal'],
+      answer: 'Ottawa',
+      clue1: 'Every winter, its frozen Rideau Canal turns into one of the world\'s longest outdoor ice-skating rinks.',
+      clue2: 'Queen Victoria picked this lumber town in 1857 — starting with O.',
+      fact: 'Ottawa sits right on the border between English-speaking Ontario and French-speaking Quebec, and Parliament Hill overlooks the Ottawa River.'
+    },
+    {
+      id: 'h_geo_greenwich', level: 'hard', theme: 'geo', media: 'map', map: { lat: 48.0, lon: 0.0, zoom: 3.5, pin: [51.48, 0.0], route: [[62.0, 0.0], [20.0, 0.0]], label: 'Greenwich (0° Longitude)' }, chip: 'Greenwich',
+      q: 'Zero degrees longitude — the Prime Meridian from which the world\'s time zones are measured — runs through the Royal Observatory in which London borough?',
+      opts: ['Greenwich', 'Oxford', 'Cambridge', 'Dover'],
+      answer: 'Greenwich',
+      clue1: 'Visitors there can stand with one foot in the Eastern Hemisphere and one foot in the Western Hemisphere.',
+      clue2: 'Its initials appear in GMT (___ Mean Time), starting with G.',
+      fact: 'In 1884, representatives from 25 countries agreed to place 0 degrees longitude at the Royal Observatory in Greenwich, London, because most sea charts already used it.'
+    },
+    {
+      id: 'h_geo_danube', level: 'hard', theme: 'geo', media: 'map', map: { lat: 46.8, lon: 18.0, zoom: 4.0, pin: [47.5, 19.04], route: [[48.0, 8.2], [48.2, 16.4], [47.5, 19.0], [44.8, 20.5], [44.0, 26.0], [45.2, 29.6]], label: 'Danube River (10 countries)' }, chip: 'Danube River',
+      q: 'Flowing through or bordering 10 different European countries — more countries than any other river on Earth — which famous river is traced here?',
+      opts: ['Danube River', 'Rhine River', 'Thames River', 'Seine River', 'Volga River'],
+      answer: 'Danube River',
+      clue1: 'It flows eastward through four national capitals: Vienna, Bratislava, Budapest, and Belgrade before reaching the Black Sea.',
+      clue2: 'Composer Johann Strauss wrote a famous waltz about this "Blue" river — starting with D.',
+      fact: 'Starting in Germany\'s Black Forest and flowing 1,770 miles to the Black Sea, the Danube passes through or borders 10 countries — more than even the Nile or Amazon.'
+    },
+    {
+      id: 'h_geo_kilimanjaro', level: 'hard', theme: 'geo', media: 'map', map: { lat: -4.0, lon: 36.0, zoom: 4.3, pin: [-3.07, 37.35], label: 'Mount Kilimanjaro, Tanzania' }, chip: 'Mount Kilimanjaro',
+      q: 'Rising over 19,300 feet near the Equator in Tanzania yet topped with snow and glaciers, what is the tallest mountain in all of Africa?',
+      opts: ['Mount Kilimanjaro', 'Mount Everest', 'Mount Fuji', 'Matterhorn'],
+      answer: 'Mount Kilimanjaro',
+      clue1: 'Unlike mountains in long chains, this dormant volcano rises all by itself above the East African savanna.',
+      clue2: 'Hikers climb from warm rainforest at the base to freezing arctic ice at the top — starting with K.',
+      fact: 'Mount Kilimanjaro is the tallest free-standing mountain on Earth, soaring nearly 16,000 feet straight above its surrounding plains in Tanzania.'
+    },
+    {
+      id: 'h_geo_barrier_reef', level: 'hard', theme: 'geo', media: 'map', map: { lat: -18.5, lon: 146.5, zoom: 4.1, pin: [-18.3, 147.7], route: [[-11.5, 143.8], [-15.5, 145.8], [-18.5, 147.6], [-21.5, 151.5], [-23.8, 152.4]], label: 'Great Barrier Reef' }, chip: 'Great Barrier Reef',
+      q: 'Stretching over 1,400 miles off northeastern Australia, this is the largest coral reef system on Earth — visible even from space. What is it called?',
+      opts: ['Great Barrier Reef', 'Belize Barrier Reef', 'Ring of Fire', 'Mariana Reef'],
+      answer: 'Great Barrier Reef',
+      clue1: 'It is made of nearly 3,000 individual reefs and 900 islands in the Coral Sea off Queensland.',
+      clue2: 'Its three-word name begins with "Great".',
+      fact: 'The Great Barrier Reef is the largest living structure on Earth, built over thousands of years by billions of tiny coral polyps and home to over 1,500 kinds of fish.'
+    },
+    {
+      id: 'h_geo_gobi', level: 'hard', theme: 'geo', media: 'map', map: { lat: 43.0, lon: 103.0, zoom: 3.6, pin: [42.5, 104.0], label: 'Gobi Desert' }, chip: 'Gobi Desert',
+      q: 'Stretching across northern China and southern Mongolia, this vast cold desert is famous for dinosaur fossils and winter snowstorms. What is it called?',
+      opts: ['Gobi Desert', 'Sahara Desert', 'Mojave Desert', 'Kalahari Desert'],
+      answer: 'Gobi Desert',
+      clue1: 'The giant Himalayas to the south block wet monsoon clouds from ever reaching this high Asian plateau.',
+      clue2: 'Paleontologists uncovered the first fossilized dinosaur eggs ever identified here — starting with G.',
+      fact: 'The Gobi is a "rain-shadow" desert where temperatures swing wildly from over 100 degrees Fahrenheit in summer down to minus 40 in winter, and double-humped Bactrian camels live wild.'
+    },
+    {
+      id: 'h_geo_norway', level: 'hard', theme: 'geo', media: 'map', map: { lat: 62.0, lon: 10.0, zoom: 3.8, pin: [61.2, 6.6], label: 'Norway\'s Fjords' }, chip: 'Norway',
+      q: 'Carved by giant Ice Age glaciers along Europe\'s far northwestern coast, deep steep-walled sea inlets called fjords line which country?',
+      opts: ['Norway', 'Switzerland', 'Portugal', 'Poland'],
+      answer: 'Norway',
+      clue1: 'The word "fjord" itself comes from the Old Norse language spoken by Vikings who sailed from here.',
+      clue2: 'This long Scandinavian country borders Sweden along the North Atlantic and starts with N.',
+      fact: 'Norway has over 1,000 glacial fjords. Its longest, Sognefjord, stretches 127 miles inland and plunges over 4,200 feet deep — deeper than many coastal seas.'
+    },
+    {
+      id: 'h_geo_death_valley', level: 'hard', theme: 'geo', media: 'map', map: { lat: 36.5, lon: -117.0, zoom: 4.8, pin: [36.24, -116.82], label: 'Death Valley, California' }, chip: 'Death Valley',
+      q: 'At 282 feet below sea level, this scorching California desert basin holds both the lowest elevation and hottest air temperature ever recorded in North America. What is it called?',
+      opts: ['Death Valley', 'Grand Canyon', 'Yellowstone', 'Everglades'],
+      answer: 'Death Valley',
+      clue1: 'Forty-niners searching for California gold in 1849 gave this parched valley its dramatic name after struggling across it.',
+      clue2: 'Its lowest salt flat is called Badwater Basin, sitting inside a famous national park in eastern California.',
+      fact: 'Badwater Basin in Death Valley sits 282 feet below sea level — yet just 85 miles away rises Mount Whitney, the highest peak in the contiguous United States at 14,505 feet.'
+    },
+
+    // --- Extra Hard: +12 Geography & Live Map Questions (Ages 11+) ---
+    {
+      id: 'x_geo_lesotho', level: 'extra', theme: 'geo', media: 'map', map: { lat: -29.5, lon: 26.0, zoom: 4.3, pin: [-29.6, 28.2], label: 'Lesotho' }, chip: 'Lesotho',
+      q: 'Completely surrounded on every single side by South Africa, this mountainous kingdom is one of only three enclaved countries on Earth. What is it called?',
+      opts: ['Lesotho', 'Botswana', 'Namibia', 'Zimbabwe', 'Zambia'],
+      answer: 'Lesotho',
+      clue1: 'Nicknamed the "Kingdom in the Sky", its entire territory sits over 4,500 feet above sea level — the highest lowest-point of any country.',
+      clue2: 'Alongside Vatican City and San Marino in Italy, it is the only nation completely inside another country — starting with L.',
+      fact: 'Lesotho is the only independent nation on Earth whose entire land area lies more than 1,000 meters (3,280 feet) above sea level, so snow falls regularly in its southern winter.'
+    },
+    {
+      id: 'x_geo_caspian', level: 'extra', theme: 'geo', media: 'map', map: { lat: 42.0, lon: 51.0, zoom: 4.0, pin: [41.5, 50.8], label: 'Caspian Sea' }, chip: 'Caspian Sea',
+      q: 'Despite its name, this vast saltwater body bordered by five countries between Europe and Asia is actually the largest enclosed lake on Earth by surface area. What is it called?',
+      opts: ['Caspian Sea', 'Black Sea', 'Aral Sea', 'Red Sea', 'Mediterranean Sea'],
+      answer: 'Caspian Sea',
+      clue1: 'Russia, Kazakhstan, Turkmenistan, Iran, and Azerbaijan all share its coastline, and Europe\'s longest river (the Volga) empties into it.',
+      clue2: 'Its water is about one-third as salty as the ocean, and its name starts with C.',
+      fact: 'Covering roughly 143,000 square miles — larger than Japan — the Caspian Sea is landlocked with no natural outlet to the ocean, making it Earth\'s largest lake by area.'
+    },
+    {
+      id: 'x_geo_titicaca', level: 'extra', theme: 'geo', media: 'map', map: { lat: -16.0, lon: -69.5, zoom: 4.8, pin: [-15.8, -69.4], label: 'Lake Titicaca' }, chip: 'Lake Titicaca',
+      q: 'Perched at 12,500 feet high in the Andes between Peru and Bolivia, what is the world\'s highest large navigable lake?',
+      opts: ['Lake Titicaca', 'Lake Victoria', 'Lake Superior', 'Lake Geneva', 'Lake Como'],
+      answer: 'Lake Titicaca',
+      clue1: 'The indigenous Uros people famously build entire floating islands, homes, and boats on its waters using bundled totora reeds.',
+      clue2: 'In the Inca creation story, the sun god Inti emerged from its sparkling waters — starting with T.',
+      fact: 'At 12,507 feet above sea level, Lake Titicaca is higher than most Rocky Mountain ski summits yet holds enough water to moderate the climate so potatoes and quinoa grow along its shores.'
+    },
+    {
+      id: 'x_geo_svalbard', level: 'extra', theme: 'geo', media: 'map', map: { lat: 77.0, lon: 16.0, zoom: 3.5, pin: [78.22, 15.63], label: 'Svalbard, Norway' }, chip: 'Svalbard',
+      q: 'High above the Arctic Circle inside a frozen mountain, the Global Seed Vault backs up over a million crop seed samples on which Norwegian archipelago?',
+      opts: ['Svalbard', 'Faroe Islands', 'Greenland', 'Azores', 'Aleutian Islands'],
+      answer: 'Svalbard',
+      clue1: 'Polar bears live alongside its tiny town of Longyearbyen, where the Sun never rises for nearly four months of winter.',
+      clue2: 'Deep permafrost keeps the vault naturally chilled even if power fails — starting with S.',
+      fact: 'Opened in 2008 on Spitsbergen in the Svalbard archipelago, the Global Seed Vault acts as a backup library for humanity\'s food crops in case war or disaster destroys seed banks elsewhere.'
+    },
+    {
+      id: 'x_geo_horn', level: 'extra', theme: 'geo', media: 'map', map: { lat: -53.0, lon: -69.0, zoom: 3.9, pin: [-55.98, -67.27], route: [[-52.0, -76.5], [-56.4, -67.3], [-52.5, -62.0]], label: 'Cape Horn, Chile' }, chip: 'Cape Horn',
+      q: 'Before the Panama Canal opened, sailing ships braved fierce Southern Ocean winds and giant waves rounding this rocky headland at the tip of South America. What is it called?',
+      opts: ['Cape Horn', 'Cape of Good Hope', 'Cape Cod', 'Cape Canaveral', 'Cape Verde'],
+      answer: 'Cape Horn',
+      clue1: 'Dutch explorers named it in 1616 after their hometown of Hoorn in the Netherlands.',
+      clue2: 'It sits on a rocky Chilean island just north of the Drake Passage toward Antarctica.',
+      fact: 'Because no land blocks winds circling Antarctica at that latitude, Cape Horn earned a fearsome reputation among sailors for hurricane-force gales, icebergs, and towering waves.'
+    },
+    {
+      id: 'x_geo_hormuz', level: 'extra', theme: 'geo', media: 'map', map: { lat: 26.5, lon: 55.5, zoom: 4.8, pin: [26.6, 56.3], label: 'Strait of Hormuz' }, chip: 'Strait of Hormuz',
+      q: 'Narrowing to just 21 miles wide between Iran and Oman, roughly one-fifth of the world\'s seaborne oil passes through which strategic waterway?',
+      opts: ['Strait of Hormuz', 'Strait of Gibraltar', 'Bering Strait', 'Strait of Magellan', 'Dover Strait'],
+      answer: 'Strait of Hormuz',
+      clue1: 'It is the only sea passage connecting the Persian Gulf out to the Gulf of Oman and the Arabian Sea.',
+      clue2: 'Its name starts with the letter H.',
+      fact: 'Even though the Strait of Hormuz is 21 miles wide at its narrowest choke point, the deep shipping lanes for giant supertankers are only two miles wide in each direction.'
+    },
+    {
+      id: 'x_geo_kiribati', level: 'extra', theme: 'geo', media: 'map', map: { lat: 1.5, lon: -157.4, zoom: 2.3, pin: [1.87, -157.4], route: [[0.0, -179.0], [0.0, -120.0]], label: 'Kiribati' }, chip: 'Kiribati',
+      q: 'Spread across millions of square miles of the central Pacific, which coral-atoll nation is the ONLY country on Earth located in all four hemispheres (North, South, East, and West)?',
+      opts: ['Kiribati', 'Fiji', 'Samoa', 'Tonga', 'Maldives'],
+      answer: 'Kiribati',
+      clue1: 'Its 33 low-lying atolls straddle both the Equator and the 180-degree longitude line.',
+      clue2: 'Pronounced "Kee-ree-bass", its name comes from the local spelling of the Gilbert Islands — starting with K.',
+      fact: 'Because Kiribati shifted the International Date Line eastward in 1995 so all its islands share the same calendar day, its Line Islands are the very first inhabited places on Earth to welcome each New Year.'
+    },
+    {
+      id: 'x_geo_bhutan', level: 'extra', theme: 'geo', media: 'map', map: { lat: 27.5, lon: 90.0, zoom: 4.9, pin: [27.5, 90.4], label: 'Bhutan' }, chip: 'Bhutan',
+      q: 'Tucked high in the eastern Himalayas between India and China, which landlocked kingdom famously measures "Gross National Happiness" alongside economic output?',
+      opts: ['Bhutan', 'Nepal', 'Laos', 'Mongolia', 'Kyrgyzstan'],
+      answer: 'Bhutan',
+      clue1: 'Its constitution requires at least 60% of the country to remain covered by forest forever, making it carbon-negative.',
+      clue2: 'Locals call it "Druk Yul" (Land of the Thunder Dragon), and its English name starts with B.',
+      fact: 'Bhutan\'s thick mountain forests absorb far more carbon dioxide than the whole country produces, and its capital Thimphu is famous for having zero traffic lights.'
+    },
+    {
+      id: 'x_geo_reykjavik', level: 'extra', theme: 'geo', media: 'map', map: { lat: 64.5, lon: -19.0, zoom: 4.4, pin: [64.15, -21.94], label: 'Reykjavík, Iceland' }, chip: 'Reykjavík',
+      q: 'Sitting at 64 degrees north latitude near the Arctic Circle, what is the northernmost capital of any sovereign country on Earth?',
+      opts: ['Reykjavík', 'Oslo', 'Helsinki', 'Ottawa', 'Stockholm'],
+      answer: 'Reykjavík',
+      clue1: 'Its name means "Smoky Bay" in Old Norse — named by Viking settlers who saw steam rising from coastal hot springs.',
+      clue2: 'It is the capital of Iceland, starting with R.',
+      fact: 'At midsummer in June, Reykjavík gets nearly 21 hours of continuous daylight and twilight never turns fully dark — while in December the Sun barely rises for four hours.'
+    },
+    {
+      id: 'x_geo_chimborazo', level: 'extra', theme: 'geo', media: 'map', map: { lat: -1.5, lon: -78.5, zoom: 4.9, pin: [-1.47, -78.82], label: 'Mount Chimborazo, Ecuador' }, chip: 'Mount Chimborazo',
+      q: 'Because spinning Earth bulges outward at the Equator, the summit of which Ecuadorian volcano is actually farther from Earth\'s center than the top of Mount Everest?',
+      opts: ['Mount Chimborazo', 'Mount Kilimanjaro', 'Mount Fuji', 'Mount Rainier', 'Mont Blanc'],
+      answer: 'Mount Chimborazo',
+      clue1: 'Even though Everest stands higher above sea level, Earth\'s radius at the Equator is about 13 miles wider than at the poles.',
+      clue2: 'Sitting just one degree south of the Equator in Ecuador\'s Andes, its name starts with Ch-.',
+      fact: 'Because Earth is slightly squashed at the poles and bulges at the Equator, standing atop Mount Chimborazo puts you about 1.3 miles farther from Earth\'s center — and closer to the stars — than standing atop Mount Everest.'
+    },
+    {
+      id: 'x_geo_uzbekistan', level: 'extra', theme: 'geo', media: 'map', map: { lat: 41.0, lon: 64.0, zoom: 4.0, pin: [41.3, 64.6], label: 'Uzbekistan' }, chip: 'Uzbekistan',
+      q: 'Along with tiny Liechtenstein in Europe, which Central Asian country is "doubly landlocked" — meaning you must cross at least TWO national borders to reach an open ocean?',
+      opts: ['Uzbekistan', 'Kazakhstan', 'Mongolia', 'Bolivia', 'Afghanistan'],
+      answer: 'Uzbekistan',
+      clue1: 'Its Silk Road oasis cities of Samarkand and Bukhara sit in the heart of Central Asia, surrounded by five other landlocked nations.',
+      clue2: 'Its name starts with the letter U.',
+      fact: 'Only two countries on Earth are doubly landlocked: Uzbekistan (surrounded by Kazakhstan, Kyrgyzstan, Tajikistan, Afghanistan, and Turkmenistan) and Liechtenstein (between Switzerland and Austria).'
+    },
+    {
+      id: 'x_geo_victoria_falls', level: 'extra', theme: 'geo', media: 'map', map: { lat: -17.5, lon: 26.0, zoom: 4.6, pin: [-17.92, 25.86], label: 'Victoria Falls (Mosi-oa-Tunya)' }, chip: 'Victoria Falls',
+      q: 'Known locally as "Mosi-oa-Tunya" ("The Smoke That Thunders"), this mile-wide curtain of water plunges into a narrow gorge on the Zambezi River between Zambia and Zimbabwe. What is it called?',
+      opts: ['Victoria Falls', 'Niagara Falls', 'Angel Falls', 'Iguazu Falls', 'Yosemite Falls'],
+      answer: 'Victoria Falls',
+      clue1: 'During peak flood season, its rising mist column can be seen from over 12 miles away and feeds a tiny rainforest right across the gorge.',
+      clue2: 'Scottish explorer David Livingstone named it in 1855 after a British queen.',
+      fact: 'Stretching over a mile wide and dropping 354 feet straight into a zigzagging basalt chasm, Victoria Falls forms the largest single sheet of falling water in the world.'
     }
   ];
 

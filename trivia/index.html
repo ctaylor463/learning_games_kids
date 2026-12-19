@@ -661,16 +661,16 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
   const THEME_MAP = Object.fromEntries(THEMES.map(t => [t.id, t]));
   const LEVEL_MAP = Object.fromEntries(LEVELS.map(l => [l.id, l]));
   const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-  const ASSET_V = '5';
+  const ASSET_V = '6';
   let qMap = null, qMapResizeObs = null;
 
   const RANKS = [
     { min: 0, title: 'Curious Cub' },
     { min: 20, title: 'Trail Scout' },
-    { min: 50, title: 'Field Naturalist' },
-    { min: 95, title: 'Fact Detective' },
-    { min: 150, title: 'World Scholar' },
-    { min: 210, title: 'Grand Explorer' }
+    { min: 55, title: 'Field Naturalist' },
+    { min: 105, title: 'Fact Detective' },
+    { min: 175, title: 'World Scholar' },
+    { min: 250, title: 'Grand Explorer' }
   ];
 
   const ICONS = {
@@ -946,12 +946,13 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
   }
 
   function pickDiverseFromBucket(bucket, target, picked, usedIds) {
-    // First pass: at most one per theme inside this bucket before taking a second from the same bucket
-    const bucketThemes = new Set();
+    // First pass: up to 2 World Maps/geo questions and 1 from each other theme before taking extras
+    const themeCounts = {};
     for (const q of bucket) {
       if (picked.length >= target) break;
-      if (!usedIds.has(q.id) && !bucketThemes.has(q.theme)) {
-        bucketThemes.add(q.theme);
+      const cap = q.theme === 'geo' ? 2 : 1;
+      if (!usedIds.has(q.id) && (themeCounts[q.theme] || 0) < cap) {
+        themeCounts[q.theme] = (themeCounts[q.theme] || 0) + 1;
         usedIds.add(q.id);
         picked.push(q);
       }
@@ -1047,6 +1048,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
 
   // ==================== LIVE EMBEDDED LEAFLET MAP ====================
   let worldGeoCache = null, worldGeoPromise = null;
+  let worldLakesCache = null, worldLakesPromise = null;
   function loadWorldGeo() {
     if (worldGeoCache) return Promise.resolve(worldGeoCache);
     if (!worldGeoPromise) {
@@ -1057,7 +1059,18 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     }
     return worldGeoPromise;
   }
+  function loadWorldLakes() {
+    if (worldLakesCache) return Promise.resolve(worldLakesCache);
+    if (!worldLakesPromise) {
+      worldLakesPromise = fetch('../map_world/lakes.json')
+        .then(r => (r.ok ? r.json() : null))
+        .then(gj => { worldLakesCache = gj; return gj; })
+        .catch(() => null);
+    }
+    return worldLakesPromise;
+  }
   loadWorldGeo();
+  loadWorldLakes();
 
   function destroyQMap() {
     if (qMapResizeObs) {
@@ -1090,12 +1103,20 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
       bounds: [[-90, -180], [90, 180]], keepBuffer: 2, updateWhenIdle: false
     }).addTo(map);
 
-    loadWorldGeo().then(gj => {
-      if (!gj || map !== qMap) return;
-      L.geoJSON(gj, {
-        style: { color: '#394F64', weight: 1.0, opacity: 0.52, fill: false },
-        interactive: false
-      }).addTo(map);
+    Promise.all([loadWorldLakes(), loadWorldGeo()]).then(([lakes, gj]) => {
+      if (map !== qMap) return;
+      if (lakes) {
+        L.geoJSON(lakes, {
+          style: { color: '#4B82A8', weight: 0.9, fillColor: '#76AFD6', fillOpacity: 0.88 },
+          interactive: false
+        }).addTo(map);
+      }
+      if (gj) {
+        L.geoJSON(gj, {
+          style: { color: '#394F64', weight: 1.0, opacity: 0.52, fill: false },
+          interactive: false
+        }).addTo(map);
+      }
     });
 
     if (cfg.route && cfg.route.length > 1) {
@@ -1724,7 +1745,7 @@ button.end-chip.on{box-shadow:0 0 0 3px var(--blue-soft);border-color:var(--blue
     btnAll.disabled = true;
     prog.hidden = false;
     const subset = lvlFilter ? questionsForLevel(lvlFilter) : QUESTIONS;
-    const urls = ['../map_world/countries_hi.json'];
+    const urls = ['../map_world/countries_hi.json', '../map_world/lakes.json'];
     subset.forEach(q => {
       if (q.media === 'photo' && q.img) urls.push(`${q.img}?v=${ASSET_V}`);
       urls.push(`audio/q_${q.id}.mp3?v=${ASSET_V}`, `audio/c1_${q.id}.mp3?v=${ASSET_V}`, `audio/c2_${q.id}.mp3?v=${ASSET_V}`, `audio/f_${q.id}.mp3?v=${ASSET_V}`);
