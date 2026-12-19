@@ -88,7 +88,12 @@ button:focus-visible{outline:3px solid var(--name);outline-offset:3px}
 .tile{background:var(--card);border-radius:22px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;border:4px solid transparent;min-height:140px}
 .tile:active{transform:scale(.98)}
 .tile .glyph{font-size:64px;line-height:1;display:flex;align-items:center;gap:10px}
+.tile .glyph.has-spk{gap:7px}
+.tile .glyph .spk{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:var(--name-soft);color:var(--name);flex:none}
+.tile .glyph .spk svg{width:20px;height:20px}
 .tile .glyph .w{font-family:var(--f-read);font-size:40px;font-weight:700;color:var(--accent)}
+.tile .glyph.has-spk .w{font-size:34px}
+.tile .glyph.has-spk .em{font-size:50px}
 .tile .glyph .arrow{font-size:28px;color:var(--ink-soft)}
 .tile .label{font-family:var(--f-ui);font-size:19px;color:var(--ink)}
 .tile.locked{opacity:.45}
@@ -100,6 +105,16 @@ button:focus-visible{outline:3px solid var(--name);outline-offset:3px}
 
 .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 18px 18px;min-height:0;gap:16px}
 .card{background:var(--card);border-radius:28px;box-shadow:var(--shadow);width:100%;max-width:760px;min-height:220px;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;border:6px solid transparent;transition:border-color .3s}
+.card.hear-card{flex-direction:column;gap:14px;cursor:pointer;border-color:var(--line);transition:border-color .22s,box-shadow .22s,transform .12s}
+.card.hear-card:active{transform:scale(.985)}
+@media (hover:hover){.card.hear-card:not(.ok):not(.oops):hover{border-color:var(--name)}}
+.card.hear-card.speaking{border-color:var(--name);box-shadow:0 0 0 6px var(--name-soft),var(--shadow)}
+.hear-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;background:var(--name-soft);color:var(--name);font-family:var(--f-ui);font-size:18px;font-weight:600;border:2px solid rgba(76,125,209,.35);transition:background .18s,color .18s,border-color .18s}
+.hear-pill svg{width:22px;height:22px;flex:none}
+.card.hear-card.speaking .hear-pill{background:var(--name);color:#fff;border-color:var(--name)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hear-pill{border-color:rgba(122,163,230,.45)}:root:not([data-theme="light"]) .card.hear-card.speaking .hear-pill{color:#171C22}}
+:root[data-theme="dark"] .hear-pill{border-color:rgba(122,163,230,.45)}
+:root[data-theme="dark"] .card.hear-card.speaking .hear-pill{color:#171C22}
 .card.ok{border-color:var(--leaf)}
 .card.oops{border-color:var(--amber)}
 .pic{font-size:min(28vw,150px);line-height:1}
@@ -230,7 +245,8 @@ const ICONS = {
   kite:'<svg viewBox="0 0 64 64"><path d="M32 4 52 26 32 50 12 26Z" fill="#E4572E"/><path d="M32 4 32 50M12 26h40" stroke="#F5C242" stroke-width="2.5"/><path d="M32 50c-2 5 4 7 1 12" stroke="#1B2A41" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M28 58l4-3 4 3M27 63l5-3 5 3" stroke="#4C7DD1" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
   kiteHigh:'<svg viewBox="0 0 64 64"><circle cx="50" cy="14" r="8" fill="#F5C242"/><path d="M22 10 42 32 22 56 2 32Z" fill="#E4572E"/><path d="M22 10V56M2 32h40" stroke="#F5C242" stroke-width="2.5"/><path d="M22 56c-2 5 4 7 1 8" stroke="#1B2A41" stroke-width="2" fill="none"/></svg>',
   fullscreen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>',
-  fullscreenExit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 10H4m6 0V4m0 6L3 3m11 7h6m-6 0V4m0 6l7-7"/></svg>'
+  fullscreenExit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M10 10H4m6 0V4m0 6L3 3m11 7h6m-6 0V4m0 6l7-7"/></svg>',
+  speaker:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.5a9 9 0 0 1 0 13"/></svg>'
 };
 const REAL = {
   0:'cat sun dog bed pig hat bug wet fox cup mud fan jog kid van top leg hop map sit run big red hot not but can had get let him yes ten box six jam log nut pot wig zip lip rug web bat pen dig hen sad mom dad up at in on it if us an ox egg bag bad cab cap cot cut cub dam den dip dot dug fig fin fit fog fun gap gas gum gut ham hid hip hit hog hug hum hut jet jig job jug lab lap led lid lit lot mad man mat men met mix mop nap net nod pad pan pat pet pin pit pod pop pup rag ram rat rib rid rim rip rob rod rot rub sob tab tag tan tap tin tip tub tug wag wax win yak yam yap yet zap am as bib bud bun cod cop gag kit mug pal peg pug rap sub sum vet wok yum sip dim fed ran sat beg bet set did bin bit fix cob got bus'.split(' '),
@@ -319,8 +335,11 @@ document.querySelectorAll('[data-fs-btn]').forEach(btn => {
   btn.addEventListener('click', toggleFullscreen);
 });
 
-// ---------- Speech ----------
+// ---------- Speech (natural recorded word audio with Web Speech fallback) ----------
 let voices=[], curUtterance=null, audioCtx=null;
+let audioEl=null, speechSeq=0, audioUnlocked=false, cancelSpeakFin=null;
+const AUDIO_V='1';
+const SILENT_WAV='data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA';
 function loadVoices(){ try{ voices=speechSynthesis.getVoices()||[]; }catch(e){ voices=[]; } }
 if('speechSynthesis' in window){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
 function pickVoice(){
@@ -332,10 +351,19 @@ function pickVoice(){
   const pool=loc.length?loc:en;
   return pool.find(v=>/Samantha|Ava|Allison|Nicky|Zoe|Enhanced|Premium/i.test(v.name))||pool[0]||voices.find(v=>/^en/i.test(v.lang))||voices[0];
 }
-function speak(text){
+function stopSpeech(){
+  speechSeq++;
+  if(cancelSpeakFin){ const f=cancelSpeakFin; cancelSpeakFin=null; f(); }
+  if(audioEl){
+    try{ audioEl.pause(); audioEl.currentTime=0; audioEl.onended=null; audioEl.onerror=null; }catch(e){}
+  }
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+}
+function speakSynth(text, mySeq){
   return new Promise(res=>{
-    if(!('speechSynthesis' in window)||!text) return res();
-    let done=false; const fin=()=>{ if(!done){ done=true; res(); } };
+    if(mySeq!==speechSeq||!('speechSynthesis' in window)||!text) return res();
+    let done=false; const fin=()=>{ if(!done){ done=true; if(cancelSpeakFin===fin) cancelSpeakFin=null; res(); } };
+    cancelSpeakFin=fin;
     try{
       if(speechSynthesis.paused) speechSynthesis.resume();
       if(speechSynthesis.speaking||speechSynthesis.pending) speechSynthesis.cancel();
@@ -349,15 +377,59 @@ function speak(text){
     }catch(e){ fin(); }
   });
 }
-// iOS only lets speech start from a tap, and waking AudioContext helps iPadOS route audio reliably.
+function speak(text){
+  if(!text) return Promise.resolve();
+  stopSpeech();
+  const mySeq=speechSeq;
+  const key=String(text).toLowerCase().trim();
+  const useClip=!S.settings.voice && !!PIC_EMOJI[key];
+  if(!useClip) return speakSynth(text, mySeq);
+  return new Promise(res=>{
+    let done=false;
+    const fin=()=>{ if(!done){ done=true; if(cancelSpeakFin===fin) cancelSpeakFin=null; res(); } };
+    const fallback=()=>{ if(done) return; done=true; if(cancelSpeakFin===fin) cancelSpeakFin=null; speakSynth(text, mySeq).then(res); };
+    cancelSpeakFin=fin;
+    try{
+      if(!audioEl){ audioEl=new Audio(); audioEl.preload='auto'; }
+      audioUnlocked=true;
+      audioEl.onended=fin;
+      audioEl.onerror=fallback;
+      audioEl.src=`audio/${key}.mp3?v=${AUDIO_V}`;
+      const r=S.settings.rate||0.75;
+      audioEl.playbackRate=Math.max(0.7,Math.min(1.35,r/0.75));
+      const p=audioEl.play();
+      if(p&&typeof p.catch==='function') p.catch(fallback);
+      setTimeout(fin,2600+key.length*120);
+    }catch(e){ fallback(); }
+  });
+}
+async function speakCardWord(card, word, tk){
+  if(!card) return;
+  const mySeq=speechSeq+1;
+  card.classList.add('speaking');
+  await speak(word);
+  if(tk===P.round && speechSeq===mySeq) card.classList.remove('speaking');
+}
+// iOS only lets audio start from a tap, so unlock both Audio and speechSynthesis on the first interaction without interrupting active clips.
 let primed=false;
 function primeSpeech(){
   if(primed) return; primed=true;
   try{ if(!audioCtx&&(window.AudioContext||window.webkitAudioContext)){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); } if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume(); }catch(e){}
+  if(!audioUnlocked){
+    audioUnlocked=true;
+    const seqAtUnlock=speechSeq;
+    try{
+      if(!audioEl){ audioEl=new Audio(); audioEl.preload='auto'; }
+      audioEl.src=SILENT_WAV;
+      const p=audioEl.play();
+      if(p&&p.then) p.then(()=>{ if(speechSeq===seqAtUnlock&&audioEl.src===SILENT_WAV){ try{ audioEl.pause(); }catch(e){} } }).catch(()=>{});
+    }catch(e){}
+  }
   if(!('speechSynthesis' in window)) return;
   try{ if(speechSynthesis.paused) speechSynthesis.resume(); if(!speechSynthesis.speaking&&!speechSynthesis.pending){ const u=new SpeechSynthesisUtterance(''); u.volume=0; curUtterance=u; speechSynthesis.speak(u); } }catch(e){}
 }
 ['pointerdown','touchend','click'].forEach(ev=>document.addEventListener(ev,primeSpeech,{capture:true,passive:true}));
+window.addEventListener('pagehide',stopSpeech);
 window.addEventListener('pageshow',()=>{ try{ if('speechSynthesis' in window&&speechSynthesis.paused) speechSynthesis.resume(); }catch(e){} });
 
 // ---------- Word helpers ----------
@@ -465,12 +537,16 @@ function slotStyle(n){ const avail=Math.min(760,window.innerWidth-36)-64; const 
 function extraLetters(w,k){ const have=new Set(w); const vs=shuffle(VOW.split('').filter(c=>!have.has(c))); const cs=shuffle('bcdfghjklmnprstvwz'.split('').filter(c=>!have.has(c))); return [vs[0]].concat(cs.slice(0,k-1)); }
 
 // ---------- Home ----------
-const ACTS=[
-  {id:'p2w', label:'Picture to word', glyph:'<span>🐱</span><span class="arrow">&#8594;</span><span class="w">cat</span>'},
-  {id:'w2p', label:'Word to picture', glyph:'<span class="w">hat</span><span class="arrow">&#8594;</span><span>🎩</span>'},
-  {id:'build', label:'Build the word', glyph:'<span>🗺️</span><span class="arrow">&#8594;</span><span class="w" style="letter-spacing:.25em">m a p</span>'},
-  {id:'vowel', label:'Which vowel?', glyph:'<span>🐱</span><span class="arrow">&#8594;</span><span class="w">c<span style="color:var(--ink-soft);border-bottom:3px solid var(--accent)">&nbsp;&nbsp;</span>t</span>'}
-];
+function actsForLevel(lv){
+  return [
+    {id:'w2p', label:lv===0?'Hear the word':'Word to picture', glyph:lv===0
+      ? `<span class="spk">${ICONS.speaker}</span><span class="w">hat</span><span class="arrow">&#8594;</span><span class="em">🎩</span>`
+      : '<span class="w">hat</span><span class="arrow">&#8594;</span><span>🎩</span>', hasSpk:lv===0},
+    {id:'p2w', label:'Picture to word', glyph:'<span>🐱</span><span class="arrow">&#8594;</span><span class="w">cat</span>'},
+    {id:'build', label:'Build the word', glyph:'<span>🗺️</span><span class="arrow">&#8594;</span><span class="w" style="letter-spacing:.25em">m a p</span>'},
+    {id:'vowel', label:'Which vowel?', glyph:'<span>🐱</span><span class="arrow">&#8594;</span><span class="w">c<span style="color:var(--ink-soft);border-bottom:3px solid var(--accent)">&nbsp;&nbsp;</span>t</span>'}
+  ];
+}
 // ---------- Which vowel? ----------
 const VOWEL_KEY={a:'🍎',e:'🐘',i:'🦎',o:'🐙',u:'☂️'};
 const TEAMS=['ee','oo','oa','ai','ay','ea','ow','ou','oy','aw','ew'];
@@ -509,7 +585,7 @@ function renderHome(){
   rollDay(); const done=!!S.settings.limit&&S.today.done;
   $('levels').innerHTML=[0,1,2,3].map(i=>`<button class="lvl ${(S.level||0)===i?'on':''}" data-lv="${i}" aria-label="${LV_NAMES[i]}"><span class="kites">${icon('kite').repeat(i+1)}</span><span class="lab">${LV_NAMES[i]}</span></button>`).join('');
   document.querySelectorAll('.lvl').forEach(b=>b.addEventListener('click',()=>{ S.level=+b.dataset.lv; save(); renderHome(); }));
-  $('tiles').innerHTML=ACTS.map(a=>`<button class="tile ${done?'locked':''}" data-act="${a.id}" aria-label="${a.label}"><span class="glyph">${a.glyph}</span><span class="label">${a.label}</span></button>`).join('');
+  $('tiles').innerHTML=actsForLevel(S.level||0).map(a=>`<button class="tile ${done?'locked':''}" data-act="${a.id}" aria-label="${a.label}"><span class="glyph ${a.hasSpk?'has-spk':''}">${a.glyph}</span><span class="label">${a.label}</span></button>`).join('');
   $('home-note').textContent=done?'Reading time is finished for today.':(S.today.rounds?`${S.today.rounds} round${S.today.rounds>1?'s':''} today`:'');
   document.querySelectorAll('.tile').forEach(t=>t.addEventListener('click',()=>{ if(S.settings.limit&&S.today.done){ show('s-alldone'); return; } start(t.dataset.act); }));
 }
@@ -524,8 +600,8 @@ const addMiss=w=>{ S.miss[w]=Math.min(2,(S.miss[w]||0)+1); };
 const LIMIT_ROUNDS=5, LIMIT_MIN=20;
 function setKite(f){ $('kite').style.left=(4+92*Math.max(0,Math.min(1,f)))+'%'; }
 function leavePlay(){ if(P.enter){ const ms=Date.now()-P.enter; S.today.ms+=ms; const s=currentSession(); s.minutes=(s.minutes||0)+ms/60000; P.enter=0; } save(); }
-$('btn-home').addEventListener('click',()=>{ P.round=(P.round||0)+1; try{ speechSynthesis.cancel(); }catch(e){} leavePlay(); renderHome(); show('s-home'); });
-document.addEventListener('visibilitychange',()=>{ if(!$('s-play').classList.contains('on')) return; if(document.hidden){ try{ speechSynthesis.cancel(); }catch(e){} leavePlay(); } else if(!P.enter) P.enter=Date.now(); });
+$('btn-home').addEventListener('click',()=>{ P.round=(P.round||0)+1; stopSpeech(); leavePlay(); renderHome(); show('s-home'); });
+document.addEventListener('visibilitychange',()=>{ if(!$('s-play').classList.contains('on')) return; if(document.hidden){ stopSpeech(); leavePlay(); } else if(!P.enter) P.enter=Date.now(); });
 function start(act){ rollDay(); P.round=(P.round||0)+1; P.act=act; P.i=0; P.busy=false; P.enter=Date.now();
   const lv=S.level||0; P.queue=buildRound(ROUND_N, act==='vowel'?vowelPool():pool(), act==='vowel'?lv===0:lv===1);
   show('s-play'); setKite(0); $('bar').innerHTML=''; next(); }
@@ -553,7 +629,15 @@ function showCard(){
     const o=onsetOf(it.w); P.onset=o;
     if(P.act==='p2w'){ P.answer=o; const opts=letterChoices(it.w,3); const rest=it.w.slice(o.length); const L=rest.length+Math.max(...opts.map(x=>x.length)); const fs=L<=5?'min(9vw,56px)':L<=8?'min(7vw,44px)':'min(5.2vw,34px)';
       $('stage').innerHTML=`<div class="card"><div class="pic">${it.e}</div></div><div class="choices">${opts.map(x=>`<button class="choice onsetopt" data-w="${x}" data-fs="${fs}" style="font-size:${fs}"><span class="on">${x}</span><span class="rest">${rest}</span></button>`).join('')}</div>`; document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>onChoice(b,b.dataset.w===P.answer))); return; }
-    if(P.act==='w2p'){ const opts=letterPictureChoices(it,3); $('stage').innerHTML=`<div class="card"><div class="word" style="font-weight:700">${o}</div></div><div class="choices">${opts.map(x=>`<button class="choice pic" data-w="${x.w}" aria-label="${x.w}">${x.e}</button>`).join('')}</div>`; document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>onChoice(b,b.dataset.w===it.w))); return; }
+    if(P.act==='w2p'){
+      const opts=pictureChoices(it,4); const tk=P.round;
+      $('stage').innerHTML=`<button type="button" class="card hear-card" id="card-hear" aria-label="Hear the word">${wordHTML(it.w)}<span class="hear-pill">${ICONS.speaker}<span>Tap to hear</span></span></button><div class="choices">${opts.map(x=>`<button class="choice pic" data-w="${x.w}" aria-label="${x.w}">${x.e}</button>`).join('')}</div>`;
+      const card=$('card-hear');
+      card.addEventListener('click',()=>{ if(P.busy) return; speakCardWord(card,it.w,tk); });
+      document.querySelectorAll('.choice').forEach(b=>b.addEventListener('click',()=>onChoice(b,b.dataset.w===it.w)));
+      speakCardWord(card,it.w,tk);
+      return;
+    }
     if(P.act==='build'){ P.need=1; const rest=[...it.w.slice(o.length)]; const tiles=letterChoices(it.w,3); const ss=slotStyle(rest.length+o.length); $('stage').innerHTML=`<div class="card" style="flex-direction:column;gap:18px"><div class="pic" style="font-size:min(20vw,110px)">${it.e}</div><div class="slots"><div class="slot wide" style="${ss.wide(o.length)}"></div>${rest.map(l=>`<div class="slot rest" style="${ss.one}">${l}</div>`).join('')}</div></div><div class="tiles-row">${tiles.map((t,i)=>`<button class="tile-l ${t.length>1?'wide':''}" data-i="${i}" data-l="${t}">${t}</button>`).join('')}</div>`; document.querySelectorAll('.tile-l').forEach(b=>b.addEventListener('click',()=>onTile(b))); return; }
   }
   const nOpt=lv===3?5:lv===2?4:3;
@@ -563,11 +647,10 @@ function showCard(){
 }
 async function onChoice(b,right){
   if(P.busy||b.classList.contains('dim')) return; const it=P.cur, tk=P.round; const s=currentSession(); const k=P.act; const card=$('stage').querySelector('.card');
-  if(!right&&P.tries===0){ P.tries=1; s[k+'N']++; addMiss(it.w); b.classList.add('dim'); card.classList.add('oops'); await wait(350); return; }
+  if(!right&&P.tries===0){ P.tries=1; s[k+'N']++; addMiss(it.w); b.classList.add('dim'); card.classList.add('oops'); await wait(350); if(tk!==P.round) return; if((S.level||0)===0&&k==='w2p'){ card.classList.remove('oops'); speakCardWord(card,it.w,tk); } return; }
   P.busy=true; if(P.tries===0){ s[k+'N']++; s[k+'Ok']++; if(S.miss[it.w]>0) S.miss[it.w]--; }
   const lv0=(S.level||0)===0; const key=(k==='p2w'&&lv0)?onsetOf(it.w):it.w;
-  const correct=document.querySelector(`.choice[data-w="${key}"]`); document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('dim',x!==correct)); correct.classList.add('glow'); card.classList.remove('oops'); card.classList.add(right?'ok':'oops');
-  if(lv0&&k==='w2p'){ card.innerHTML=onsetHTML(it.w,false); }
+  const correct=document.querySelector(`.choice[data-w="${key}"]`); document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('dim',x!==correct)); correct.classList.add('glow'); card.classList.remove('oops','speaking'); card.classList.add(right?'ok':'oops');
   if(right){ await speak(it.w); await wait(lv0?1400:1100); }
   else if(lv0){ await wait(600); if(tk!==P.round) return; await speak(it.w); await wait(2000); }
   else { if(k==='p2w'){ correct.innerHTML=wordHTML(it.w); const cw=correct.querySelector('.word'); cw.style.fontSize='inherit'; fitSplitWord(cw); await wait(500); await showParts(correct); } else { await showParts(card); } if(tk!==P.round) return; await speak(it.w); await wait(2000); }
@@ -594,13 +677,13 @@ $('btn-parent-close').addEventListener('click',()=>{ renderHome(); show('s-home'
 document.querySelectorAll('#s-parent .tab').forEach(t=>t.addEventListener('click',()=>{ document.querySelectorAll('#s-parent .tab').forEach(x=>x.classList.toggle('on',x===t)); document.querySelectorAll('#s-parent .pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+t.dataset.pane)); }));
 function renderHow(){
   $('pane-how').innerHTML=`<h2>How to play</h2><div class="grid2">
-  <div class="tipcard"><b>Easy is first sounds</b>At Easy the child only finds the sound a word starts with. That sound can be one letter, a digraph such as sh, ch, th, or wh, or a blend such as st, fr, or bl. Picture to word shows the picture and three versions of its name that differ only in the first sound, which is black while the rest is grey: tap the one that says the picture. Word to picture shows one sound and three pictures. Build the word shows the rest of the word in grey with the first sound missing: tap the right tile. Words starting with qu, ph, wr, kn, soft c or g, a long vowel, or letters that do not make the first sound (two, hourglass, chef, scissors) are left out so the letters always say their usual sounds. A picture a child might call by another name, such as a duck that could be "bird," is never shown with a choice that starts like the other name.</div>
+  <div class="tipcard"><b>Easy: Hear the word &amp; first sounds</b>On Easy, the first game (Hear the word) is designed for pre-readers: it shows the whole word, reads it aloud automatically when the card opens, lets the child tap the word card again any time to hear it repeated, and asks them to match the sound to one of four pictures that start with different letters. Picture to word and Build the word focus on the sound a word starts with (a letter, digraph such as sh, ch, th, or wh, or blend such as st, fr, or bl). Words starting with qu, ph, wr, kn, soft c or g, a long vowel, or letters that do not make the first sound (two, hourglass, chef, scissors) are left out so the printed letters match their usual sounds. A picture a child might call by another name, such as a duck that could be "bird," never appears alongside a conflicting choice.</div>
   <div class="tipcard"><b>Picture to word (Medium and up)</b>A picture with three words (four at Hard, five at Expert) that differ by one letter, such as cat, cot, cut. The single-letter difference means every letter has to be read, not just the first one. A word that sounds like the picture's name, such as dear for a deer, is never offered.</div>
   <div class="tipcard"><b>Word to picture (Medium and up)</b>A word with three pictures (four at Hard, five at Expert). At Medium the pictures start with different letters. From Hard up they share a first letter or an ending, so the child cannot pick from the first letter alone. Two pictures a child could call the same thing, such as a truck and a fire truck, never appear together.</div>
   <div class="tipcard"><b>Build the word (Medium and up)</b>A picture and empty boxes. The child taps letter tiles in order to spell the whole word; a wrong tile shakes and after two misses (three at Expert) the right one pulses. Spelling from sounds is the strongest practice of the four games.</div>
   <div class="tipcard"><b>Which vowel?</b>The middle sound is the hardest one for a young child to hear, so this game shows the picture and the word with only its vowel missing, c_t, and asks for the vowel. Each vowel tile carries its keyword picture: a apple, e elephant, i iguana, o octopus, u umbrella. Say those pairs together a few times so the pictures become anchors. A wrong tap makes the voice say the word that vowel would make, so tapping o for a cat plays "cot" and the difference is heard before the second try. Easy uses short-vowel words of three letters, such as cat, and up to four a round of four letters, such as fish or frog. When the answer is i, e, or u the other two are never offered. Medium adds five-letter words and all five vowels. Hard adds silent-e words. Expert asks for vowel teams such as oa, ee, and ai, and never offers two teams that make the same sound, such as ee and ea. Words whose vowel does not make its usual sound, such as bird, ball, swan, glove, and bread, are left out, and a vowel that would make a rude word is never offered.</div>
-  <div class="tipcard"><b>Levels</b>Easy is first sounds only. Medium is whole short-vowel words, mostly three letters, such as cat and sun, with up to four a round of four letters, such as fish, frog, and milk. Hard adds silent e, vowel teams, more digraphs and blends, and longer words, with four choices. Expert uses words of five letters or more, such as truck and pumpkin, offers five choices, shows pictures that start with the same letters, and adds four spare tiles to Build the word with a later hint. Hard and Expert use real words as wrong choices when one exists.</div>
-  <div class="tipcard"><b>What the voice does</b>After an answer the iPad says the word. It never says letter names, which get in the way of hearing sounds. A first wrong tap dims that choice for a second try. After a second wrong tap the right answer lights up, and in Picture to word and Word to picture from Medium up the word is split into its parts with each lit in turn, then a pause.</div>
+  <div class="tipcard"><b>Levels</b>Easy starts with Hear the word (spoken word to four pictures) alongside first-sound games. Medium is whole short-vowel words, mostly three letters, such as cat and sun, with up to four a round of four letters, such as fish, frog, and milk. Hard adds silent e, vowel teams, more digraphs and blends, and longer words, with four choices. Expert uses words of five letters or more, such as truck and pumpkin, offers five choices, shows pictures that start with the same letters, and adds four spare tiles to Build the word with a later hint. Hard and Expert use real words as wrong choices when one exists.</div>
+  <div class="tipcard"><b>What the voice does</b>On Easy Hear the word, the voice says the word automatically when each card opens and whenever the child taps the word card. In all games, the voice also says the word after an answer, and never says letter names. A first wrong tap dims that choice for a second try (and repeats the word on Easy Hear the word). After a second wrong tap the right answer lights up, and in Picture to word and Word to picture from Medium up the word is split into its parts with each lit in turn, then a pause.</div>
   <div class="tipcard"><b>Keep it short</b>Rounds are ${ROUND_N} cards. The daily limit is off by default; turn it on in Settings to stop play after ${LIMIT_ROUNDS} rounds or ${LIMIT_MIN} minutes. Up to four missed words come back in the next round, until each is answered right twice. The other words are the ones shown least recently, so the whole word list for a level comes up before any word repeats. Read real picture books together every day; this app only covers decoding.</div>
   </div>`;
 }
@@ -609,7 +692,7 @@ function renderProgress(){
   const pct=(o,n)=>n?Math.round(100*o/n)+'% of '+n:'-';
   const missed=Object.entries(S.miss).filter(([w,n])=>n>0).sort((a,b)=>b[1]-a[1]).slice(0,20);
   $('pane-progress').innerHTML=`<h2>Progress</h2><p>${mins} minute${mins===1?'':'s'} in the last seven days across ${week.length} day${week.length===1?'':'s'}.</p>
-  <h3>Sessions (first-try accuracy)</h3>${S.sessions.length?`<table><tr><th>Date</th><th>Picture to word</th><th>Word to picture</th><th>Build</th><th>Vowels</th><th>Level</th></tr>${S.sessions.slice(-10).reverse().map(s=>`<tr><td>${s.date}</td><td>${pct(s.p2wOk,s.p2wN)}</td><td>${pct(s.w2pOk,s.w2pN)}</td><td>${pct(s.buildOk,s.buildN)}</td><td>${pct(s.vowelOk||0,s.vowelN||0)}</td><td>${LV_NAMES[s.level||0]}</td></tr>`).join('')}</table>`:'<p class="note">No sessions yet.</p>'}
+  <h3>Sessions (first-try accuracy)</h3>${S.sessions.length?`<table><tr><th>Date</th><th>Word to picture</th><th>Picture to word</th><th>Build</th><th>Vowels</th><th>Level</th></tr>${S.sessions.slice(-10).reverse().map(s=>`<tr><td>${s.date}</td><td>${pct(s.w2pOk,s.w2pN)}</td><td>${pct(s.p2wOk,s.p2wN)}</td><td>${pct(s.buildOk,s.buildN)}</td><td>${pct(s.vowelOk||0,s.vowelN||0)}</td><td>${LV_NAMES[s.level||0]}</td></tr>`).join('')}</table>`:'<p class="note">No sessions yet.</p>'}
   <h3>Words still being missed</h3><p>${missed.length?missed.map(([w,n])=>`${w} (${n})`).join(', '):'<span class="note">None right now.</span>'}</p>
   <p><button class="pbtn" id="btn-export">Copy all data</button></p>`;
   $('btn-export').addEventListener('click',async()=>{ const txt=JSON.stringify(S,null,1); try{ await navigator.clipboard.writeText(txt); toast('Copied.'); }catch(e){ const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(err){} toast(ok?'Copied.':'Could not copy.'); ta.remove(); } });
@@ -617,7 +700,7 @@ function renderProgress(){
 function renderSettings(){
   rollDay(); loadVoices(); const en=voices.filter(v=>/^en/i.test(v.lang));
   $('pane-settings').innerHTML=`<h2>Settings</h2>
-  <div class="field"><label>Voice</label><select id="set-voice" style="font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%"><option value="">Automatic</option>${en.map(v=>`<option value="${v.name}" ${S.settings.voice===v.name?'selected':''}>${v.name} (${v.lang})</option>`).join('')}</select><button class="pbtn" id="set-test">Test: cat, hat, map</button></div>
+  <div class="field"><label>Voice</label><select id="set-voice" style="font:inherit;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%"><option value="">Automatic (Natural voice)</option>${en.map(v=>`<option value="${v.name}" ${S.settings.voice===v.name?'selected':''}>${v.name} (${v.lang})</option>`).join('')}</select><button class="pbtn" id="set-test">Test: cat, hat, map</button></div>
   <div class="field"><label>Speed</label><input type="range" id="set-rate" min="0.6" max="1.1" step="0.05" value="${S.settings.rate}"><span class="note" id="set-rate-v">${S.settings.rate}</span></div>
   <div class="field"><label>Daily limit</label><button class="pbtn ${S.settings.limit?'on':''}" id="set-limit">${S.settings.limit?`On: ${LIMIT_ROUNDS} rounds or ${LIMIT_MIN} minutes`:'Off'}</button><span class="note">When on, play stops for the day after ${LIMIT_ROUNDS} rounds or ${LIMIT_MIN} minutes.</span></div>
   ${S.settings.limit?`<div class="field">${S.today.done?'<button class="pbtn" id="set-more">Allow one more round today</button><span class="note">Today is marked finished.</span>':'<span class="note">Today is not finished.</span>'}</div>`:''}

@@ -73,6 +73,6 @@ self.addEventListener('fetch',e=>{
   if(!req.url.startsWith(self.registration.scope)) return;
   // A folder link without its trailing slash: redirect as GitHub Pages does, so relative links keep working offline.
   if(req.mode==='navigate'&&!u.pathname.endsWith('/')&&!/\.[a-z0-9]+$/i.test(u.pathname)) return e.respondWith(Response.redirect(u.origin+u.pathname+'/'+u.search,301));
-  if(u.pathname.includes('/tiles/')||u.pathname.includes('/lib/')||u.pathname.includes('/thanksgiving/img/')||u.pathname.includes('/thanksgiving/audio/')||u.pathname.includes('/spanish/img/')||u.pathname.includes('/spanish/audio/')||u.pathname.includes('/trivia/img/')||u.pathname.includes('/trivia/audio/')) return e.respondWith(cacheFirst(e,req));
+  if(u.pathname.includes('/tiles/')||u.pathname.includes('/lib/')||u.pathname.includes('/reading/audio/')||u.pathname.includes('/thanksgiving/img/')||u.pathname.includes('/thanksgiving/audio/')||u.pathname.includes('/spanish/img/')||u.pathname.includes('/spanish/audio/')||u.pathname.includes('/trivia/img/')||u.pathname.includes('/trivia/audio/')) return e.respondWith(cacheFirst(e,req));
   e.respondWith(networkFirst(e,req,PAGES,pageKey(u)));
 });
